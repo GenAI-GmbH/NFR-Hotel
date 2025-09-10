@@ -1,0 +1,12 @@
+identifier: m6d8n8e1o8cd8726
+appPort: 1864
+staticPort: 1668
+reloadPort: 2667
+hostName: localhost
+projectName: angular-template
+homeFolder: C:\Users\admin\Documents\GitHub\Complex-Website\complex-website-frontend
+distFolder: ./dist/angular-template
+outDir: >-
+  C:\Users\admin\Documents\GitHub\Complex-Website\complex-website-frontend\dist\static
+handle404: ''
+allowErrorCollect: true

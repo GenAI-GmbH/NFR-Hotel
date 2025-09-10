@@ -1,0 +1,21 @@
+.strok-text {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--secondary-color);
+}
+h1 {
+  color: var(--secondary-color);
+  font-size: 4.5rem;
+  font-weight: bold;
+}
+@media (max-width: 567px) {
+  h1 {
+    font-size: 3rem;
+  }
+}
+
+
+.container {
+  max-width: 1200px;  /* adjust if your design prefers 1140px or 1280px */
+  margin: 0 auto;
+  padding: 0 1rem;    /* small side padding for breathing space */
+}

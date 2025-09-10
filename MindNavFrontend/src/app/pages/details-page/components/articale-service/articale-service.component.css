@@ -1,0 +1,32 @@
+.container {
+  max-width: 1200px;  /* adjust if your design prefers 1140px or 1280px */
+  margin: 0 auto;
+  padding: 0 1rem;    /* small side padding for breathing space */
+}
+
+
+.article-container {
+  margin-top: 115px;
+  margin-inline: 25px;
+}
+
+
+pre {
+  background-color: #f00606; /* Light gray background */
+  border: 1px solid #0ced08;   /* Border around the block */
+  border-radius: 5px;       /* Rounded corners */
+  padding: 10px;            /* Padding inside the block */
+  margin: 15px 0;           /* Spacing above and below */
+  overflow-x: auto;         /* Horizontal scroll for long lines */
+  font-family: 'Courier New', Courier, monospace; /* Monospace font */
+  font-size: 14px;          /* Font size */
+  white-space: pre-wrap;    /* Preserve line breaks */
+}
+
+code {
+  background-color: #aada0d; /* Slightly darker background for inline code */
+  color: #d6336c;           /* Highlighted text color */
+  padding: 2px 4px;         /* Small padding for inline code */
+  border-radius: 3px;       /* Rounded corners */
+  font-family: 'Courier New', Courier, monospace; /* Monospace font */
+}

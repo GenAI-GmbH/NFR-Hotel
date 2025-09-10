@@ -1,0 +1,19 @@
+/* .preview-container {
+  margin-top: -9%;
+} */
+img {
+  will-change: opacity;
+}
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0.5;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

@@ -1,0 +1,42 @@
+.container {
+  max-width: 1200px;  /* adjust if your design prefers 1140px or 1280px */
+  margin: 0 auto;
+  padding: 0 1rem;    /* small side padding for breathing space */
+}
+
+.card {
+  min-height: 250px;
+  border: none;
+  box-shadow: 0 0 1px #e0e0e0;
+  background-color: #f8f7f7;
+  cursor: pointer;
+}
+.card-icon {
+  margin-top: 40px;
+  color: var(--primary-color);
+}
+.card:hover {
+  border-bottom: 4px solid var(--secondary-color);
+}
+.card:hover .card-icon {
+  background-color: var(--secondary-color);
+  color: #fff;
+}
+.card-title {
+  text-align: center;
+  margin-top: 10px;
+  color: var(--secondary-color);
+  font-weight: 500;
+}
+
+
+.img-cont{
+  width: 80px;
+}
+
+
+@media screen and (max-width: 768px){
+  .card-title {
+    min-height: 4.5rem;
+  }
+}

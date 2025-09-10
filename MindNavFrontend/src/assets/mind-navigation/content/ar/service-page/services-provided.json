@@ -1,0 +1,78 @@
+{
+  "title": "الخدمات المقدمة من Mind Navigation",
+  "isDetails": false,
+
+  "services": [
+    {
+      "id": 1,
+      "title": "كتابة السيرة الذاتية المهنية",
+      "titleTr": "كتابة السيرة الذاتية المهنية",
+      "summary": "نساعدك في إنشاء سيرة ذاتية مميزة تبرز مهاراتك وخبراتك، مما يجذب انتباه أصحاب العمل.",
+      "articleCode": "marketingServices__11111",
+      "imageIconPath": "./assets/mind-navigation/media/homeComponents/our-services/Professional Resume Writing.png",
+
+      "htmlContent": "",
+      "imageUrl": "./assets/template/media/homeComponents/marketing-services/strategic-growth-plans-details.jpg",
+      "video": "",
+      "icon": "faChartLine",
+      "meta": {},
+      "category": "oneImage",
+      "imageAlt": "نظرة عامة على خطط النمو الاستراتيجية المخصصة للمشروعات الصغيرة والمتوسطة في الشرق الأوسط",
+      "imageUrlALt": "استراتيجيات تنفيذ الذكاء الصناعي لتحويل الأعمال والابتكار"
+    },
+    {
+      "id": 2,
+      "articleCode": "marketingServices__22222",
+
+      "title": "خدمات المساعدة الشخصية",
+      "titleTr": "خدمات المساعدة الشخصية",
+      "summary": "نقدم الدعم الإداري والشخصي لمساعدتك في إدارة وقتك وإتمام المهام اليومية بكفاءة.",
+      "htmlContent": "",
+      "imageIconPath": "./assets/mind-navigation/media/homeComponents/our-services/Personal Assistance Services.png",
+
+      "imageUrl": "./assets/template/media/homeComponents/marketing-services/social-media-management.jpg",
+      "icon": "faShareAlt",
+      "meta": {},
+      "category": "oneImage",
+      "video": "./assets/template/video/video.mp4",
+      "imageAlt": "إدارة وسائل التواصل الاجتماعي الاستراتيجية للمشروعات الصغيرة والمتوسطة في مصر والخليج",
+      "imageUrlALt": "حزم إدارة وسائل التواصل الاجتماعي المخصصة لنمو الأعمال في مصر والخليج"
+    },
+    {
+      "id": 3,
+      "articleCode": "marketingServices__33333",
+
+      "title": "حلول خدمة العملاء",
+      "titleTr": "حلول خدمة العملاء",
+      "summary": "نقدم حلول خدمة عملاء مخصصة لضمان رضا العملاء وبناء علاقات قوية.",
+      "htmlContent": " ",
+      "imageIconPath": "./assets/mind-navigation/media/homeComponents/our-services/Customer Service Solutions.png",
+
+      "imageUrl": "./assets/template/media/homeComponents/marketing-services/genai-dev-social-media-2022-1.jpg",
+      "icon": "faCommentDots",
+      "meta": {
+        "title": "حلول مبتكرة لتحسين خدمة العملاء وتعزيز تجربة العميل",
+        "description": "اكتشف كيف يمكن لحلول خدمة العملاء المبتكرة من Mind Navigation أن تحسن تجربة العملاء وتعزز الولاء."
+      },
+      "category": "oneImage",
+      "imageAlt": "حلول مبتكرة لتحسين خدمة العملاء وتعزيز تجربة العميل",
+      "imageUrlALt": "تجربة العميل في التفاعل مع الخدمات"
+    },
+    {
+      "id": 4,
+      "articleCode": "marketingServices__44444",
+      "title": "خدمات الدعم الإداري",
+      "titleTr": "خدمات الدعم الإداري",
+      "summary": "نساعد الشركات في إدارة المهام الإدارية بكفاءة، مما يتيح لها التركيز على أهدافها الأساسية.",
+      "htmlContent": " ",
+      "imageIconPath": "./assets/mind-navigation/media/homeComponents/our-services/Administrative Support Services.png",
+      "imageUrl": "./assets/template/media/homeComponents/marketing-services/complete-digital-marketing-guide-details.jpg",
+      "video": "",
+      "icon": "faBullseye",
+      "meta": {},
+      "category": "صورة واحدة",
+      "imageAlt": "استراتيجيات تسويق رقمي مبتكرة للشركات في مصر والخليج.",
+      "imageUrlALt": "دليل شامل لإتقان تخطيط التسويق الرقمي في منطقة الشرق الأوسط وشمال إفريقيا."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "extraRoutes": [
+    "/en/home",
+    "/en/services",
+    "/en/about",
+    "/en/products",
+    "/en/contact",
+    "/de/home",
+    "/de/services",
+    "/de/about",
+    "/de/products",
+    "/de/contact",
+    "/ar/home",
+    "/ar/services",
+    "/ar/about",
+    "/ar/products",
+    "/ar/contact"
+  ]
+}

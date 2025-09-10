@@ -1,0 +1,212 @@
+{
+  "departments": [
+    {
+      "departmentName": "Digital Present",
+      "pricing": [
+        {
+          "packageName": "Digital Marketing Strategy",
+          "packageServices": [
+            "Market Analysis",
+            "Strategic Marketing Plans",
+            "SWOT analysis"
+          ],
+          "showPrice": true,
+          "packagePrice": "5,000"
+        },
+        {
+          "packageName": "Brand and Visual Identity",
+          "packageServices": [
+            "Logo",
+            "Profile Picture",
+            "Cover Photo",
+            "Visual Style Guidelines",
+            "Post Template Example"
+          ],
+          "showPrice": true,
+          "packagePrice": "3,000"
+        },
+        {
+          "packageName": "Info Website",
+          "packageServices": [
+            "UI/UX design",
+            "100% Responsive Design",
+            "Mobile responsive",
+            "Fully editable",
+            "AI SEO Optimization",
+            "Landing Page",
+            "About Us Page",
+            "Contact Us"
+          ],
+          "showPrice": true,
+          "packagePrice": " 2,000"
+        }
+      ]
+    },
+    {
+      "departmentName": "Social Media Management",
+      "pricing": [
+        {
+          "packageName": "Individual Package",
+          "packageServices": [
+            "Marketing plan",            
+            "Design 4 posts",
+            "Media buying",
+            "AI SEO Optimization",
+            "Campaign management up to 2",
+            "Handle 2 Platform"
+          ],
+          "showPrice": true,
+          "packagePrice": "3,500"
+        },
+        {
+          "packageName": "Startup Package",
+          "packageServices": [
+            "Marketing plan",
+            "Design 8 posts",
+            "Media buying",
+            "AI SEO Optimization",
+            "Campaign management up to 4",
+            "Handle up to 2 Platforms"
+          ],
+          "showPrice": true,
+          "packagePrice": "5,000"
+        },
+        {
+          "packageName": "Enterprise Package",
+          "packageServices": [
+            "Marketing plan",
+            "Design 12 posts",
+            "Media buying",
+            "AI SEO Optimization",
+            "Campaign management up to 6",
+            "Handle up to 2 Platforms",
+            "Monthly report"
+          ],
+          "showPrice": true,
+          "packagePrice": " 8,000"
+        }
+      ]
+    },
+    {
+      "departmentName": "Web and Mobile Apps",
+      "pricing": [
+        {
+          "packageName": "ECommerce Custom Website",
+          "packageServices": [
+            "Custom UI/UX Design",
+            "100% Responsive Design",
+            "Mobile responsive",
+            "Fully editable",
+            "AI SEO Optimization",
+            "Product Setup",
+            "API Integration",
+            "Custom Functionality/Pages"
+          ],
+          "showPrice": false,
+          "packagePrice": " 10,000"
+        },
+        {
+          "packageName": "Custom Website",
+          "packageServices": [
+            "Creating Pages on Platforms",
+            "Logo Design",
+            "Creating Special color identity for the company",
+            "Design cover photo &  profile Picture"
+          ],
+          "packagePrice": " 10,000"
+        },
+        {
+          "packageName": "Custom Mobile APP",
+          "packageServices": [
+            "Creating Pages on Platforms",
+            "Logo Design",
+            "Creating Special color identity for the company",
+            "Design cover photo &  profile Picture"
+          ],
+          "packagePrice": " 10,000"
+        },
+        {
+          "packageName": "ProtoType/MVP",
+          "packageServices": [
+            "Creating Pages on Platforms",
+            "Logo Design",
+            "Creating Special color identity for the company",
+            "Design cover photo &  profile Picture"
+          ],
+          "packagePrice": " 10,000"
+        }
+      ]
+    },
+    {
+      "departmentName": "Technology and Innovation Services",
+      "pricing": [
+        {
+          "packageName": "Digital Transformation",
+          "packageServices": [
+            "Cloud Infrastructure Setup",
+            "System Integration",
+            "Data Analytics Implementation"
+          ],
+          "packagePrice": "1000"
+        },
+        {
+          "packageName": "Advanced AI Solutions",
+          "packageServices": [
+            "Custom AI Model Development",
+            "AI Integration into Existing Systems",
+            "AI-driven Data Analysis",
+            "Automated AI Workflows",
+            "AI-based Predictive Maintenance"
+          ],
+          "packagePrice": "2500"
+        },
+        {
+          "packageName": "Software Services",
+          "packageServices": [
+            "Custom Software Development",
+            "Application Modernization",
+            "Enterprise Software Solutions",
+            "Cross-platform Software Maintenance"
+          ],
+          "packagePrice": "5000"
+        }
+      ]
+    },
+    {
+      "departmentName": "Consultation Services",
+      "pricing": [
+        {
+          "packageName": "Software Engineering Consultation",
+          "packageServices": [
+            "Software Architecture Review",
+            "Code Quality Improvement",
+            "Development Process Optimization"
+          ],
+          "packagePrice": "1000"
+        },
+        {
+          "packageName": "AI Consultation",
+          "packageServices": [
+            "AI Readiness Assessment",
+            "AI Strategy Development",
+            "AI Use Case Identification",
+            "AI Ethics and Governance"
+          ],
+          "packagePrice": "2500"
+        },
+        {
+          "packageName": "Project Management Consultation",
+          "packageServices": [
+            "Project Planning and Scheduling",
+            "Resource Management",
+            "Risk Management Strategies",
+            "Stakeholder Communication Plans"
+          ],
+          "showPrice": false,
+          "packagePrice": "5000"
+        }
+      ]
+    }
+
+  ]
+}

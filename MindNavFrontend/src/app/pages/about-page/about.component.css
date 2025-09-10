@@ -1,0 +1,39 @@
+.about {
+  margin: 130px 5vw;
+  padding-bottom: 2.5em;
+}
+
+.about h3 {
+  text-transform: uppercase;
+  color: var(--primary-color);
+  font-weight: 700;
+  position: relative;
+}
+.about h3 span {
+  color: var(--secondary-color);
+}
+
+.about h3::after {
+  content: "";
+  position: absolute;
+  bottom: -0.225em;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10%;
+  height: 3px;
+  background-color: var(--secondary-color);
+}
+.about > p {
+  width: 60%;
+  margin: 0 auto 20px;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .about h3 {
+    font-size: 1.75em;
+  }
+  .about > p {
+    width: 80%;
+  }
+}

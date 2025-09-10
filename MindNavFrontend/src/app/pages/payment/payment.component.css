@@ -1,0 +1,43 @@
+.card-data {
+  box-shadow: 0px 4px 40px 0px rgba(0, 0, 0, 0.08);
+  border-radius: 30px;
+  margin: 30px;
+  padding: 25px;
+}
+.card-data h3,
+h6 {
+  color: rgba(10, 55, 110, 1);
+}
+.card-data label {
+  margin-top: 20px;
+  margin-bottom: 4px;
+  color: rgba(101, 101, 101, 1);
+  margin-inline-start: 8px;
+}
+.card-data input {
+  background: rgba(10, 55, 110, 0.03);
+  border-radius: 40px;
+  width: 100%;
+  border: none;
+  padding: 10px 17px;
+}
+.gradient-button {
+  background: linear-gradient(90deg, #f98650 0%, #d0385e 100%);
+  padding-inline: 2rem;
+  padding-block: 0.4rem;
+
+  border-radius: 48px;
+
+  color: #ffffff;
+  margin-top: 1.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+
+  margin-inline-end: 20px;
+  border: none;
+}
+.gradient-button:hover:not(:disabled) {
+  background: linear-gradient(90deg, #e2703a 0%, #b72e4f 100%);
+  transform: scale(1.01);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}

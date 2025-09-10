@@ -1,0 +1,49 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Run Initial Python Scripts') {
+            steps {
+                dir('C:\\Users\\anai19\\Documents\\GenAi Website\\complex-website-frontend') {
+                    bat 'python project-python-configration\\angularEdit.py'
+                    bat 'python project-python-configration\\staticURL.py'
+                    bat 'python project-python-configration\\URL.py'
+                    bat 'python project-python-configration\\createSiteMap.py'
+                }
+            }
+        }
+
+        stage('Build Angular Project') {
+            steps {
+                dir('C:\\Users\\anai19\\Documents\\GenAi Website\\complex-website-frontend') {
+                    bat 'ng build --configuration production'
+                }
+            }
+        }
+
+        stage('Run Scully') {
+            steps {
+                dir('C:\\Users\\anai19\\Documents\\GenAi Website\\complex-website-frontend') {
+                    bat 'npx scully --project complex-website-frontend --scanRoutes'
+                }
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                dir('C:\\Users\\anai19\\Documents\\GenAi Website\\complex-website-frontend') {
+                    bat 'python project-python-configration\\deploy.py'
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Deployment successful!'
+        }
+        failure {
+            echo 'Deployment failed. Check the logs for errors.'
+        }
+    }
+}

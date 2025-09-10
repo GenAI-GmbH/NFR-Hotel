@@ -1,0 +1,20 @@
+{
+  "title": "Counter-of Our-Work",
+  "services": [
+    {
+      "name": "Resumes",
+      "number": "+5000",
+      "imageUrl": "./assets/template/media/homeComponents/counter/counter-cv.png"
+    },
+    {
+      "name": "LinkedIn Profiles",
+      "number": "+4300",
+      "imageUrl": "./assets/template/media/homeComponents/counter/counter-linkedin.png"
+    },
+    {
+      "name": "Cover Letters",
+      "number": "+1500",
+      "imageUrl": "./assets/template/media/homeComponents/counter/counter-coverletter.png"
+    }
+  ]
+}

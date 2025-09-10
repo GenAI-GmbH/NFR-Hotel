@@ -1,0 +1,15 @@
+.articale-card {
+  border-block-end: 1px solid;
+  padding: 20px;
+}
+.articale-card .title {
+  color: var(--secondary-color);
+}
+.articale-card .description {
+  color: var(--primary-color);
+  font-size: 1.15rem;
+}
+.category {
+  color: var(--primary-color);
+  font-weight: 700;
+}

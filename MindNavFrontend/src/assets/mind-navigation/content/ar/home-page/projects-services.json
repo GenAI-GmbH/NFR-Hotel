@@ -1,0 +1,61 @@
+{
+  "title": "Our Projects",
+  "isDetails": true,
+
+  "services": [
+    {
+      "id": 1,
+      "title": "GenAi",
+      "summary": "",
+      "imageIconPath": "https://www.interviewbit.com/blog/wp-content/uploads/2022/01/Product-Landing-Page-1024x819.png"
+    },
+    {
+      "id": 2,
+      "title": "Upcareer",
+      "summary": " Lorem ipsum dolor sit amet consectetur adipisicing elit. Excepturi maiores quasi est? Earum, labore ex aperiam minima accusantium eos quod animi asperiores beatae voluptate,",
+      "imageIconPath": "https://www.nopio.com/wp-content/uploads/2016/05/web-development.jpg"
+    },
+    {
+      "id": 3,
+      "title": "H2O Solution",
+      "summary": " Lorem ipsum dolor sit amet consectetur adipisicing elit. Excepturi maiores quasi est? Earum",
+      "imageIconPath": "https://www.interviewbit.com/blog/wp-content/uploads/2022/01/Product-Landing-Page-1024x819.png"
+    },
+    {
+      "id": 1,
+      "title": "GenAi",
+      "summary": " Lorem ipsum dolor sit amet consectetur adipisicing elit. Excepturi maiores quasi est? Earum, labore ex aperiam minima accusantium eos quod animi asperiores beatae voluptate",
+      "imageIconPath": "https://www.interviewbit.com/blog/wp-content/uploads/2022/01/Product-Landing-Page-1024x819.png"
+    },
+    {
+      "id": 2,
+      "title": "Upcareer",
+      "summary": " Lorem ipsum dolor sit amet consectetur adipisicing elit. Excepturi maiores quasi est? Earum, labore ex aperiam minima accusantium eos quod animi asperiores beatae voluptate,",
+      "imageIconPath": "https://www.nopio.com/wp-content/uploads/2016/05/web-development.jpg"
+    },
+    {
+      "id": 3,
+      "title": "H2O Solution",
+      "summary": " Lorem ipsum dolor sit amet consectetur adipisicing elit. Excepturi maiores quasi est? Earum",
+      "imageIconPath": "https://www.interviewbit.com/blog/wp-content/uploads/2022/01/Product-Landing-Page-1024x819.png"
+    },
+    {
+      "id": 1,
+      "title": "GenAi",
+      "summary": " Lorem ipsum dolor sit amet consectetur adipisicing elit. Excepturi maiores quasi est? Earum, labore ex aperiam minima accusantium eos quod animi asperiores beatae voluptate",
+      "imageIconPath": "https://www.interviewbit.com/blog/wp-content/uploads/2022/01/Product-Landing-Page-1024x819.png"
+    },
+    {
+      "id": 2,
+      "title": "Upcareer",
+      "summary": " Lorem ipsum dolor sit amet consectetur adipisicing elit. Excepturi maiores quasi est? Earum, labore ex aperiam minima accusantium eos quod animi asperiores beatae voluptate,",
+      "imageIconPath": "https://www.nopio.com/wp-content/uploads/2016/05/web-development.jpg"
+    },
+    {
+      "id": 3,
+      "title": "H2O Solution",
+      "summary": " Lorem ipsum dolor sit amet consectetur adipisicing elit. Excepturi maiores quasi est? Earum",
+      "imageIconPath": "https://www.interviewbit.com/blog/wp-content/uploads/2022/01/Product-Landing-Page-1024x819.png"
+    }
+  ]
+}

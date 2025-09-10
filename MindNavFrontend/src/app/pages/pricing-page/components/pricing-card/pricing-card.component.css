@@ -1,0 +1,58 @@
+.container {
+  max-width: 1200px;  /* adjust if your design prefers 1140px or 1280px */
+  margin: 0 auto;
+  padding: 0 1rem;    /* small side padding for breathing space */
+}
+
+
+.card{
+    border: none;
+    box-shadow: 0 0 2px rgb(200, 200, 200);
+    height: 780px;
+    background-color: rgba(255, 250, 241, 0.34);
+    border-radius: 13px;
+    margin-top: 1.75em;
+}
+.price{
+    height: 200px;
+    background-color: var(--secondary-color);
+    border-radius: 13px 13px 0 0;
+    margin: 0;
+   text-align: center;
+   padding-top: 50px;
+}
+.price p{
+    text-transform: capitalize;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+.price h2{
+    color: white;
+    font-weight: 700;
+    font-size: 64px;
+}
+.price h2 span{
+    color: var(--primary-color);
+    font-size: 24px;
+}
+.details{
+    text-align: center;
+    padding: 2em;
+}
+.details hr{
+    width: 5em;
+    margin: 1em auto;
+}
+.last-hr hr{
+    display: none;
+  }
+.details div{
+    font-size: 20px;
+}
+
+@media (max-width: 768px){
+    .card{
+        height: 100vh;
+    }  
+}

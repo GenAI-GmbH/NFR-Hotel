@@ -1,0 +1,6 @@
+@media (max-width: 576px) {
+  .hero-image {
+    height: 410px;
+    object-fit: cover;
+  }
+}

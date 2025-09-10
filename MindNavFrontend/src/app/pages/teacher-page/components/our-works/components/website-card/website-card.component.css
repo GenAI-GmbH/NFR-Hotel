@@ -1,0 +1,15 @@
+.cursor-pointer {
+  cursor: pointer;
+}
+.item-card {
+  border-radius: 24px;
+  transition: 0.2s background-color;
+}
+.item-card:hover {
+  background-color: #f89938;
+}
+.card-title {
+  font-weight: 700;
+  font-size: 1.5rem;
+  text-transform: capitalize;
+}

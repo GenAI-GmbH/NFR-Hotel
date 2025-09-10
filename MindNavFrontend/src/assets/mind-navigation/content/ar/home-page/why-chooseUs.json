@@ -1,0 +1,82 @@
+{
+  "title": "لماذا تختارنا؟",
+  "isDetails": false,
+  "services": [
+    {
+      "id": 1,
+      "title": "حلول شاملة تحت سقف واحد",
+      "titleTr": "الخبرة والاحترافية",
+      "summary": "نفتخر بفريق ذي خبرة عالية يقدم حلولًا مبتكرة ومخصصة لتلبية احتياجات عملك.",
+      "articleCode": "marketingServices__11111",
+      "imageIconPath": "./assets/mind-navigation/media/homeComponents/why-us/1.jpg",
+      "htmlContent": "<h4></h4>",
+      "imageUrl": "./assets/template/media/homeComponents/marketing-services/strategic-growth-plans-details.jpg",
+      "video": "",
+      "icon": "faChartLine",
+      "category": "oneImage",
+      "imageAlt": "نظرة عامة على خطط النمو الاستراتيجي المخصصة للشركات الصغيرة والمتوسطة في الشرق الأوسط.",
+      "imageUrlALt": "استراتيجيات تنفيذ الذكاء الاصطناعي المقدمة من GenAI-Consultant لتحويل الأعمال والابتكار."
+    },
+    {
+      "id": 2,
+      "articleCode": "marketingServices__22222",
+      "imageIconPath": "./assets/mind-navigation/media/homeComponents/why-us/2.jpg",
+      "title": "الالتزام بالجودة",
+      "titleTr": "الالتزام بالجودة",
+      "summary": "نسعى دائمًا لتقديم خدمات عالية الجودة لضمان رضا عملائنا.",
+      "htmlContent": "<h4>إدارة وسائل التواصل الاجتماعي: حزم مخصصة للشركات الصغيرة والمتوسطة في مصر والخليج 🌍</h4><h4>مقدمة: هل تعلم أن أكثر من 70% من الشركات الصغيرة والمتوسطة في الخليج أبلغت عن زيادة في المبيعات من خلال إدارة فعالة لوسائل التواصل الاجتماعي؟ 📈</h4><p>اكتشف كيف يمكن للإدارة الاستراتيجية لوسائل التواصل الاجتماعي أن تعزز أداء عملك بشكل كبير. 🌟</p><p>في template، تم تصميم حزم وسائل التواصل الاجتماعي المخصصة لتعزيز وجود علامتك التجارية في مصر والخليج.</p><p>مناسبة للشركات الناشئة والشركات الصغيرة والمتوسطة، خدماتنا مصممة لتلبية احتياجاتك وأهدافك الخاصة.</p><h4>افتح إمكانيات عملك مع خططنا التسويقية الاستراتيجية 🗝️</h4><ul><li><strong>أهداف قائمة على النتائج:</strong> حدد أهدافًا قابلة للقياس ومؤثرة تتماشى مع تطلعات عملك. 🎯</li><li><strong>تحليل الجمهور المستهدف:</strong> صمم رسائل تلقى صدى وتفاعلًا مع جمهورك المستهدف. 👥</li><li><strong>صياغة استراتيجية شاملة:</strong> نفذ استراتيجيات شاملة تدفع عملك للأمام. ⏩</li></ul><h4>عزز التفاعل مع تصاميم منشورات وسائل التواصل الاجتماعي المخصصة ✨</h4><ul><li><strong>محتوى إبداعي:</strong> اجذب جمهورك بإنفوجرافيك فريد، وفيديوهات تفاعلية، ومنشورات جذابة. 🖼️</li><li><strong>جدولة النشر:</strong> حدد أوقات النشر المثلى لأقصى تفاعل ووصول. ⏰</li></ul><h4>قم بزيادة الوصول مع شراء إعلانات فعالة 🛒</h4><ul><li><strong>اختيار المنصات المناسبة:</strong> اختر المنصات التي يتفاعل معها جمهورك المستهدف. 📱</li><li><strong>ميزانية فعالة:</strong> خصص ميزانيتك لتحقيق أعلى عائد على الإنفاق. 💰</li></ul><h4>استفد من الذكاء الاصطناعي لتحسين محركات البحث 🔍</h4><ul><li><strong>زيادة ظهور المحتوى:</strong> طبق استراتيجيات SEO مدعومة بالذكاء الاصطناعي لزيادة ظهور محتواك على الإنترنت. 🌐</li><li><strong>متابعة الأداء:</strong> استخدم أدوات متطورة لمراقبة وتعديل الاستراتيجيات لتحقيق أفضل النتائج. 📊</li></ul><h4>إدارة الحملات الشاملة لنتائج مضمونة 🏆</h4><ul><li><strong>تنفيذ دقيق:</strong> أشرف على حملاتك بدقة من التخطيط إلى التنفيذ. 📅</li><li><strong>مراقبة في الوقت الفعلي:</strong> عدل الاستراتيجيات بناءً على تحليل الأداء المستمر. 🔬</li></ul><h4>إدارة سلسة عبر جميع منصات التواصل الاجتماعي 📲</h4><ul><li><strong>رسائل متسقة:</strong> حافظ على رسالة موحدة عبر جميع المنصات لتعزيز هوية علامتك التجارية. 📝</li><li><strong>استراتيجيات تفاعل استباقية:</strong> نفذ طرقًا فعالة لتعزيز تفاعل المستخدمين والاحتفاظ بالعملاء. 🤝</li></ul>",
+      "imageUrl": "./assets/template/media/homeComponents/marketing-services/social-media-management.jpg",
+      "icon": "faShareAlt",
+      "category": "oneImage",
+      "video": "./assets/template/video/video.mp4",
+      "imageAlt": "إدارة استراتيجية لوسائل التواصل الاجتماعي للشركات الصغيرة والمتوسطة في مصر والخليج.",
+      "imageUrlALt": "حزم وسائل التواصل الاجتماعي المخصصة لنمو الأعمال في مصر والخليج."
+    },
+    {
+      "id": 3,
+      "articleCode": "marketingServices__33333",
+      "imageIconPath": "./assets/mind-navigation/media/homeComponents/why-us/3.jpg",
+      "title": "خدمات متنوعة",
+      "titleTr": "خدمات متنوعة",
+      "summary": "نقدم مجموعة واسعة من الخدمات المصممة لتلبية احتياجات الشركات والأفراد.",
+      "htmlContent": "",
+      "imageUrl": "./assets/template/media/homeComponents/marketing-services/genai-consultant-visual-identity-details-page.jpg",
+      "video": "",
+      "icon": "faPalette",
+      "category": "oneImage",
+      "imageAlt": "هوية بصرية إبداعية تعرض تصميم الشعار والعلامة التجارية النابضة بالحياة من GenAI-Consultant.",
+      "imageUrlALt": "دليل شامل لأسلوب العلامة التجارية مع أمثلة على الألوان، الطباعة، والتخطيطات من GenAI-Consultant."
+    },
+    {
+      "id": 4,
+      "articleCode": "marketingServices__44444",
+      "imageIconPath": "./assets/mind-navigation/media/homeComponents/why-us/4.jpg",
+      "title": "المرونة والكفاءة",
+      "titleTr": "المرونة والكفاءة",
+      "summary": "نعمل بمرونة كبيرة لتلبية متطلبات العملاء في الوقت المحدد وبأعلى مستوى من الكفاءة.",
+      "htmlContent": "",
+      "imageUrl": "./assets/template/media/homeComponents/marketing-services/complete-digital-marketing-guide-details.jpg",
+      "video": "",
+      "icon": "faBullseye",
+      "category": "oneImage",
+      "imageAlt": "استراتيجيات تسويق رقمي مبتكرة للشركات في مصر والخليج.",
+      "imageUrlALt": "دليل شامل لإتقان تخطيط السوق الرقمي في منطقة الشرق الأوسط وشمال أفريقيا."
+    },
+    {
+      "id": 5,
+      "articleCode": "marketingServices__66666",
+      "imageIconPath": "./assets/mind-navigation/media/homeComponents/why-us/6.jpg",
+      "title": "شراكة طويلة الأمد",
+      "titleTr": "شراكة طويلة الأمد",
+      "summary": "نؤمن أن نجاحنا ينبع من نجاح عملائنا، ولهذا نسعى دائمًا لبناء علاقات مستدامة.",
+      "htmlContent": "",
+      "imageUrl": "./assets/template/media/homeComponents/marketing-services/template-digital-tools.jpg",
+      "video": "",
+      "icon": "faLayerGroup",
+      "meta": {},
+      "category": "oneImage",
+      "imageAlt": "مجموعة template متعددة الوسائط للمحتوى الرقمي",
+      "imageUrlALt": ""
+    }
+  ]
+}

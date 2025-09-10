@@ -1,0 +1,83 @@
+::ng-deep .p-galleria-item {
+  background: whitesmoke;
+}
+
+::ng-deep .main-image {
+  width: 100%;
+  height: 420px;
+  object-fit: contain;
+}
+::ng-deep .thumbnail {
+  width: 100%;
+  padding-inline: 5px;
+}
+::ng-deep .p-rating .p-rating-icon-active {
+  color: #ffc300;
+}
+.size-card {
+  border: 2.5px solid #e9dfdf;
+
+  padding: 7px 15px;
+  margin: 5px;
+  flex-wrap: wrap;
+  cursor: pointer;
+  transition: border 0.3s ease;
+}
+.size-card:hover,
+.size-card-selected {
+  border: 2.5px solid black;
+}
+
+.name {
+  color: var(--secondary-color);
+}
+.description,
+.title {
+  color: var(--primary-color);
+}
+
+.outer-circle {
+  border-radius: 50%;
+  border: 0.5px solid transparent;
+
+  width: fit-content;
+  padding: 5px;
+  margin: 5px;
+  transition: border 0.3s ease;
+  cursor: pointer;
+}
+.inner-circle {
+  border-radius: 50%;
+  height: 35px;
+  width: 35px;
+  box-shadow: 0px 0px 9px 0px #a99292;
+}
+.outer-circle:hover,
+.color-active {
+  border: 0.5px solid black;
+}
+::ng-deep .p-accordion-header-link {
+  padding: 16px;
+  text-decoration: none;
+  color: black;
+  border-radius: 0;
+}
+::ng-deep .p-accordion-header-text {
+  margin-inline: 12px;
+}
+::ng-deep .p-accordion-content {
+  padding-inline: 20px;
+  padding-bottom: 20px;
+  border-radius: 0;
+}
+::ng-deep .p-accordion-content .item {
+  padding-top: 20px;
+}
+::ng-deep .p-accordion-toggle-icon {
+  margin-inline-start: auto;
+  order: 2;
+  transform: rotate(90deg);
+}
+::ng-deep .p-accordion-header.p-highlight .p-accordion-toggle-icon {
+  transform: rotate(180deg);
+}

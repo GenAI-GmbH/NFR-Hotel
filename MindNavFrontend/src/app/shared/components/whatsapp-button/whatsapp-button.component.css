@@ -1,0 +1,10 @@
+.btn-accent {
+  border: none;
+  transition: background-color 0.3s;
+  font-weight: 600;
+}
+
+.btn-accent:hover {
+  background-color: #484036 !important;
+  color: white !important;
+}

@@ -1,0 +1,75 @@
+{
+  "title": "خدمات الإرشاد الإلكتروني",
+  "isDetails": false,
+
+  "services": [
+    {
+      "id": 1,
+      "title": "استشارات مهنية عبر الإنترنت",
+      "titleTr": "استشارات مهنية عبر الإنترنت",
+      "summary": "تقديم استشارات فردية أو جماعية في مجالات مثل التطوير المهني، وريادة الأعمال، والتكنولوجيا.",
+      "articleCode": "marketingServices__11111",
+      "htmlContent": "  ",
+      "imageIconPath": "./assets/mind-navigation/media/homeComponents/our-services/Online Career Consulting.png",
+
+      "imageUrl": "./assets/template/media/homeComponents/marketing-services/strategic-growth-plans-details.jpg",
+      "video": "",
+      "icon": "faChartLine",
+      "meta": {},
+      "category": "oneImage",
+      "imageAlt": "نظرة عامة على خطط النمو الاستراتيجية المخصصة للشركات الصغيرة والمتوسطة في الشرق الأوسط ICON.",
+      "imageUrlALt": "استراتيجيات تنفيذ الذكاء الاصطناعي المفصلة من قبل مستشار GenAI للتحول والابتكار في الأعمال."
+    },
+    {
+      "id": 2,
+      "articleCode": "marketingServices__22222",
+      "title": "دورات تدريبية عبر الإنترنت",
+      "titleTr": "دورات تدريبية عبر الإنترنت",
+      "summary": "تنظيم دورات تعليمية عبر الإنترنت وورش عمل تهدف إلى تعزيز المهارات الرقمية والفنية، مع شهادات معتمدة عند الانتهاء.",
+      "htmlContent": "",
+      "imageIconPath": "./assets/mind-navigation/media/homeComponents/our-services/Online Training Courses.png",
+
+      "imageUrl": "./assets/template/media/homeComponents/marketing-services/social-media-management.jpg",
+      "icon": "faShareAlt",
+      "meta": {},
+      "category": "oneImage",
+      "video": "./assets/template/video/video.mp4",
+      "imageAlt": "إدارة وسائل التواصل الاجتماعي الاستراتيجية للشركات الصغيرة والمتوسطة في مصر والخليج ICON",
+      "imageUrlALt": "باقات وسائل التواصل الاجتماعي المخصصة لنمو الأعمال في مصر والخليج"
+    },
+    {
+      "id": 3,
+      "articleCode": "marketingServices__33333",
+      "title": "الإرشاد المدعوم بالذكاء الاصطناعي",
+      "titleTr": "الإرشاد المدعوم بالذكاء الاصطناعي",
+      "summary": "استخدام الذكاء الاصطناعي لتقديم نصائح شخصية للأفراد والشركات استنادًا إلى بيانات واحتياجات محددة.",
+      "htmlContent": " ",
+      "imageIconPath": "./assets/mind-navigation/media/homeComponents/our-services/AI-Driven Guidance.png",
+
+      "imageUrl": "./assets/template/media/homeComponents/marketing-services/genai-consultant-visual-identity-details-page.jpg",
+      "video": "",
+      "icon": "faPalette",
+      "meta": {},
+      "category": "oneImage",
+      "imageAlt": "الهوية البصرية الإبداعية التي تعرض تصميم الشعار والعلامة التجارية الزاهية من قبل مستشار GenAI ICON.",
+      "imageUrlALt": "دليل شامل للهوية البصرية مع أمثلة على الألوان والخطوط والتصميمات من قبل مستشار GenAI"
+    },
+    {
+      "id": 4,
+      "articleCode": "marketingServices__44444",
+      "title": "جلسات استشارات عبر الفيديو",
+      "titleTr": "جلسات استشارات عبر الفيديو",
+      "summary": "تقديم جلسات استشارية عبر الفيديو لإرشاد الأفراد والشركات في اتخاذ قرارات استراتيجية مدعومة بالخبرة الرقمية.",
+      "htmlContent": " ",
+      "imageIconPath": "./assets/mind-navigation/media/homeComponents/our-services/Consultation Sessions via Video.png",
+
+      "imageUrl": "./assets/template/media/homeComponents/marketing-services/complete-digital-marketing-guide-details.jpg",
+      "video": "",
+      "icon": "faBullseye",
+      "meta": {},
+      "category": "oneImage",
+      "imageAlt": "استراتيجيات التسويق الرقمي المبتكرة للشركات في مصر والخليج ICON.",
+      "imageUrlALt": "دليل شامل لإتقان تخطيط التسويق الرقمي في منطقة الشرق الأوسط وشمال إفريقيا."
+    }
+  ]
+}

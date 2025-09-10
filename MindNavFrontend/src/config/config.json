@@ -1,0 +1,31 @@
+{
+  "current_project": "mind-navigation",
+  "service_types": [
+    "marketing-services",
+    "software-services",
+    "hero",
+    "teaching-services",
+    "our-services",
+    "articles",
+    "dictation",
+    "grammar-dictation",
+    "grammar"
+  ],
+  "projects": {
+    
+    "mind-navigation": {
+      "service_types": ["dictation", "grammar-dictation", "grammar", "hero"],
+      "directory_path": "src/assets/mind-navigation",
+      "domainName": "indigo-termite-372299.hostingersite.com",
+      "headerPath": "src/assets/Al-Bershama/content/common/header.json",
+      "ftp_user": "u329989952.indigo-termite-372299.hostingersite.com"
+    }
+
+    
+  },
+
+  "cloud_hostinger": {
+    "ftp_host": "82.197.85.201",
+    "ftp_pass": "GenAI@123456"
+  }
+}

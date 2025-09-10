@@ -1,0 +1,21 @@
+{
+  "soicalMediaLinks": [
+    {
+      "name": "facebook",
+      "link": "https://www.facebook.com/mindnavigation.eg",
+      "icon": "faFacebook"
+    },
+    {
+      "name": "instagram",
+
+      "link": "https://www.instagram.com/mindnavigation.eg/#",
+      "icon": "faInstagram"
+    },
+    {
+      "name": "whatsapp",
+
+      "link": "https://wa.me/+201055002470",
+      "icon": "faWhatsapp"
+    }
+  ]
+}

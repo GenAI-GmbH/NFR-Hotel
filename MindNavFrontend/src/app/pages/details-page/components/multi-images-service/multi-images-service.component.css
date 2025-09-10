@@ -1,0 +1,15 @@
+.container {
+  max-width: 1200px;  /* adjust if your design prefers 1140px or 1280px */
+  margin: 0 auto;
+  padding: 0 1rem;    /* small side padding for breathing space */
+}
+
+.multi-container {
+  margin-top: 115px;
+  margin-inline: 25px;
+}
+.img-view {
+  width: 100%;
+  display: block;
+  aspect-ratio: 1/1;
+}

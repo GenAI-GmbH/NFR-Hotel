@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "home",
+    "description": "Explore how tailored strategic growth plans can unlock unprecedented business potential for SMEs in the Middle East, leading to optimized performance and increased market share.",
+    "keywords": "strategic growth plans, Middle Eastern SMEs, business success, tailored strategies, market expansion, business growth, business strategy, competitive edge, market analysis",
+    "og:title": "Unlock Your Business Potential with GenAI-Agency",
+    "og:description": "Discover GenAI-Agency's strategic growth planning services tailored for SMEs in the Middle East. Boost your business performance and competitive edge.",
+    "og:image": "http://localhost:4200/assets/template/media/header/logo.png",
+    "og:url": "http://localhost:4200/en/home",
+    "twitter:card": "summary_large_image",
+    "twitter:title": "Unlock Your Business Potential: Tailored Strategic Growth Plans",
+    "twitter:description": "Explore strategic growth opportunities tailored specifically for SMEs in the Middle East with GenAI-Agency.",
+    "canonical": "http://localhost:4200/en/services",
+    "robots": "index, follow"
+  }
+}

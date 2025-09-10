@@ -1,0 +1,63 @@
+{
+  "homeComponents": [
+    {
+      "type": "hero-with-one-image",
+      "fileName": "home-page/hero"
+    },
+
+    {
+      "type": "grid-without-frame",
+      "fileName": "service-page/our-services"
+    },
+
+    {
+      "type": "grid-with-frame",
+      "fileName": "service-page/digital-services"
+    },
+    {
+      "type": "grid-without-frame",
+      "fileName": "service-page/guidance-services"
+    },
+    {
+      "type": "grid-with-frame",
+      "fileName": "service-page/contribute-sucess"
+    },
+    {
+      "type": "grid-without-frame",
+      "fileName": "service-page/services-provided"
+    },
+
+    {
+      "type": "multi-images-with-text",
+      "fileName": "home-page/why-chooseUs"
+    }
+  ],
+  "serviceComponents": [
+    {
+      "type": "app-grid-service-cards",
+      "fileName": "marketing-services"
+    },
+    {
+      "type": "app-grid-service-cards",
+      "fileName": "software-services"
+    }
+  ],
+  "aboutusComponents": [
+    {
+      "type": "app-text-with-one-image",
+      "fileName": "about-us"
+    },
+    {
+      "type": "one-image-with-text",
+      "fileName": "our-mission"
+    },
+    {
+      "type": "app-text-with-one-image",
+      "fileName": "our-vision"
+    },
+    {
+      "type": "app-text-with-one-image",
+      "fileName": "about-nada"
+    }
+  ]
+}
