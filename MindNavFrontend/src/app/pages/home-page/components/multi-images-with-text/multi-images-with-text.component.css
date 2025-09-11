@@ -1,44 +1,28 @@
 .container {
-  max-width: 1200px;  /* adjust if your design prefers 1140px or 1280px */
+  max-width: 100%;
+  /* يخليها فارشة */
   margin: 0 auto;
-  padding: 0 1rem;    /* small side padding for breathing space */
+  padding: 0 1.5rem;
 }
 
+/* Card Section */
 .component-card {
-  padding: 2rem 1rem;
-  background: linear-gradient(to bottom right, #ffffff, #f3f6fa);
+  padding: 3rem 1.5rem;
   border-radius: 1.25rem;
-  width: 85%;
+  width: 80%;
+  /* كان 85% خليته 100% */
   margin: auto;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+
 }
 
-.person-img {
-  max-width: 320px;
-  width: 100%;
-  height: auto;
-  border-radius: 50%;
-  object-fit: cover;
-  box-shadow: 0 10px 20px rgba(52, 105, 159, 0.2);
-}
-
-.name {
-  color: #2f0d4a;
-  font-size: 1.25rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-}
-
-.strok-text {
-  color: transparent;
-  -webkit-text-stroke: 2px var(--secondary-color);
-}
+/* Title */
 
 .title {
   color: var(--secondary-color);
   font-size: 3rem;
   font-weight: bold;
   line-height: 1.2;
+  text-align: center;
 }
 
 .description {
@@ -52,11 +36,12 @@
   cursor: pointer;
 }
 
+/* Service Row */
 .service-row {
   transition: all 0.35s ease;
   border-radius: 1.25rem;
-  background: linear-gradient(145deg, #ffffff, #f2f2f2);
-  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.06);
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
   border: none;
 }
 
@@ -65,51 +50,73 @@
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
 }
 
+/* Service Image */
 .service-img {
   width: 100%;
-  max-width: 120px;
+  max-width: 100px;
   aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: 1rem;
-  transition: box-shadow 0.3s ease;
-  box-shadow: 0 6px 16px rgba(52, 105, 159, 0.2);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  box-shadow: 0 6px 16px rgba(52, 105, 159, 0.15);
 }
 
 .service-img:hover {
-  box-shadow: 0 10px 24px rgba(52, 105, 159, 0.3);
+  transform: scale(1.05);
+  box-shadow: 0 10px 24px rgba(52, 105, 159, 0.25);
 }
 
+/* Service Content */
 .service-title {
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   font-weight: 700;
   color: var(--secondary-color);
+  margin-bottom: 0.5rem;
 }
 
 .service-summary {
-  font-size: 1.05rem;
+  font-size: 1rem;
   color: var(--text-color);
   line-height: 1.6;
+}
+
+/* ================== Responsive ================== */
+@media (max-width: 992px) {
+  .title {
+    font-size: 2.4rem;
+  }
+
+  .service-img {
+    max-width: 90px;
+  }
 }
 
 @media (max-width: 768px) {
   .component-card {
     width: 100%;
+    padding: 2rem 1rem;
   }
 
-  .title {
-    font-size: 2.4rem;
-  }
+    .title {
+      font-size: 2.4rem;
+    }
 
-  .description {
-    font-size: 1rem;
+    .description {
+      font-size: 1rem;
+    }
+
+  .service-row {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.5rem;
   }
 
   .service-img {
-    max-width: 100px;
+    margin-bottom: 1rem;
   }
 
   .service-title {
-    font-size: 1.15rem;
+    font-size: 1.1rem;
   }
 
   .service-summary {
@@ -118,6 +125,10 @@
 }
 
 @media (max-width: 576px) {
+  .title {
+    font-size: 2rem;
+  }
+
   .service-title,
   .service-summary {
     text-align: center;

@@ -31,6 +31,16 @@
       "type": "multi-images-with-text",
       "fileName": "home-page/why-chooseUs"
     }
+    ,
+    {
+      "type": "app-text-with-one-image",
+      "fileName": "home-page/our-clients"
+    },
+    {
+      "type": "app-text-with-one-image",
+      "fileName": "about-us"
+    }
+
   ],
   "serviceComponents": [
     {
