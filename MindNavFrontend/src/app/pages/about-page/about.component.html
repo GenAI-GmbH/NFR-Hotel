@@ -60,6 +60,13 @@
           [fileName]="comp.fileName"
         ></app-our-client>
       </div>
+      <div *ngSwitchCase="'multi-text-with-image'">
+        <app-multi-text-with-image
+          [data]="comp.details"
+          [language]="language"
+          [fileName]="comp.fileName"
+        ></app-multi-text-with-image>
+      </div>
     </ng-container>
   </div>
 </div>

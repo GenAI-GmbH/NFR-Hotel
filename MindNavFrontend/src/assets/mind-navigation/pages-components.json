@@ -68,6 +68,10 @@
     {
       "type": "app-text-with-one-image",
       "fileName": "about-nada"
+    },
+    {
+      "type": "multi-text-with-image",
+      "fileName": "our-parteners"
     }
   ]
 }

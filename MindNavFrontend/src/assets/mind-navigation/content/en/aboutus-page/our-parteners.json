@@ -1,0 +1,39 @@
+{
+  "title": "Our Parteners",
+  "isDetails": false,
+  "services": [
+    {
+      "id": 1,
+
+      "titleTr": "Up Career",
+      "summary": "A company specialized in building personal brands and enhancing employment opportunities through professional marketing strategies. We help individuals showcase their skills and experience in the market by designing professional resumes, optimizing LinkedIn profiles, and providing marketing content that reflects a strong and attractive professional identity.",
+
+      "imageIconPath": "./assets/genai-agency/media/homeComponents/clients/upcareer-logo.png"
+    },
+    {
+      "id": 2,
+
+      "titleTr": "Teacher App",
+      "summary": "An educational app that provides a digital platform for teachers to showcase and sell their educational content professionally. Teachers can upload their lessons, set their preferred pricing or offer them for free, and reach interested students directly. Teacher App focuses on empowering teachers to build their personal brand and expand their educational impact through simple and effective digital tools.",
+
+      "imageIconPath": "./assets/genai-agency/media/homeComponents/clients/teacherApp.jpg"
+    },
+
+    {
+      "id": 4,
+
+      "titleTr": "Atef Al-Hoswa Law Firm",
+      "summary": "A leading legal firm providing comprehensive legal services to its clients, based on extensive experience and a strategic vision focused on delivering innovative and effective legal solutions. At Atef Al-Hoswa Law Firm, we believe that law is the foundation of trust and stability, and we are always committed to achieving the best outcomes according to the highest professional standards, while fully adhering to principles of integrity and transparency in all our legal services. Our qualified and experienced team provides specialized legal consultations to help clients navigate legal challenges with confidence and peace of mind.",
+
+      "imageIconPath": "./assets/genai-agency/media/homeComponents/clients/atef.jpg"
+    },
+    {
+      "id": 3,
+
+      "titleTr": "Mind Navigation",
+      "summary": "A marketing platform focused on career guidance strategies and building self-awareness as part of the personal branding journey. We work on empowering individuals to understand their strengths, set clear goals, and transform their professional vision into a compelling marketing message that attracts opportunities and opens doors to success.",
+
+      "imageIconPath": "./assets/genai-agency/media/homeComponents/clients/mindnav.png"
+    }
+  ]
+}
