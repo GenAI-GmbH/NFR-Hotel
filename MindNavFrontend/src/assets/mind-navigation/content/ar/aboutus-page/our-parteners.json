@@ -1,0 +1,48 @@
+{
+  "title": "شركاؤنا الاستراتيجيون والمتعاونون",
+  "isDetails": false,
+  "services": [
+    {
+      "id": 1,
+      "titleTr": "DPIC , مركز تطوير الأداء والتحسين",
+      "summary": "بيت الجودة في الاستشارات والتدريب — أكثر من 30 سنة في منطقة الشرق الأوسط وشمال إفريقيا.<br><h4 class='highlight-services mt-3 mb-2'>الخدمات:</h4>\n<ul>\n<li>دورات التدريب والتطوير</li>\n<li>تصميم أدوات التدريب</li>\n<li>خدمات التدريب للأعمال</li>\n<li>إدارة المؤتمرات والفعاليات</li>\n</ul>\n<h4 class='highlight-services mt-3 mb-2'>مجالات التدريب:</h4>\n<div class='field-of-training'>\n  <ul class='left-field'>\n    <li>حماية البيئة</li>\n    <li>الهندسة وتكنولوجيا المعلومات</li>\n    <li>الاستشعار عن بعد ونظم المعلومات الجغرافية</li>\n    <li>الفنادق والطعام</li>\n    <li>تقنيات البترول</li>\n    <li>برامج متنوعة</li>\n    <li>دبلومات</li>\n  </ul>\n  <ul class='right-field'>\n    <li>الشهادات المهنية</li>\n    <li>الشهادات المهنية</li>\n    <li>الدورات السريعة</li>\n    <li>برامج المهارات الناعمة والإدارية</li>\n    <li>التسويق والمبيعات وإدارة علاقات العملاء</li>\n    <li>الجودة وستة سيغما</li>\n    <li>المالية والاقتصاد</li>\n  </ul>\n</div>",
+      "imageIconPath": "./assets/mind-navigation/media/aboutusComponents/Dpic.png"
+    },
+    {
+      "id": 2,
+      "titleTr": "د. سارة هلال، اصنع إرثك",
+      "summary": "مدربة | مدربة تميز الأداء | مدربة سعادة | مستشارة جودة.<br><br>أكثر من 17 سنة في تمكين الأفراد والمنظمات من خلال تدريب ممتع قائم على مؤشرات الأداء.<br><h4 class='mt-3 mb-2 services-title highlight-services'>الخدمات:</h4>\n<ul class='text-black'>\n<li class='mb-2'><span>برامج التدريب والتطوير</span></li>\n<li class='mb-2'><span>القيادة وتدريب السعادة</span></li>\n<li class='mb-2'><span>استشارات إدارة الجودة</span></li>\n<li class='mb-2'><span>التوجيه والإرشاد للأعمال</span></li>\n</ul>عملت مع: أوركيديا للأدوية · IECD مصر · مؤسسة هانز سيديل · جامعة القاهرة",
+      "imageIconPath": "./assets/mind-navigation/media/aboutusComponents/Dr. Sara  Helal.png"
+    },
+    {
+      "id": 3,
+      "titleTr": "هدى نور — مدربة الحياة والتعافي من الإدمان",
+      "summary": "مزود خدمات مهنية | مدربة | مختصة في التعلم والتطوير.<br><br>مسارات مهنية، تدريب على التوظيف، ودعم قانوني وتجاري للشركات الناشئة والشباب.<br><h4 class='highlight-services mt-3 mb-2 services-title'>الخدمات:</h4>\n<ul class='text-black'>\n<li class='mb-2'><span>الاستشارات الفردية والعائلية</span></li>\n<li class='mb-2'><span>التعافي من الإدمان واعتماد الشركاء</span></li>\n<li class='mb-2'><span>تنظيم العواطف ودعم الانتقال الحياتي</span></li>\n</ul>المهمة: التعافي المستند إلى الروحانية، الاتصال، والتحول المستدام.",
+      "imageIconPath": "./assets/mind-navigation/media/aboutusComponents/Hoda Nour.png"
+    },
+    {
+      "id": 4,
+      "titleTr": "الفايز، الشريك الاستشاري القانوني والضريبي",
+      "summary": "حلول قانونية وضرائبية ومحاسبية شاملة للحفاظ على التزام الشركات الناشئة وقابليتها للنمو.<br><h4 class='highlight-services mt-3 mb-2 services-title'>الخدمات:</h4>\n<ul class='text-black'>\n<li class='mb-2'><span>الاستشارات القانونية وصياغة العقود</span></li>\n<li class='mb-2'><span>تأسيس الشركات وإنشاء الكيانات القانونية</span></li>\n<li class='mb-2'><span>تقديم الإقرارات الضريبية</span></li>\n<li class='mb-2'><span>إدارة الفواتير والمحاسبة</span></li>\n<li class='mb-2'><span>الامتثال التنظيمي وتعديلات الكيان</span></li>\n<li class='mb-2'><span>الدعم في الوثائق والإدارة الحاكمة للشركات</span></li>\n</ul>",
+      "imageIconPath": "./assets/mind-navigation/media/aboutusComponents/Al Faiz.png"
+    },
+    {
+      "id": 5,
+      "titleTr": "GenAI Consultant",
+      "summary": "تمكين الشركات بحلول مبتكرة تعزز النمو والنجاح.<br>السعي للاستفادة من قوة التكنولوجيا لتقديم خدمات مصممة لتلبية احتياجات العملاء المتغيرة.<br><h4 class='highlight-services mt-3 mb-2 services-title'>خدمات التسويق</h4>\n<ul class='text-red'>\n<li class='mb-2'><span>حملات وإدارة وسائل التواصل الاجتماعي</span></li>\n<li class='mb-2'><span>إنشاء المحتوى وكتابة النصوص</span></li>\n<li class='mb-2'><span>أبحاث السوق ورؤى المستهلكين</span></li>\n<li class='mb-2'><span>تحسين محركات البحث والإعلانات الرقمية</span></li>\n</ul>\n<h4 class='highlight-services mt-3 mb-2 services-title'>خدمات البرمجيات</h4>\n<ul class='text-red'>\n<li class='mb-2'><span>تطوير تطبيقات ويب وموبايل مخصصة</span></li>\n<li class='mb-2'><span>تطوير البرمجيات المؤسسية</span></li>\n<li class='mb-2'><span>تكامل الأنظمة وتطوير APIs</span></li>\n<li class='mb-2'><span>ضمان الجودة والاختبار</span></li>\n<li class='mb-2'><span>الصيانة والدعم الفني</span></li>\n</ul>",
+      "imageIconPath": "./assets/mind-navigation/media/aboutusComponents/GenAI Consultant.png"
+    },
+    {
+      "id": 6,
+      "titleTr": "Up Career",
+      "summary": "شركة متخصصة في بناء العلامات الشخصية وتعزيز فرص التوظيف من خلال استراتيجيات تسويقية مهنية. نساعد الأفراد على عرض مهاراتهم وخبراتهم في السوق.<br><h4 class='highlight-services mt-3 mb-2 highlight-services'>الخدمات:</h4>\n<ul class='text-black'>\n<li class='mb-2'>برنامج التدريب والتوجيه المهني (Catch, Craft, Commit, Connect)</li>\n<li class='mb-2'>كتابة السيرة الذاتية ومهارات المقابلة</li>\n<li class='mb-2'>مهارات العمل الأساسية للشباب (EWS)</li>\n<li class='mb-2'>الإرشاد والتخطيط الشخصي للوظائف</li>\n<li class='mb-2'>دعم التوظيف والتعيين</li>\n<li class='mb-2'>استشارات قانونية وضريبية وخدمات الأعمال للشركات الناشئة (دعم التأسيس الأساسي)</li>\n</ul>",
+      "imageIconPath": "./assets/mind-navigation/media/aboutusComponents/Up Career.png"
+    },
+    {
+      "id": 7,
+      "titleTr": "دعاء علي، مدربة ومستمرة تطوير وإرشاد مهني",
+      "summary": "مزود خدمات مهنية | مدربة | مختصة في التعلم والتطوير.<br><br>مسارات مهنية، تدريب على التوظيف، ودعم قانوني وتجاري للشركات الناشئة والشباب.<br><h4 class='highlight-services mt-3 mb-2 services-title'>الخدمات:</h4>\n<ul class='text-black'>\n<li class='mb-2'><span>برنامج التدريب والتوجيه المهني (Catch, Craft, Commit, Connect)</span></li>\n<li class='mb-2'><span>كتابة السيرة الذاتية ومهارات المقابلة</span></li>\n<li class='mb-2'><span>مهارات العمل الأساسية للشباب (EWS)</span></li>\n<li class='mb-2'><span>الإرشاد والتخطيط الشخصي للوظائف</span></li>\n<li class='mb-2'><span>دعم التوظيف والتعيين</span></li>\n<li class='mb-2'><span>استشارات قانونية وضريبية وخدمات الأعمال للشركات الناشئة (دعم التأسيس الأساسي)</span></li>\n</ul>",
+      "imageIconPath": "./assets/mind-navigation/media/aboutusComponents/Doaa Ali.png"
+    }
+  ]
+}

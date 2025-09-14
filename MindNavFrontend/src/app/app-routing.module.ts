@@ -175,6 +175,7 @@ const routes: Routes = [
   { path: ':lang/admin/dashboard', component: DashboardEditorComponent, canActivate: [dashboardLoginGuard] },
   { path: ':lang/admin/login', component: DashboardLoginComponent },
   { path: '**', component: NotfoundPageComponent },
+  
 ];
 
 @NgModule({

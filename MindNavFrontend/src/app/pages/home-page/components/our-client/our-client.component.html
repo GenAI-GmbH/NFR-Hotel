@@ -1,5 +1,5 @@
 <section class="container">
-<h3>
+<h3 class="section-title text-center mb-3 service-title" *ngIf="data?.details?.title">
   {{ data.details.title.split(" ")[0] }}
   <span> {{ data.details.title.split(" ")[1] }}</span>
 </h3>
@@ -11,21 +11,14 @@
   [showIndicators]="true"
 >
   <ng-template let-items pTemplate="item">
-    <div class="row">
-      <div
-        class="col-6 col-sm-4 col-md-3"
-        *ngFor="let item of items; let i = index"
-      >
-        <div
-          class="text-center p-3"
-          [ngClass]="{ pointer: item.link }"
-          (click)="openLink(item.link)"
-        >
-          <img [src]="item.image" [alt]="item.name" class="w-100" />
-          <!-- <h4 class="card-title">{{ item.name }}</h4> -->
+    <div class="d-flex justify-content-center flex-nowrap">
+      <div class="col-6 col-sm-4 col-md-3" *ngFor="let item of items; let i = index">
+        <div class="text-center p-3" [ngClass]="{ pointer: item.link }" (click)="openLink(item.link)">
+          <img [src]="item.image" [alt]="item.name" class="w-80" />
         </div>
       </div>
     </div>
+
   </ng-template>
 </p-carousel>
 </section>

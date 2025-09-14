@@ -1,6 +1,6 @@
 <section class="container">
 <div class="optimize mt-3 container" [id]="data?.id">
-  <h3 class="section-title text-center mb-3" *ngIf="data?.title">
+  <h3 class="section-title text-center mb-3 service-title" *ngIf="data?.title">
     {{ data.title.split(" ")[0] }}
     <span>{{ data.title.split(" ").slice(1).join(" ") }}</span>
   </h3>
@@ -19,13 +19,7 @@
       </h3>
       <div class="description mb-4" [innerHTML]="item.summary"></div>
 
-      <button
-        class="details-btn"
-        [routerLink]="getDetailsUrl(item)"
-        *ngIf="data.isDetails"
-      >
-        {{ "details" | translate }}
-      </button>
+     
     </div>
 
     <div
@@ -40,6 +34,15 @@
           [alt]="item.imageAlt"
         />
       </div>
+      <!-- قائمة الخدمات -->
+      <div  class="description mb-4 " [innerHTML]="item.summary"></div>
+      
+      <ul  *ngIf="item.servicesList?.length">
+        <li  *ngFor="let service of item.servicesList">
+          {{ service }}
+        </li>
+      </ul>
+
     </div>
   </div>
 </div>

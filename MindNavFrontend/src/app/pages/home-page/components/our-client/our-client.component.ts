@@ -24,17 +24,21 @@ export class OurClientComponent implements OnInit {
     return groups;
   }
 
-  updateGroupedServices() {
-    const screenWidth = window.innerWidth;
+ updateGroupedServices() {
+  const screenWidth = window.innerWidth;
 
-    if (screenWidth >= 767) {
-      this.groupedServices = this.groupArray(this.data.details.services, 8);
-    } else if (screenWidth >= 576 && screenWidth < 767) {
-      this.groupedServices = this.groupArray(this.data.details.services, 6);
-    } else if (screenWidth < 576) {
-      this.groupedServices = this.groupArray(this.data.details.services, 4);
-    }
+  let chunkSize = 3; // افتراضي 3 لكل slide
+  if (screenWidth >= 767) {
+    chunkSize = 4; // 3 صور على الديسكتوب
+  } else if (screenWidth >= 576 && screenWidth < 767) {
+    chunkSize = 2; // 2 صور على التابلت
+  } else if (screenWidth < 576) {
+    chunkSize = 1; // 1 صورة على الموبايل
   }
+
+  this.groupedServices = this.groupArray(this.data.details.services, chunkSize);
+}
+
   openLink(link: string) {
     if (link) {
       window.open(link, '_blank');

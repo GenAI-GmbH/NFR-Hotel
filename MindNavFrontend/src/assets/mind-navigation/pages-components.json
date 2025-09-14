@@ -33,8 +33,8 @@
     }
     ,
     {
-      "type": "app-text-with-one-image",
-      "fileName": "home-page/our-clients"
+      "type": "clients",
+      "fileName": "home-page/clients"
     },
     {
       "type": "app-text-with-one-image",
@@ -53,22 +53,7 @@
     }
   ],
   "aboutusComponents": [
-    {
-      "type": "app-text-with-one-image",
-      "fileName": "about-us"
-    },
-    {
-      "type": "one-image-with-text",
-      "fileName": "our-mission"
-    },
-    {
-      "type": "app-text-with-one-image",
-      "fileName": "our-vision"
-    },
-    {
-      "type": "app-text-with-one-image",
-      "fileName": "about-nada"
-    },
+    
     {
       "type": "multi-text-with-image",
       "fileName": "our-parteners"
