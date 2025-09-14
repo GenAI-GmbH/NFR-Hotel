@@ -18,7 +18,7 @@
       "name": "GMZ"
     },
     {
-      "image": "./assets/mind-navigation/media/homeComponents/clients/Disney.jpg",
+      "image": "./assets/mind-navigation/media/homeComponents/clients/Dpic.png",
       "name": "Disney"
     },
     {
@@ -33,6 +33,6 @@
       "image": "./assets/mind-navigation/media/homeComponents/clients/up career.png",
       "name": "up career"
     }
-    
+
   ]
 }
