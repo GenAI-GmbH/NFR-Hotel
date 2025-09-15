@@ -1,6 +1,7 @@
 {
   "title": "Our Clients",
   "services": [
+   
     {
       "image": "./assets/mind-navigation/media/homeComponents/clients/Beaylthy.jpg",
       "name": "Beaylthy"
@@ -19,7 +20,7 @@
     },
     {
       "image": "./assets/mind-navigation/media/homeComponents/clients/Dpic.png",
-      "name": "Dpic"
+      "name": "Disney"
     },
     {
       "image": "./assets/mind-navigation/media/homeComponents/clients/Magicnize.jpg",
@@ -33,6 +34,7 @@
       "image": "./assets/mind-navigation/media/homeComponents/clients/up career.png",
       "name": "up career"
     }
+
     
   ]
 }

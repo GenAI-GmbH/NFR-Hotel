@@ -30,6 +30,10 @@
     {
       "type": "multi-images-with-text",
       "fileName": "home-page/why-chooseUs"
+    },
+    {
+      "type": "app-one-image-with-text",
+      "fileName": "home-page/Start Your Job Search"
     }
     ,
     {
@@ -53,7 +57,7 @@
     }
   ],
   "aboutusComponents": [
-    
+
     {
       "type": "multi-text-with-image",
       "fileName": "our-parteners"

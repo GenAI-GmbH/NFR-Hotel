@@ -70,17 +70,16 @@ body {
   font-size: clamp(20px, 50vw, 40px);
   font-weight: 800;
   text-align: center;
-  color: var(--secondary-color);
   position: relative;
   text-transform: uppercase;
   span {
-    color: #652c8f;
+    color: var(--secondary-color);
   }
   &::after {
     content: "";
     width: 80px;
     height: 4px;
-    background: var(--primary-color);
+    background: var(--secondary-color);
     display: block;
     margin: 0.75rem auto 0;
     border-radius: 4px;
@@ -192,6 +191,17 @@ a {
 
 h2 {
   font-size: 1.5rem;
+  margin: 0.5rem 0 1.6rem;
+}
+
+h2::after {
+  content: "";
+  width: 80px;
+  height: 4px;
+  background: var(--primary-color);
+  display: block;
+  margin: 0.75rem auto 0;
+  border-radius: 4px;
 }
 /*دي كلاسات للمحتوي اللي جاي من ال json*/
 
@@ -275,4 +285,21 @@ h2 {
     padding-left: 0.5rem;
     margin-bottom: 0;
   }
+}
+
+.cta-btn {
+  margin-top: 1rem;
+  padding: 0.75rem 1.5rem;
+  background-color: #f68c1f;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cta-btn:hover {
+  background-color: #d97706;
+  transform: translateY(-2px);
 }
