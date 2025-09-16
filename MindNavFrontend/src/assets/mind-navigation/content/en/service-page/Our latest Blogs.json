@@ -1,0 +1,180 @@
+{
+  "title": "Our Services",
+  "isDetails": true,
+  "services": [
+    {
+      "id": 1,
+      "title": "HR Consultation",
+      "titleTr": "HR Consultation",
+      "summary": "Innovative solutions to enhance HR systems and achieve organizational efficiency.",
+      "articleCode": "marketingServices__11111",
+      "imageIconPath": "./assets/mind-navigation/media/homeComponents/our-services/Startup_Outline-2 6.png",
+"htmlContent": " <h4> <p>Most people don’t have a clear career direction. That’s a problem. Without a plan, you drift. This guide will help you create a realistic, structured plan to move forward.</p><ul><li><strong>1. Start With Self-Assessment</strong><br>What are you good at?<br>What are your interests?<br>What are your values?<br>Use tools like MINDNAV’s psychometric test to clarify your answers.<br><br></li><li><strong>2. Set a Long-Term Goal</strong><br>Choose a goal for the next 3–5 years.<br>Example: Become a senior UX designer in a remote-first company<br><br></li><li><strong>3. Break It Into Smaller Steps</strong><br>Each year should have clear milestones.<br>Example:<br>Year 1: Build portfolio, take 2 courses<br>Year 2: Freelance, apply to junior roles<br>Year 3: Switch to mid-level full-time role<<br><br></li><li><strong>4. Build Skills and Experience</strong><br>Don't rely only on degrees. Use:<br>- Online courses<br>- Volunteering<br>- Freelance gigs<br>Track every skill you gain.<br><br></li><li><strong>5. Track Progress Every 3 Months</strong><br>Ask:<br>- What did I learn?<br>- What did I try?<br>- What’s next?<br><br></li><li><strong>6. Stay Flexible</strong><br>Career paths change. Adjust your plan as you grow.<br><br></li></ul><p><strong>Conclusion</strong><br>You can’t control the job market, but you can control your direction. Start today. One small step each week is better than drifting for years.<br><br><strong>Book your session now</strong> and get expert consultation for your needs.</p> </h4>"
+     , "imageUrl": "./assets/mind-navigation/media/homeComponents/our-services/Startup_Outline-2 6.png",
+      "video": "",
+      "icon": "faChartLine",
+      "meta": {
+        "title": "Unlock Your Business Potential: Tailored Strategic Growth Plans for Middle Eastern SMEs",
+        "description": "Explore how tailored strategic growth plans can unlock unprecedented business potential for SMEs in the Middle East, leading to optimized performance and increased market share.",
+        "keywords": "strategic growth plans, Middle Eastern SMEs, business success, tailored strategies, market expansion, business growth, business strategy, competitive edge, market analysis",
+        "og:title": "Unlock Your Business Potential: Strategic Growth Plans in the Middle East",
+        "og:description": "Discover bespoke strategic growth plans designed for SMEs in the Middle East to enhance their market presence and ensure sustainable business growth.",
+        "og:type": "article",
+        "og:url": "http://localhost:4200/en/details/service-page/marketing-services/strategic-growth-plans",
+        "og:image": "http://localhost:4200/assets/template/icons/strategic-growth-plans-icon-home.png",
+        "twitter:title": "Explore Tailored Strategic Growth Plans for SMEs in the Middle East",
+        "twitter:description": " What to include in your application, how to write answers that attract recruiters, and what mistakes to avoid.",
+        "twitter:image": "http://localhost:4200/assets/mind-navigation/media/homeComponents/our-services/Startup_Outline-2 5.png",
+        "twitter:card": "summary_large_image"
+      },
+      "category": "oneImage",
+      "imageAlt": "Overview of tailored strategic growth plans for Middle Eastern SMEs ICON.",
+      "imageUrlALt": "Detailed AI implementation strategies by GenAI-Consultant for business transformation and innovation."
+    },
+        {
+      "id": 2,
+      "title": "Outsourcing",
+      "titleTr": "Outsourcing",
+      "summary": "Providing flexible and efficient outsourcing services to meet your company's needs.",
+      "articleCode": "marketingServices__11111",
+      "imageIconPath": "./assets/mind-navigation/media/homeComponents/our-services/Startup_Outline-2 1.png",
+"htmlContent": " <h4> <p>Most people don’t have a clear career direction. That’s a problem. Without a plan, you drift. This guide will help you create a realistic, structured plan to move forward.</p><ul><li><strong>1. Start With Self-Assessment</strong><br>What are you good at?<br>What are your interests?<br>What are your values?<br>Use tools like MINDNAV’s psychometric test to clarify your answers.<br><br></li><li><strong>2. Set a Long-Term Goal</strong><br>Choose a goal for the next 3–5 years.<br>Example: Become a senior UX designer in a remote-first company<br><br></li><li><strong>3. Break It Into Smaller Steps</strong><br>Each year should have clear milestones.<br>Example:<br>Year 1: Build portfolio, take 2 courses<br>Year 2: Freelance, apply to junior roles<br>Year 3: Switch to mid-level full-time role<<br><br></li><li><strong>4. Build Skills and Experience</strong><br>Don't rely only on degrees. Use:<br>- Online courses<br>- Volunteering<br>- Freelance gigs<br>Track every skill you gain.<br><br></li><li><strong>5. Track Progress Every 3 Months</strong><br>Ask:<br>- What did I learn?<br>- What did I try?<br>- What’s next?<br><br></li><li><strong>6. Stay Flexible</strong><br>Career paths change. Adjust your plan as you grow.<br><br></li></ul><p><strong>Conclusion</strong><br>You can’t control the job market, but you can control your direction. Start today. One small step each week is better than drifting for years.<br><br><strong>Book your session now</strong> and get expert consultation for your needs.</p> </h4>"
+     , "imageUrl": "./assets/mind-navigation/media/homeComponents/our-services/Startup_Outline-2 1.png",
+      "video": "",
+      "icon": "faChartLine",
+      "meta": {
+        "title": "Unlock Your Business Potential: Tailored Strategic Growth Plans for Middle Eastern SMEs",
+        "description": "Explore how tailored strategic growth plans can unlock unprecedented business potential for SMEs in the Middle East, leading to optimized performance and increased market share.",
+        "keywords": "strategic growth plans, Middle Eastern SMEs, business success, tailored strategies, market expansion, business growth, business strategy, competitive edge, market analysis",
+        "og:title": "Unlock Your Business Potential: Strategic Growth Plans in the Middle East",
+        "og:description": "Discover bespoke strategic growth plans designed for SMEs in the Middle East to enhance their market presence and ensure sustainable business growth.",
+        "og:type": "article",
+        "og:url": "http://localhost:4200/en/details/service-page/marketing-services/strategic-growth-plans",
+        "og:image": "http://localhost:4200/assets/template/icons/strategic-growth-plans-icon-home.png",
+        "twitter:title": "Explore Tailored Strategic Growth Plans for SMEs in the Middle East",
+        "twitter:description": "Learn how strategic growth plans specifically tailored for the Middle Eastern market can drive SME success and market dominance.",
+        "twitter:image": "http://localhost:4200/assets/mind-navigation/media/homeComponents/our-services/Startup_Outline-2 1.png",
+        "twitter:card": "summary_large_image"
+      },
+      "category": "oneImage",
+      "imageAlt": "Overview of tailored strategic growth plans for Middle Eastern SMEs ICON.",
+      "imageUrlALt": "Detailed AI implementation strategies by GenAI-Consultant for business transformation and innovation."
+    },
+       {
+      "id": 3,
+      "title": "Recruiting",
+      "titleTr": "Recruiting",
+      "summary": "Assisting you in finding the best talents that align with your business goals.",
+      "articleCode": "marketingServices__11111",
+      "imageIconPath": "./assets/mind-navigation/media/homeComponents/our-services/Startup_Outline-2 2.png",
+"htmlContent": " <h4> <p>Most people don’t have a clear career direction. That’s a problem. Without a plan, you drift. This guide will help you create a realistic, structured plan to move forward.</p><ul><li><strong>1. Start With Self-Assessment</strong><br>What are you good at?<br>What are your interests?<br>What are your values?<br>Use tools like MINDNAV’s psychometric test to clarify your answers.<br><br></li><li><strong>2. Set a Long-Term Goal</strong><br>Choose a goal for the next 3–5 years.<br>Example: Become a senior UX designer in a remote-first company<br><br></li><li><strong>3. Break It Into Smaller Steps</strong><br>Each year should have clear milestones.<br>Example:<br>Year 1: Build portfolio, take 2 courses<br>Year 2: Freelance, apply to junior roles<br>Year 3: Switch to mid-level full-time role<<br><br></li><li><strong>4. Build Skills and Experience</strong><br>Don't rely only on degrees. Use:<br>- Online courses<br>- Volunteering<br>- Freelance gigs<br>Track every skill you gain.<br><br></li><li><strong>5. Track Progress Every 3 Months</strong><br>Ask:<br>- What did I learn?<br>- What did I try?<br>- What’s next?<br><br></li><li><strong>6. Stay Flexible</strong><br>Career paths change. Adjust your plan as you grow.<br><br></li></ul><p><strong>Conclusion</strong><br>You can’t control the job market, but you can control your direction. Start today. One small step each week is better than drifting for years.<br><br><strong>Book your session now</strong> and get expert consultation for your needs.</p> </h4>"
+     , "imageUrl": "./assets/mind-navigation/media/homeComponents/our-services/Startup_Outline-2 2.png",
+      "video": "",
+      "icon": "faChartLine",
+      "meta": {
+        "title": "Unlock Your Business Potential: Tailored Strategic Growth Plans for Middle Eastern SMEs",
+        "description": "Explore how tailored strategic growth plans can unlock unprecedented business potential for SMEs in the Middle East, leading to optimized performance and increased market share.",
+        "keywords": "strategic growth plans, Middle Eastern SMEs, business success, tailored strategies, market expansion, business growth, business strategy, competitive edge, market analysis",
+        "og:title": "Unlock Your Business Potential: Strategic Growth Plans in the Middle East",
+        "og:description": "Discover bespoke strategic growth plans designed for SMEs in the Middle East to enhance their market presence and ensure sustainable business growth.",
+        "og:type": "article",
+        "og:url": "http://localhost:4200/en/details/service-page/marketing-services/strategic-growth-plans",
+        "og:image": "http://localhost:4200/assets/template/icons/strategic-growth-plans-icon-home.png",
+        "twitter:title": "Explore Tailored Strategic Growth Plans for SMEs in the Middle East",
+        "twitter:description": "Learn how strategic growth plans specifically tailored for the Middle Eastern market can drive SME success and market dominance.",
+        "twitter:image": "http://localhost:4200/assets/template/media/homeComponents/marketing-services/strategic-growth-plans-details.jpg",
+        "twitter:card": "summary_large_image"
+      },
+      "category": "oneImage",
+      "imageAlt": "Overview of tailored strategic growth plans for Middle Eastern SMEs ICON.",
+      "imageUrlALt": "Detailed AI implementation strategies by GenAI-Consultant for business transformation and innovation."
+    },
+     {
+      "id":4,
+      "title": "Personal Development",
+      "titleTr": "Personal Development",
+      "summary": "Exceptional programs to develop individual skills and achieve professional growth.",
+      "articleCode": "marketingServices__11111",
+      "imageIconPath": "./assets/mind-navigation/media/homeComponents/our-services/Startup_Outline-2 3.png",
+"htmlContent": " <h4> <p>Most people don’t have a clear career direction. That’s a problem. Without a plan, you drift. This guide will help you create a realistic, structured plan to move forward.</p><ul><li><strong>1. Start With Self-Assessment</strong><br>What are you good at?<br>What are your interests?<br>What are your values?<br>Use tools like MINDNAV’s psychometric test to clarify your answers.<br><br></li><li><strong>2. Set a Long-Term Goal</strong><br>Choose a goal for the next 3–5 years.<br>Example: Become a senior UX designer in a remote-first company<br><br></li><li><strong>3. Break It Into Smaller Steps</strong><br>Each year should have clear milestones.<br>Example:<br>Year 1: Build portfolio, take 2 courses<br>Year 2: Freelance, apply to junior roles<br>Year 3: Switch to mid-level full-time role<<br><br></li><li><strong>4. Build Skills and Experience</strong><br>Don't rely only on degrees. Use:<br>- Online courses<br>- Volunteering<br>- Freelance gigs<br>Track every skill you gain.<br><br></li><li><strong>5. Track Progress Every 3 Months</strong><br>Ask:<br>- What did I learn?<br>- What did I try?<br>- What’s next?<br><br></li><li><strong>6. Stay Flexible</strong><br>Career paths change. Adjust your plan as you grow.<br><br></li></ul><p><strong>Conclusion</strong><br>You can’t control the job market, but you can control your direction. Start today. One small step each week is better than drifting for years.<br><br><strong>Book your session now</strong> and get expert consultation for your needs.</p> </h4>"
+     , "imageUrl": "./assets/mind-navigation/media/homeComponents/our-services/Startup_Outline-2 3.png",
+      "video": "",
+      "icon": "faChartLine",
+      "meta": {
+        "title": "Unlock Your Business Potential: Tailored Strategic Growth Plans for Middle Eastern SMEs",
+        "description": "Explore how tailored strategic growth plans can unlock unprecedented business potential for SMEs in the Middle East, leading to optimized performance and increased market share.",
+        "keywords": "strategic growth plans, Middle Eastern SMEs, business success, tailored strategies, market expansion, business growth, business strategy, competitive edge, market analysis",
+        "og:title": "Unlock Your Business Potential: Strategic Growth Plans in the Middle East",
+        "og:description": "Discover bespoke strategic growth plans designed for SMEs in the Middle East to enhance their market presence and ensure sustainable business growth.",
+        "og:type": "article",
+        "og:url": "http://localhost:4200/en/details/service-page/marketing-services/strategic-growth-plans",
+        "og:image": "http://localhost:4200/assets/template/icons/strategic-growth-plans-icon-home.png",
+        "twitter:title": "Explore Tailored Strategic Growth Plans for SMEs in the Middle East",
+        "twitter:description": "Learn how strategic growth plans specifically tailored for the Middle Eastern market can drive SME success and market dominance.",
+        "twitter:image": "http://localhost:4200/assets/template/media/homeComponents/marketing-services/strategic-growth-plans-details.jpg",
+        "twitter:card": "summary_large_image"
+      },
+      "category": "oneImage",
+      "imageAlt": "Overview of tailored strategic growth plans for Middle Eastern SMEs ICON.",
+      "imageUrlALt": "Detailed AI implementation strategies by GenAI-Consultant for business transformation and innovation."
+    },
+        {
+      "id": 5,
+      "title": "Career Coaching",
+      "titleTr": "Career Coaching",
+      "summary": "Guiding you in successful career planning and honingyour skills to achieve your goals.",
+      "articleCode": "marketingServices__11111",
+      "imageIconPath": "./assets/mind-navigation/media/homeComponents/our-services/Startup_Outline-2 5.png",
+"htmlContent": " <h4> <p>Most people don’t have a clear career direction. That’s a problem. Without a plan, you drift. This guide will help you create a realistic, structured plan to move forward.</p><ul><li><strong>1. Start With Self-Assessment</strong><br>What are you good at?<br>What are your interests?<br>What are your values?<br>Use tools like MINDNAV’s psychometric test to clarify your answers.<br><br></li><li><strong>2. Set a Long-Term Goal</strong><br>Choose a goal for the next 3–5 years.<br>Example: Become a senior UX designer in a remote-first company<br><br></li><li><strong>3. Break It Into Smaller Steps</strong><br>Each year should have clear milestones.<br>Example:<br>Year 1: Build portfolio, take 2 courses<br>Year 2: Freelance, apply to junior roles<br>Year 3: Switch to mid-level full-time role<<br><br></li><li><strong>4. Build Skills and Experience</strong><br>Don't rely only on degrees. Use:<br>- Online courses<br>- Volunteering<br>- Freelance gigs<br>Track every skill you gain.<br><br></li><li><strong>5. Track Progress Every 3 Months</strong><br>Ask:<br>- What did I learn?<br>- What did I try?<br>- What’s next?<br><br></li><li><strong>6. Stay Flexible</strong><br>Career paths change. Adjust your plan as you grow.<br><br></li></ul><p><strong>Conclusion</strong><br>You can’t control the job market, but you can control your direction. Start today. One small step each week is better than drifting for years.<br><br><strong>Book your session now</strong> and get expert consultation for your needs.</p> </h4>"
+     , "imageUrl": "./assets/mind-navigation/media/homeComponents/our-services/Startup_Outline-2 5.png",
+      "video": "",
+      "icon": "faChartLine",
+      "meta": {
+        "title": "Unlock Your Business Potential: Tailored Strategic Growth Plans for Middle Eastern SMEs",
+        "description": "Explore how tailored strategic growth plans can unlock unprecedented business potential for SMEs in the Middle East, leading to optimized performance and increased market share.",
+        "keywords": "strategic growth plans, Middle Eastern SMEs, business success, tailored strategies, market expansion, business growth, business strategy, competitive edge, market analysis",
+        "og:title": "Unlock Your Business Potential: Strategic Growth Plans in the Middle East",
+        "og:description": "Discover bespoke strategic growth plans designed for SMEs in the Middle East to enhance their market presence and ensure sustainable business growth.",
+        "og:type": "article",
+        "og:url": "http://localhost:4200/en/details/service-page/marketing-services/strategic-growth-plans",
+        "og:image": "http://localhost:4200/assets/template/icons/strategic-growth-plans-icon-home.png",
+        "twitter:title": "Explore Tailored Strategic Growth Plans for SMEs in the Middle East",
+        "twitter:description": "Learn how strategic growth plans specifically tailored for the Middle Eastern market can drive SME success and market dominance.",
+        "twitter:image": "http://localhost:4200/assets/mind-navigation/media/homeComponents/our-services/Startup_Outline-2 6.png",
+        "twitter:card": "summary_large_image"
+      },
+      "category": "oneImage",
+      "imageAlt": "Overview of tailored strategic growth plans for Middle Eastern SMEs ICON.",
+      "imageUrlALt": "Detailed AI implementation strategies by GenAI-Consultant for business transformation and innovation."
+    },
+        {
+      "id": 6,
+      "title": "Why Self-Discovery Is the First Step to Career Success",
+      "titleTr": "From Student to Professional: How to Transition Smoothly",
+      "summary": "June 30, 2025 - 5 min read <br><br> Before applying anywhere, understand your values, skills, and interests. Here’s how self-awareness helps you choose the right path.",
+      "articleCode": "marketingServices__11111",
+      "imageIconPath": "./assets/mind-navigation/media/homeComponents/our-services/Startup_Outline-2 4.png",
+"htmlContent": " <h4> <p>Most people don’t have a clear career direction. That’s a problem. Without a plan, you drift. This guide will help you create a realistic, structured plan to move forward.</p><ul><li><strong>1. Start With Self-Assessment</strong><br>What are you good at?<br>What are your interests?<br>What are your values?<br>Use tools like MINDNAV’s psychometric test to clarify your answers.<br><br></li><li><strong>2. Set a Long-Term Goal</strong><br>Choose a goal for the next 3–5 years.<br>Example: Become a senior UX designer in a remote-first company<br><br></li><li><strong>3. Break It Into Smaller Steps</strong><br>Each year should have clear milestones.<br>Example:<br>Year 1: Build portfolio, take 2 courses<br>Year 2: Freelance, apply to junior roles<br>Year 3: Switch to mid-level full-time role<<br><br></li><li><strong>4. Build Skills and Experience</strong><br>Don't rely only on degrees. Use:<br>- Online courses<br>- Volunteering<br>- Freelance gigs<br>Track every skill you gain.<br><br></li><li><strong>5. Track Progress Every 3 Months</strong><br>Ask:<br>- What did I learn?<br>- What did I try?<br>- What’s next?<br><br></li><li><strong>6. Stay Flexible</strong><br>Career paths change. Adjust your plan as you grow.<br><br></li></ul><p><strong>Conclusion</strong><br>You can’t control the job market, but you can control your direction. Start today. One small step each week is better than drifting for years.<br><br><strong>Book your session now</strong> and get expert consultation for your needs.</p> </h4>"
+     , "imageUrl": "./assets/mind-navigation/media/homeComponents/our-services/Startup_Outline-2 4.png",
+      "video": "",
+      "icon": "faChartLine",
+      "meta": {
+        "title": "Unlock Your Business Potential: Tailored Strategic Growth Plans for Middle Eastern SMEs",
+        "description": "Explore how tailored strategic growth plans can unlock unprecedented business potential for SMEs in the Middle East, leading to optimized performance and increased market share.",
+        "keywords": "strategic growth plans, Middle Eastern SMEs, business success, tailored strategies, market expansion, business growth, business strategy, competitive edge, market analysis",
+        "og:title": "Unlock Your Business Potential: Strategic Growth Plans in the Middle East",
+        "og:description": "Discover bespoke strategic growth plans designed for SMEs in the Middle East to enhance their market presence and ensure sustainable business growth.",
+        "og:type": "article",
+        "og:url": "http://localhost:4200/en/details/service-page/marketing-services/strategic-growth-plans",
+        "og:image": "http://localhost:4200/assets/template/icons/strategic-growth-plans-icon-home.png",
+        "twitter:title": "Explore Tailored Strategic Growth Plans for SMEs in the Middle East",
+        "twitter:description": "Learn how strategic growth plans specifically tailored for the Middle Eastern market can drive SME success and market dominance.",
+        "twitter:image": "http://localhost:4200/assets/mind-navigation/media/homeComponents/our-services/Startup_Outline-2 4.png",
+        "twitter:card": "summary_large_image"
+      },
+      "category": "oneImage",
+      "imageAlt": "Overview of tailored strategic growth plans for Middle Eastern SMEs ICON.",
+      "imageUrlALt": "Detailed AI implementation strategies by GenAI-Consultant for business transformation and innovation."
+    }
+  ]
+}

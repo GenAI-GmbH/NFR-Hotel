@@ -49,5 +49,8 @@ export class AboutComponent implements OnInit, OnDestroy {
       this.routeSub.unsubscribe();
     }
   }
+   toggleDetails(item: any) {
+    item.showDetails = !item.showDetails;
+  }
 }
 

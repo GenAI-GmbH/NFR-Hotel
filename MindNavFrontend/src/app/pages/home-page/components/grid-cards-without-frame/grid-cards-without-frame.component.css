@@ -1,17 +1,37 @@
-/* ================== Service Card ================== */
+.container {
+  max-width: 1200px;  /* adjust if your design prefers 1140px or 1280px */
+  margin: 0 auto;
+  padding: 0 1rem;    /* small side padding for breathing space */
+}
+
+
+.section-heading {
+  font-size: 2.4rem;
+  font-weight: 800;
+  text-align: center;
+  color: var(--secondary-color);
+  margin-bottom: 3.5rem;
+  margin-top: 3.5rem;
+  position: relative;
+}
+
+.section-heading span {
+  color: var(--primary-color);
+}
+
+.section-heading::after {
+  content: "";
+  width: 80px;
+  height: 4px;
+  background: var(--secondary-color);
+  display: block;
+  margin: 0.75rem auto 0;
+  border-radius: 4px;
+}
+
 .service-card {
-  display: flex;
-  flex-direction: column;
-  /* يخلي الترتيب عمودي */
-  align-items: center;
-  /* يخلي كل حاجة في النص */
-  text-align: left;
-  /* النصوص تبقى متوسطة */
-  padding: 1.5rem;
-  border-radius: 16px;
-  background: #fff;
-  transition: all 0.3s ease-in-out;
-  height: 100%;
+  text-align: center;
+  /* يخلي الكلام في النص */
 }
 
 .service-card:hover {
@@ -19,52 +39,75 @@
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.1);
 }
 
-/* ================== Images ================== */
-.service-img-wrapper {
-  width: 100px;
-  /* حجم الصورة */ 
-  height: 80px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin: 0 auto 1rem;
-  /* الصورة تبقى في النص */
-}
-
-.service-img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  transition: transform 0.3s ease-in-out;
-}
-
-.service-card:hover .service-img {
-  transform: scale(1.05);
-}
-
-/* ================== Service Body ================== */
 .service-body {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  /* النصوص في النص */
-  justify-content: flex-start;
-  padding: 0 1rem;
+  padding: 1rem 1.25rem 1.5rem;
+  border: none; /* default: no border */
 }
 
-/* ================== Titles & Text ================== */
+.service-body.with-border {
+  border: 1px solid #ddd; 
+  border-top: none;
+  border-radius: 8px;
+}
+
+
 .service-title {
-  font-size: 0.9rem;
-  font-weight: 800;
+  font-size: 1.2rem;
+  font-weight: 700;
   color: var(--secondary-color);
-  margin-bottom: 0.5rem;
 }
 
 .service-summary {
-  font-size: 0.95rem;
   line-height: 1.5rem;
   color: #212529;
-  text-align: initial ;
-  text-align: center;
+  font-size: 1.1rem;
+}
+
+.service-summary span {
+  font-weight: 600;
+  color: var(--lapis-lazuli);
+  text-decoration: underline;
+}
+
+.service-img-wrapper {
+  height: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.service-img {
+  margin-left: 100px;
+}
+
+
+.service-card:hover .service-img {
+  transform: scale(1.03);
+}
+.service-img.side {
+  width: 120px;
+  height: 120px;
+}
+@media (max-width: 768px) {
+  .section-heading {
+    font-size: 1.9rem;
+  }
+
+  .service-title {
+    font-size: 1.1rem;
+  }
+
+  .service-summary {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .section-heading {
+    font-size: 1.7rem;
+  }
+
+  .service-summary {
+    font-size: 0.95rem;
+  }
 }

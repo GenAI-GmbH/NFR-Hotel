@@ -303,3 +303,28 @@ h2::after {
   background-color: #d97706;
   transform: translateY(-2px);
 }
+.service-img-wrapper {
+  height: auto;
+  display: flex;
+  justify-content:flex-start;
+  align-items: flex-start;
+}
+.service-img {
+  height: auto;
+  width: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  object-fit: cover;
+      /* يضمن إنها في النص */
+        margin-left: 25px;
+}
+
+@media (max-width: 576px) {
+  .service-img-wrapper {
+    justify-content: center !important;
+    /* الصورة تيجي في النص */
+    align-items:center !important;
+  }
+}
+

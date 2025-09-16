@@ -33,7 +33,7 @@ export class OurClientComponent implements OnInit {
   } else if (screenWidth >= 576 && screenWidth < 767) {
     chunkSize = 2; // 2 صور على التابلت
   } else if (screenWidth < 576) {
-    chunkSize = 1; // 1 صورة على الموبايل
+    chunkSize = 2; // 1 صورة على الموبايل
   }
 
   this.groupedServices = this.groupArray(this.data.details.services, chunkSize);

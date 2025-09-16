@@ -13,11 +13,7 @@
       <div class="html-content" [innerHTML]="data.content"></div>
 
       <!-- هنا الزرار -->
-      <button *ngIf="data?.buttonText && data?.buttonLink" [routerLink]="data.buttonLink" class="cta-btn">
-        {{ data.buttonText }}
-      </button>
-
-          <app-whatsapp-button [buttonText]="data?.buttontext" />
+     
 
     </div>
   </div>
