@@ -9,6 +9,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -24,9 +25,16 @@ public class EnrollerController {
     }
 
     @PostMapping
-    public Enroller createEnroller(@Valid @RequestBody EnrollerDTO dto) {
-        return service.saveEnroller(dto);
+    public Enroller createEnroller(
+            @RequestPart("data") @Valid EnrollerDTO dto,
+            @RequestPart(value = "cv", required = false) MultipartFile cv,
+            @RequestPart(value = "photo", required = false) MultipartFile photo,
+            @RequestPart(value = "projects", required = false) MultipartFile projects
+    ) {
+        return service.saveEnrollerWithFiles(dto, cv, photo, projects);
     }
+
+
 
 
     @GetMapping
