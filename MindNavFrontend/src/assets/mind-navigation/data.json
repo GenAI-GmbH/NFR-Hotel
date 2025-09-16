@@ -66,6 +66,15 @@
       "category": "service"
     }
   ],
+  "applicationForm":[
+    {
+      "type": "app-one-image-with-text",
+      "fileName": "home-page/Start Your Job Search",
+      "title": "Start Your Job Search",
+      "content": "<p>Find your dream job with us...</p>",
+      "imgsrc": "assets/images/job.png"
+    }
+  ],
   "mainServices": [
     {
       "id": 7,

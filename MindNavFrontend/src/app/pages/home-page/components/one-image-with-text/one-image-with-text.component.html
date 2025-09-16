@@ -8,13 +8,16 @@
       <img [src]="data.imgsrc" alt="section image" />
     </div>
 
-    <!-- Text + Button -->
+    <!-- Text -->
     <div class="text-col">
       <div class="html-content" [innerHTML]="data.content"></div>
 
-      <!-- هنا الزرار -->
-     
-
+      <!-- Dynamic Button (if exists) -->
+      <div class="btn-wrapper" *ngIf="data.buttonText && data.buttonLink">
+        <button class="btn-primary" [routerLink]="['/', language, data.buttonLink]">
+          {{ data.buttonText }}
+        </button>
+      </div>
     </div>
   </div>
 </div>

@@ -77,7 +77,7 @@ import { SignUpComponent } from './pages/auth/sign-up/sign-up.component';
 import { HeroWithOneImageComponent } from './pages/home-page/components/hero-with-one-image/hero-with-one-image.component';
 import { EDetailsPageComponent } from './pages/e-details-page/e-details-page.component';
 import { RatingModule } from 'primeng/rating';
-import { OneImageWithTextComponent } from './pages/about-page/components/one-image-with-text/one-image-with-text.component';
+import { OneImageWithTextComponent } from './pages/home-page/components/one-image-with-text/one-image-with-text.component';
 import { MultiImagesWithTextComponent } from './pages/home-page/components/multi-images-with-text/multi-images-with-text.component';
 import { GalleryComponent } from './pages/home-page/components/gallery/gallery.component';
 import { ArticaleComponent } from './pages/about-page/components/articale/articale.component';
@@ -109,6 +109,9 @@ import { OnlineStorePageComponent } from './pages/online-store-page/online-store
 import { RestaurantPageComponent } from './pages/restaurant-page/restaurant-page.component';
 import { BorderedIconCardComponent } from './root-components/bordered-icon-card/bordered-icon-card.component';
 import { VerticalStepsComponent } from './root-components/vertical-steps/vertical-steps.component';
+import { ApplicationformPageComponent } from './pages/applicationform-page/applicationform-page.component';
+
+
 
 const app = initializeApp(firebaseConfig);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -205,7 +208,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     OnlineStorePageComponent,
     RestaurantPageComponent,
     BorderedIconCardComponent,
-    VerticalStepsComponent
+    VerticalStepsComponent,
+    ApplicationformPageComponent
   ],
   imports: [
     BrowserModule,

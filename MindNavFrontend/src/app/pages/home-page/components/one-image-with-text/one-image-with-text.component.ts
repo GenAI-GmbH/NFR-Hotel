@@ -6,5 +6,6 @@ import { Component, Input } from '@angular/core';
   styleUrls: ['./one-image-with-text.component.css'],
 })
 export class OneImageWithTextComponent {
-  @Input() data!:any;
+  @Input() data!: any;
+  @Input() language!: string;   // 👈 Add this line
 }

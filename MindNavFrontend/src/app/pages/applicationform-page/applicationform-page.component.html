@@ -1,0 +1,23 @@
+<div class="container">
+  <!-- Section Title -->
+  <h2 class="main-title" [innerHTML]="data.title"></h2>
+
+  <div class="content-row">
+    <!-- Image -->
+    <div class="image-col">
+      <img [src]="data.imgsrc" alt="section image" />
+    </div>
+
+    <!-- Text -->
+    <div class="text-col">
+      <div class="html-content" [innerHTML]="data.content"></div>
+
+      <!-- Button -->
+      <a *ngIf="data.buttonText && data.buttonLink"
+         class="btn btn-primary mt-3"
+         [routerLink]="['/', data.buttonLink]">
+        {{ data.buttonText }}
+      </a>
+    </div>
+  </div>
+</div>

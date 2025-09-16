@@ -49,6 +49,8 @@ import { OnlineStorePageComponent } from './pages/online-store-page/online-store
 import { OnlineStoreResolver } from './pages/online-store-page/resolvers/online-store.resolver';
 import { RestaurantPageComponent } from './pages/restaurant-page/restaurant-page.component';
 import { RestaurantResolver } from './pages/restaurant-page/resolvers/restaurant.resolver';
+import { ApplicationformPageComponent } from './pages/applicationform-page/applicationform-page.component';
+import { ApplicationformResolver } from './pages/applicationform-page/Resolvers/applicationform.resolver';
 const routes: Routes = [
   //  ...StaticContentRoutes,
   //  ...HeroRoutes,
@@ -87,7 +89,12 @@ const routes: Routes = [
     component: DoctorPageComponent,
     resolve: { doctorData: DoctorResolver }
   },
-    {
+  {
+    path: ':lang/applicationform',
+    component: ApplicationformPageComponent,
+    resolve: { applicationData: ApplicationformResolver }
+  },
+  {
     path: ':lang/restaurant',
     component: RestaurantPageComponent,
     resolve: { restaurantData: RestaurantResolver }
