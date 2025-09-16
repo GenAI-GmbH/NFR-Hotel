@@ -70,17 +70,16 @@ body {
   font-size: clamp(20px, 50vw, 40px);
   font-weight: 800;
   text-align: center;
-  color: var(--secondary-color);
   position: relative;
   text-transform: uppercase;
   span {
-    color: #652c8f;
+    color: var(--secondary-color);
   }
   &::after {
     content: "";
     width: 80px;
     height: 4px;
-    background: var(--primary-color);
+    background: var(--secondary-color);
     display: block;
     margin: 0.75rem auto 0;
     border-radius: 4px;
@@ -91,11 +90,11 @@ body {
 }
 
 h3 {
-  font-size: 2.5em;
+  font-size: 1.5em;
   margin: 0.5em 0 1.6em;
   text-align: center;
+    color: var(--secondary-color);
   text-transform: uppercase;
-  color: var(--secondary-color);
   font-weight: 700;
   position: relative;
 }
@@ -192,4 +191,140 @@ a {
 
 h2 {
   font-size: 1.5rem;
+  margin: 0.5rem 0 1.6rem;
 }
+
+h2::after {
+  content: "";
+  width: 80px;
+  height: 4px;
+  background: var(--primary-color);
+  display: block;
+  margin: 0.75rem auto 0;
+  border-radius: 4px;
+}
+/*دي كلاسات للمحتوي اللي جاي من ال json*/
+
+
+.highlight-services {
+  color: #b8860b;
+  /* أصفر غامق */
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  font-weight: normal;
+  font-size: 1.2rem;
+}
+
+@media (max-width: 768px) {
+  .service-block {
+    display: flex;
+    flex-direction: column-reverse;
+    /* العمود الواحد فوق التاني */
+  }
+
+  .service-block .col-12.col-md-7,
+  .service-block .col-12.col-md-5 {
+    width: 80%;
+  }
+
+  /* نخلي الصورة دايمًا فوق النص */
+  .service-block .col-12.col-md-5 {
+    order: 0;
+    /* الصورة أول عنصر */
+    margin-bottom: 1rem;
+  }
+
+  .service-block .col-12.col-md-7 {
+    order: 1;
+    /* النص بعد الصورة */
+  }
+
+  .image-wrapper img {
+    max-height: 220px;
+    /* مناسب للموبايل */
+    width: 100%;
+    object-fit: contain;
+  }
+
+  
+  .description {
+    text-align: start;
+    font-size: 0.9rem;
+  }
+  .service-title{
+    text-align: center;
+  }
+}
+
+.field-of-training {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  /* مسافة بين القائمتين */
+  flex-wrap: wrap;
+  /* يخليهم يتصرفوا لو المساحة ضيقة */
+}
+
+.left-field,
+.right-field {
+  flex: 1;
+  list-style: disc;
+  padding-left: 1rem;
+}
+
+/* على الموبايل نخليهم يفضلوا جنب بعض */
+@media (max-width: 768px) {
+  .field-of-training {
+    flex-direction: row;
+    font-size: 0.8rem; ;
+    /* دايمًا صف واحد */
+  }
+
+  .left-field,
+  .right-field {
+    padding-left: 0.5rem;
+    margin-bottom: 0;
+  }
+}
+
+.cta-btn {
+  margin-top: 1rem;
+  padding: 0.75rem 1.5rem;
+  background-color: #f68c1f;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cta-btn:hover {
+  background-color: #d97706;
+  transform: translateY(-2px);
+}
+.service-img-wrapper {
+  height: auto;
+  display: flex;
+  justify-content:flex-start;
+  align-items: flex-start;
+}
+.service-img {
+  height: auto;
+  width: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  object-fit: cover;
+      /* يضمن إنها في النص */
+        margin-left: 25px;
+}
+
+@media (max-width: 576px) {
+  .service-img-wrapper {
+    justify-content: center !important;
+    /* الصورة تيجي في النص */
+    align-items:center !important;
+  }
+}
+

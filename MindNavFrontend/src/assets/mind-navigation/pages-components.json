@@ -6,6 +6,11 @@
     },
 
     {
+      "type": "clients",
+      "fileName": "home-page/clients"
+    },
+
+    {
       "type": "grid-without-frame",
       "fileName": "service-page/our-services"
     },
@@ -13,10 +18,16 @@
     {
       "type": "grid-with-frame",
       "fileName": "service-page/digital-services"
-    },
+    }
+    ,
     {
       "type": "grid-without-frame",
       "fileName": "service-page/guidance-services"
+    },
+    
+     {
+      "type": "app-one-image-with-text",
+      "fileName": "home-page/Start Your Job Search"
     },
     {
       "type": "grid-with-frame",
@@ -30,12 +41,10 @@
     {
       "type": "multi-images-with-text",
       "fileName": "home-page/why-chooseUs"
-    }
-    ,
-    {
-      "type": "app-text-with-one-image",
-      "fileName": "home-page/our-clients"
     },
+    
+    
+    
     {
       "type": "app-text-with-one-image",
       "fileName": "about-us"
@@ -53,22 +62,7 @@
     }
   ],
   "aboutusComponents": [
-    {
-      "type": "app-text-with-one-image",
-      "fileName": "about-us"
-    },
-    {
-      "type": "one-image-with-text",
-      "fileName": "our-mission"
-    },
-    {
-      "type": "app-text-with-one-image",
-      "fileName": "our-vision"
-    },
-    {
-      "type": "app-text-with-one-image",
-      "fileName": "about-nada"
-    },
+
     {
       "type": "multi-text-with-image",
       "fileName": "our-parteners"

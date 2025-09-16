@@ -1,39 +1,64 @@
 {
-  "title": "Our Parteners",
+  "title": "Our Strategic Partners & Collaborators",
   "isDetails": false,
   "services": [
     {
       "id": 1,
-
-      "titleTr": "Up Career",
-      "summary": "A company specialized in building personal brands and enhancing employment opportunities through professional marketing strategies. We help individuals showcase their skills and experience in the market by designing professional resumes, optimizing LinkedIn profiles, and providing marketing content that reflects a strong and attractive professional identity.",
-
-      "imageIconPath": "./assets/genai-agency/media/homeComponents/clients/upcareer-logo.png"
+      "titleTr": "DPIC , Development  Performance & improvement center",
+"summary": "Home of Quality in Consultation & Training — 30+ years in MENA.<br><h4 class='highlight-services mt-3 mb-2'>Services:</h4>\n<ul>\n<li>Training & Development Courses</li>\n<li>Designing Training Toolkits</li>\n<li>Training Business Services</li>\n<li>Conferences & Events Management</li>\n</ul>\n<h4 class='highlight-services mt-3 mb-2'>Field of Training:</h4>\n<div class='field-of-training'>\n  <ul class='left-field'>\n    <li>Environmental Protection</li>\n    <li>Engineering & IT</li>\n    <li>Remote Sensing & GIS</li>\n    <li>Hotels & Food</li>\n    <li>Petroleum Technology</li>\n    <li>Various Programs</li>\n    <li>Diplomas</li>\n  </ul>\n  <ul class='right-field'>\n    <li>Professional Certificates</li>\n    <li>Professional Certificates</li>\n    <li>Fast Track Courses</li>\n    <li>Soft Skills & Administrative Programs</li>\n    <li>Marketing, Sales & CRM</li>\n    <li>Quality & Six Sigma</li>\n    <li>Finance & Economics</li>\n  </ul>\n</div>"
+,      "imageIconPath": "./assets/mind-navigation/media/aboutusComponents/Dpic.png"
     },
     {
       "id": 2,
-
-      "titleTr": "Teacher App",
-      "summary": "An educational app that provides a digital platform for teachers to showcase and sell their educational content professionally. Teachers can upload their lessons, set their preferred pricing or offer them for free, and reach interested students directly. Teacher App focuses on empowering teachers to build their personal brand and expand their educational impact through simple and effective digital tools.",
-
-      "imageIconPath": "./assets/genai-agency/media/homeComponents/clients/teacherApp.jpg"
+      "titleTr": "Dr. Sara  Helal, Create Your  Legacy",
+      "summary": "Trainer | Performance Excellence Coach | Happiness Coach | Quality Consultant.<br><br>17+ years empowering individuals & organizations with gamified training and KPI-driven results.<br><h4 class='mt-3 mb-2 services-title highlight-services'>Services:</h4>\n<ul class='text-black'>\n<li class='mb-2'><span>Training & Development Programs</span></li>\n<li class='mb-2'><span>Leadership & Happiness Coaching</span></li>\n<li class='mb-2'><span>Quality Management Consulting</span></li>\n<li class='mb-2'><span>Business Mentoring</span></li>\n</ul>Worked with: Orchidia Pharmaceutical · IECD  Egypt · Hanns Seidel Foundation · Cairo University",
+      "imageIconPath": "./assets/mind-navigation/media/aboutusComponents/Dr. Sara  Helal.png"
     },
 
-    {
-      "id": 4,
-
-      "titleTr": "Atef Al-Hoswa Law Firm",
-      "summary": "A leading legal firm providing comprehensive legal services to its clients, based on extensive experience and a strategic vision focused on delivering innovative and effective legal solutions. At Atef Al-Hoswa Law Firm, we believe that law is the foundation of trust and stability, and we are always committed to achieving the best outcomes according to the highest professional standards, while fully adhering to principles of integrity and transparency in all our legal services. Our qualified and experienced team provides specialized legal consultations to help clients navigate legal challenges with confidence and peace of mind.",
-
-      "imageIconPath": "./assets/genai-agency/media/homeComponents/clients/atef.jpg"
-    },
     {
       "id": 3,
+      "titleTr": "Hoda Nour — Life & Addiction  Recovery   Coach",
+      "summary": "Career Services Provider | Trainer | Learning & Development Specialist.<br><br>Career pathways, employability training, and legal & business setup support for startups and youth.<br><h4 class='highlight-services''mt-3 mb-2 services-title >Services:</h4>\n<ul class='text-black'>\n<li class='mb-2'><span>Individual & Family Counseling</span></li>\n<li class='mb-2'><span>Addiction & Codependency Recovery</span></li>\n<li class='mb-2'><span>Emotional Regulation & Life Transition Support</span></li>\n</ul>Mission: Spiritually-rooted, recovery, connection, and sustainable transformation.",
+      "imageIconPath": "./assets/mind-navigation/media/aboutusComponents/Hoda Nour.png"
+    },
+   {
+      "id": 4,
 
-      "titleTr": "Mind Navigation",
-      "summary": "A marketing platform focused on career guidance strategies and building self-awareness as part of the personal branding journey. We work on empowering individuals to understand their strengths, set clear goals, and transform their professional vision into a compelling marketing message that attracts opportunities and opens doors to success.",
+      "titleTr": "Al Faiz , Legal & Tax Consulting Partner",
+      "summary": "Comprehensive legal, tax, and accounting solutions to keep startups compliant and scalable.<br><h4 class='highlight-services''mt-3 mb-2 services-title'>Services:</h4>\n<ul class='text-black'>\n<li class='mb-2'><span class=''>Legal Consultations & Contract Drafting</span></li>\n<li class='mb-2'><span class=''>Company Formation & Legal Entity Setup</span></li>\n<li class='mb-2'><span class=''>Tax Filing & Declarations</span></li>\n<li class='mb-2'><span class=''>Invoice & Billing Management</span></li>\n<li class='mb-2'><span class=''>Regulatory Compliance & Entity Modifications</span></li>\n<li class='mb-2'><span class=''>Corporate Documentation & Governance Support</span></li>\n</ul>"
+,
+      "imageIconPath": "./assets/mind-navigation/media/aboutusComponents/Al Faiz.png"
+      
+    }
+    ,
+   {
+      "id": 4,
 
-      "imageIconPath": "./assets/genai-agency/media/homeComponents/clients/mindnav.png"
+      "titleTr": "GenAI Consultant",
+"summary": "empower businesses with innovative solutions that drive growth and success.<br>strive to harness the power of technology to deliver tailored services that meet the evolving needs of our clients.<br><h4 class='highlight-services''mt-3 mb-2 services-title'>Marketing Services</h4>\n<ul class='text-red'>\n<li class='mb-2'><span class=''>Social Media Campaigns & Management</span></li>\n<li class='mb-2'><span class=''>Content Creation & Copywriting</span></li>\n<li class='mb-2'><span class=''>Market Research & Consumer Insights</span></li>\n<li class='mb-2'><span class=''>SEO & Digital Advertising</span></li>\n</ul>\n\n<h4 class='highlight-services''mt-3 mb-2 services-title'>Software Services</h4>\n<ul class='text-red'>\n<li class='mb-2'><span class=''>Custom Web & Mobile Applications</span></li>\n<li class='mb-2'><span class=''>Enterprise Software Development</span></li>\n<li class='mb-2'><span class=''>System Integration & API Development</span></li>\n<li class='mb-2'><span class=''>Quality Assurance & Testing</span></li>\n<li class='mb-2'><span class=''>Maintenance & Technical Support</span></li>\n</ul>"
+,
+      "imageIconPath": "./assets/mind-navigation/media/aboutusComponents/GenAI Consultant.png"
+      
+    }
+    ,
+   {
+      "id": 6,
+
+      "titleTr": "Up Career",
+"summary": "A company specialized in building personal brands and enhancing employment opportunities through professional marketing strategies. We help individuals showcase their skills and experience in the market.<br><h4 class='highlight-services''mt-3 mb-2 highlight-services'>Services:</h4>\n<ul class='text-black'>\n<li class='mb-2'>Career Coaching & Journaling Program (Catch, Craft, Commit, Connect)</li>\n<li class='mb-2'>Resume Writing & Interview Skills</li>\n<li class='mb-2'>Essential Work Skills for Youth (EWS)</li>\n<li class='mb-2'>Career Guidance & Personal Planning</li>\n<li class='mb-2'>Employment & Placement Support</li>\n<li class='mb-2'>Legal, Tax & Business Services Advisor for Startups (basic setup support)</li>\n</ul>"
+,
+      "imageIconPath": "./assets/mind-navigation/media/aboutusComponents/Up Career.png"
+      
+    }
+    ,
+   {
+      "id": 7,
+
+      "titleTr": "Doaa Ali , Career Coach and L&D Consultant",
+      "summary": "Career Services Provider | Trainer | Learning & Development Specialist.<br><br>Career pathways, employability training, and legal & business setup support for startups and youth.<br><h4 class='highlight-services''mt-3 mb-2 services-title'>Services:</h4>\n<ul class='text-black'>\n<li class='mb-2'><span class='fw-bold'>Career Coaching & Journaling Program</span> (Catch, Craft, Commit, Connect)</li>\n<li class='mb-2'><span class='fw-bold'>Resume Writing & Interview Skills</span></li>\n<li class='mb-2'><span class='fw-bold'>Essential Work Skills for Youth (EWS)</span></li>\n<li class='mb-2'><span class='fw-bold'>Career Guidance & Personal Planning</span></li>\n<li class='mb-2'><span class='fw-bold'>Employment & Placement Support</span></li>\n<li class='mb-2'><span class='fw-bold'>Legal, Tax & Business Services Advisor for Startups</span> (basic setup support)</li>\n</ul>"
+,
+      "imageIconPath": "./assets/mind-navigation/media/aboutusComponents/Doaa Ali.png"
+      
     }
   ]
 }

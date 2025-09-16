@@ -1,57 +1,38 @@
 {
-  "title": "Our Clients",
+  "title": "عملائنا",
   "services": [
     {
-      "image": "./assets/template/media/homeComponents/clients/TU-clausthal.jpg",
-      "name": "TU-Clausthal"
+      "image": "./assets/mind-navigation/media/homeComponents/clients/Beaylthy.jpg",
+      "name": "Beaylthy"
     },
     {
-      "image": "./assets/template/media/homeComponents/clients/upcareer-logo.png",
-      "name": "Up Career"
+      "image": "./assets/mind-navigation/media/homeComponents/clients/Captin dumpy.jpg",
+      "name": "Captin dumpy"
     },
     {
-      "image": "./assets/template/media/homeComponents/clients/IRIS.png",
-      "name": "IRIS GmbH"
+      "image": "./assets/mind-navigation/media/homeComponents/clients/GenAi.png",
+      "name": "GenAi"
     },
     {
-      "image": "./assets/template/media/homeComponents/clients/PMA.jpg",
-      "name": "PMA"
+      "image": "./assets/mind-navigation/media/homeComponents/clients/GMZ.png",
+      "name": "GMZ"
     },
     {
-      "image": "./assets/template/media/homeComponents/clients/algery.png",
-      "name": "Algery Project client"
+      "image": "./assets/mind-navigation/media/homeComponents/clients/Dpic.png",
+      "name": "Disney"
     },
     {
-      "image": "./assets/template/media/homeComponents/clients/drMohamed.png",
-      "name": "Drmohemd"
+      "image": "./assets/mind-navigation/media/homeComponents/clients/Magicnize.jpg",
+      "name": "Magicnize"
     },
     {
-      "image": "./assets/template/media/homeComponents/clients/gaiby.png",
-      "name": "Gabiy ERP"
+      "image": "./assets/mind-navigation/media/homeComponents/clients/Smartistic.png",
+      "name": "Smartistic"
     },
     {
-      "image": "./assets/template/media/homeComponents/clients/Elsbakhi-center.png",
-      "name": "Elsbakhi center"
-    },
-    {
-      "image": "./assets/template/media/homeComponents/clients/3aFashions.png",
-      "name": "3a Fashions client"
-    },
-    {
-      "image": "./assets/template/media/homeComponents/clients/comixat.jpg",
-      "name": "Comixat App"
-    },
-    {
-      "image": "./assets/template/media/homeComponents/clients/courseSqueezer.jpg",
-      "name": "Course Squeezer Channel"
-    },
-    {
-      "image": "./assets/template/media/homeComponents/clients/Egine.jpg",
-      "name": "Egene Website"
-    },
-    {
-      "image": "./assets/template/media/homeComponents/clients/youtube.jpg",
-      "name": "Book-Tip Channel"
+      "image": "./assets/mind-navigation/media/homeComponents/clients/up career.png",
+      "name": "up career"
     }
+
   ]
 }

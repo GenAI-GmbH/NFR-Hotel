@@ -7,7 +7,7 @@
 .section-title {
   font-size: 2.5rem;
   font-weight: 800;
-  color: var(--secondary-color);
+  color: #011c68;
   position: relative;
 }
 .section-title span {
@@ -18,7 +18,7 @@
   display: block;
   width: 80px;
   height: 4px;
-  background: var(--primary-color);
+  background: var(--secondary-color);
   border-radius: 4px;
   margin: 0.75rem auto 0;
 }
@@ -28,6 +28,7 @@
   background: #ffffff;
   border-radius: 1.5rem;
   padding: 1rem 0.5rem;
+  color: blue;
 }
 
 .service-block:hover {
@@ -37,11 +38,11 @@
 
 .service-title {
   font-weight: 700;
-  color: var(--secondary-color);
   align-items: flex-start;
   text-align: start;
   margin-bottom: 1.5rem;
 }
+
 
 .description {
   line-height: 1.5rem;
@@ -50,8 +51,8 @@
 }
 
 .image-wrapper img {
-  width: 100%;
-  height: auto;
+  width: 600px;
+  height: 100%;
   max-height: 320px;
   object-fit: contain;
   border-radius: 1.25rem;
@@ -78,29 +79,40 @@
   border-color: var(--secondary-color);
 }
 
+.highlight-services {
+  color: #b8860b;
+  /* أصفر غامق */
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  font-weight: normal;
+}
+h3{
+  color:#212529;
+}
+
 @media (max-width: 768px) {
-  .section-title {
-    font-size: 2rem;
+  /* نخلي الصورة فوق والنص تحتها */
+  .service-block {
+    text-align: center; /* يخلي النص مركز */
   }
 
-  .service-title {
-    font-size: 1.8rem;
+  .service-block .col-md-5 {
+    order: 1 !important; /* الصورة فوق */
+    margin-bottom: 1rem; /* مسافة تحت الصورة */
   }
 
+  .service-block .col-md-7 {
+    order: 2 !important; /* النص تحت الصورة */
+  }
+
+  .service-title, 
   .description {
-    font-size: 0.95rem;
+    text-align: center; /* النص يبقى متوسّط */
   }
 
   .image-wrapper img {
-    max-height: 220px;
-  }
-  /* text column should come before image */
-  .service-block .col-md-7 {
-    order: 1 !important;
-  }
-
-  /* image column should come after text */
-  .service-block .col-md-5 {
-    order: 2 !important;
+    max-height: 220px; /* حجم الصورة مناسب للموبايل */
+    width: 100%;       /* الصورة تاخد كل عرض الكول */
+    object-fit: contain;
   }
 }
