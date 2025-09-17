@@ -59,7 +59,7 @@
 
 
 .image-col img {
-  max-height: 350px; 
+  max-height: 350px;
   object-fit: contain;
 }
 
@@ -76,21 +76,37 @@
   }
 }
 
-
+.btn-wrapper {
+  display: block;
+  width: 100%;
+  text-align: center;
+  margin-top: 1rem;
+}
+.text-col {
+  display: flex;
+  flex-direction: column;
+  /* يخلي العناصر تحت بعض */
+  align-items: center;
+}
 .btn-primary {
   display: inline-block;
-  padding: 0.75rem 1.5rem;
-  background-color: #f68c1f;
+  margin-top: 1rem;
+  padding: 0.75rem 2rem;
+  background: linear-gradient(135deg, #f68c1f, #e67c0f);
   color: #fff;
   font-size: 1rem;
-  font-weight: bold;
+  font-weight: 600;
   border: none;
-  border-radius: 6px;
+  border-radius: 9999px;
+  /* بيضاوي بالكامل */
   cursor: pointer;
   text-decoration: none;
-  transition: background 0.3s ease;
+  box-shadow: 0 4px 10px rgba(246, 140, 31, 0.3);
+  transition: all 0.3s ease;
 }
 
 .btn-primary:hover {
-  background-color: #e67c0f;
+  background: linear-gradient(135deg, #e67c0f, #cc6f0d);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(230, 124, 15, 0.4);
 }

@@ -12,7 +12,7 @@
     <div class="text-col">
       <div class="html-content" [innerHTML]="data.content"></div>
 
-      <!-- Dynamic Button (if exists) -->
+      <!-- زرار تحت الليستة -->
       <div class="btn-wrapper" *ngIf="data.buttonText && data.buttonLink">
         <button class="btn-primary" [routerLink]="['/', language, data.buttonLink]">
           {{ data.buttonText }}
