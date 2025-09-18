@@ -1,23 +1,279 @@
-<div class="container">
-  <!-- Section Title -->
-  <h2 class="main-title" [innerHTML]="data.title"></h2>
+<div class="container mt-4 mb-auto"[id]="data?.details?.id" [dir]="language === 'ar' ? 'rtl' : 'ltr'">
+  <br>
+  <br>
+  <br>
+  <br>
+  <h1 class="text-center mb-4">“ Filling more fields increases your chances of being matched with the right opportunity.”</h1>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="row g-3">
 
-  <div class="content-row">
-    <!-- Image -->
-    <div class="image-col">
-      <img [src]="data.imgsrc" alt="section image" />
+    <h5 class="fw-bold text-warning">Personal Information</h5>
+
+    <!-- Full name -->
+    <div class="col-md-6">
+      <label class="form-label">Full name <span class="text-danger">*</span></label>
+      <input type="text" formControlName="fullName" class="form-control" placeholder="Enter your full name" />
+
+      <div *ngIf="form.get('fullName')?.errors && form.get('fullName')?.touched" class="alert alert-danger w-10 mt-1">
+        <p *ngIf="form.get('fullName')?.getError('required')" class="">
+          Full name is required
+        </p>
+        <p *ngIf="form.get('fullName')?.getError('minlength')" class="">
+          Must be at least 3 characters
+        </p>
+        <p *ngIf="form.get('fullName')?.getError('maxlength')" class="m-0">
+          Must be less than 50 characters
+        </p>
+      </div>
     </div>
 
-    <!-- Text -->
-    <div class="text-col">
-      <div class="html-content" [innerHTML]="data.content"></div>
+    <!-- Title -->
+    <div class="col-md-6">
+      <label class="form-label">Title</label>
+      <input type="text" formControlName="title" class="form-control" placeholder="Enter your title" />
+    </div>
 
-      <!-- Button -->
-      <a *ngIf="data.buttonText && data.buttonLink"
-         class="btn btn-primary mt-3"
-         [routerLink]="['/', data.buttonLink]">
-        {{ data.buttonText }}
-      </a>
+    <!-- Email -->
+    <div class="col-md-6">
+      <label class="form-label">Email <span class="text-danger">*</span></label>
+      <input type="email" formControlName="email" class="form-control" placeholder="Enter your email" />
+
+      <div *ngIf="form.get('email')?.errors && form.get('email')?.touched" class="alert alert-danger w-10 mt-1">
+        <p *ngIf="form.get('email')?.getError('required')" class="m-0">
+          Email is required
+        </p>
+        <p *ngIf="form.get('email')?.getError('email')" class="m-0">
+          Please enter a valid email address
+        </p>
+      </div>
+    </div>
+
+    <!-- Phone -->
+  <div class="col-md-6">
+    <label class="form-label">Phone number <span class="text-danger">*</span></label>
+    <input type="tel" formControlName="phone" class="form-control" placeholder="Enter your phone number" pattern="[0-9]*"
+      inputmode="numeric" />
+
+    <div *ngIf="form.get('phone')?.errors && form.get('phone')?.touched" class="alert alert-danger w-10 mt-1">
+      <p *ngIf="form.get('phone')?.getError('required')" class="m-0">
+        Phone number is required
+      </p>
+      <p *ngIf="form.get('phone')?.getError('pattern')" class="m-0">
+        Invalid phone number
+      </p>
     </div>
   </div>
-</div>
+
+    <!-- Company -->
+    <div class="col-md-6">
+      <label class="form-label">Company</label>
+      <input type="text" formControlName="company" class="form-control" placeholder="Enter your company" />
+    </div>
+
+    <!-- Current job title -->
+    <div class="col-md-6">
+      <label class="form-label">Current job title <span class="text-danger">*</span></label>
+      <input type="text" formControlName="currentJob" class="form-control" placeholder="Enter your current job title" />
+      <div *ngIf="form.get('currentJob')?.touched && form.get('currentJob')?.invalid" class="text-danger small">
+        <div *ngIf="form.get('currentJob')?.errors?.['required']">Current job title is required.</div>
+      </div>
+    </div>
+
+    <!-- Nationality -->
+    <div class="col-md-6">
+      <label class="form-label">Nationality <span class="text-danger">*</span></label>
+      <select formControlName="nationality" class="form-select">
+        <option value="">Select nationality</option>
+        <option *ngFor="let c of countries" [value]="c">{{c}}</option>
+      </select>
+      <div *ngIf="form.get('nationality')?.touched && form.get('nationality')?.invalid" class="text-danger small">
+        <div *ngIf="form.get('nationality')?.errors?.['required']">Nationality is required.</div>
+      </div>
+    </div>
+
+    <!-- Gender -->
+    <div class="col-md-6">
+      <label class="form-label">Gender</label>
+      <div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" value="male" formControlName="gender" />
+          <label class="form-check-label">Male</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" value="female" formControlName="gender" />
+          <label class="form-check-label">Female</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Other industries -->
+    <div class="col-md-6">
+      <label class="form-label">Please list the other industries you have worked within.</label>
+      <input type="text" formControlName="otherIndustries" class="form-control" />
+    </div>
+
+    <!-- Current Industry -->
+    <div class="col-md-6">
+      <label class="form-label">Current Industry <span class="text-danger">*</span></label>
+      <select formControlName="industry" class="form-select">
+        <option value="">Select industry</option>
+        <option *ngFor="let i of industries" [value]="i">{{i}}</option>
+      </select>
+      <div *ngIf="form.get('industry')?.touched && form.get('industry')?.invalid" class="text-danger small">
+        <div *ngIf="form.get('industry')?.errors?.['required']">Industry is required.</div>
+      </div>
+    </div>
+
+    <!-- WhatsApp -->
+    <div class="col-md-6">
+      <label class="form-label">What is your WhatsApp number <span class="text-danger">*</span></label>
+      <input type="text" formControlName="whatsapp" class="form-control" />
+      <div *ngIf="form.get('whatsapp')?.touched && form.get('whatsapp')?.invalid" class="text-danger small">
+        <div *ngIf="form.get('whatsapp')?.errors?.['required']">WhatsApp number is required.</div>
+        <div *ngIf="form.get('whatsapp')?.errors?.['pattern']">Invalid WhatsApp number.</div>
+      </div>
+    </div>
+
+    <!-- Residence -->
+    <div class="col-md-6">
+      <label class="form-label">Current Residence</label>
+      <input type="text" formControlName="residence" class="form-control" />
+    </div>
+
+    <!-- Photo -->
+    <div class="col-12">
+      <label class="form-label">Your photo (Optional) <small class="text-muted">.jpg, .png up to 800kb</small></label>
+      <input type="file" formControlName="photo" class="form-control" />
+    </div>
+
+    <h5 class="fw-bold text-warning mt-4">Professional Information</h5>
+
+    <!-- CV -->
+    <div class="col-12">
+      <label class="form-label">CV / Resume <span class="text-danger">*</span></label>
+      <input type="file" formControlName="cv" class="form-control" />
+      <div *ngIf="form.get('cv')?.touched && form.get('cv')?.invalid" class="text-danger small">
+        <div *ngIf="form.get('cv')?.errors?.['required']">CV is required.</div>
+      </div>
+    </div>
+
+    <!-- Projects -->
+    <div class="col-12">
+      <label class="form-label">Projects</label>
+      <input type="file" formControlName="projects" class="form-control" multiple />
+    </div>
+
+    <h5 class="fw-bold text-warning mt-4">Details</h5>
+
+    <div class="col-md-6">
+      <label class="form-label">Date of birth</label>
+      <input type="date" formControlName="dob" class="form-control" />
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">What is your degree of education?</label>
+      <input type="text" formControlName="degree" class="form-control" />
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Please mention your English level <span class="text-danger">*</span></label>
+      <select formControlName="englishLevel" class="form-select">
+        <option value="">Select level</option>
+        <option value="beginner">Beginner</option>
+        <option value="intermediate">Intermediate</option>
+        <option value="advanced">Advanced</option>
+        <option value="fluent">Fluent</option>
+      </select>
+      <div *ngIf="form.get('englishLevel')?.touched && form.get('englishLevel')?.invalid" class="text-danger small">
+        <div *ngIf="form.get('englishLevel')?.errors?.['required']">English level is required.</div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">What is your Faculty specialization?</label>
+      <input type="text" formControlName="facultySpecialization" class="form-control" />
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">LinkedIn profile</label>
+      <input type="url" formControlName="linkedin" class="form-control" />
+      <div *ngIf="form.get('linkedin')?.touched && form.get('linkedin')?.invalid" class="text-danger small">
+        <div *ngIf="form.get('linkedin')?.errors?.['pattern']">Please enter a valid LinkedIn URL.</div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Please upload your Portfolio link (Optional)</label>
+      <input type="url" formControlName="portfolio" class="form-control" />
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">How many years of experience do you have?</label>
+      <select formControlName="experience" class="form-select">
+        <option value="">Select years</option>
+        <option value="0-1">0-1</option>
+        <option value="2-5">2-5</option>
+        <option value="6-10">6-10</option>
+        <option value="10+">10+</option>
+      </select>
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">What is your current job?</label>
+      <input type="text" formControlName="currentJobDetails" class="form-control" />
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Are you Available to work in other countries or cities?</label>
+      <div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" value="yes" formControlName="availability" />
+          <label class="form-check-label">Yes</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" value="no" formControlName="availability" />
+          <label class="form-check-label">No</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Notice Period</label>
+      <input type="text" formControlName="noticePeriod" class="form-control" />
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Current Monthly Salary Range | Currency <span class="text-danger">*</span></label>
+      <input type="text" formControlName="currentSalary" class="form-control" />
+      <div *ngIf="form.get('currentSalary')?.touched && form.get('currentSalary')?.invalid" class="text-danger small">
+        <div *ngIf="form.get('currentSalary')?.errors?.['required']">Current salary is required.</div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Expected Monthly Salary Range | Currency</label>
+      <input type="text" formControlName="expectedSalary" class="form-control" />
+    </div>
+
+    <!-- Buttons -->
+    <div class="d-flex justify-content-end gap-2">
+      <button type="submit" class="btn btn-warning">Submit your application</button>
+    </div>
+
+  </form>
+
+  <!-- Success Modal -->
+  <div class="modal fade show d-block" tabindex="-1" *ngIf="showModal">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content text-center p-4">
+        <button type="button" class="btn-close ms-auto" aria-label="Close" (click)="closeModal()"></button>
+        <h4 class="text-success mb-3">🎉 Application Submitted Successfully</h4>
+        <p>Thank you for submitting your application. We will contact you soon.</p>
+        <button class="btn btn-success mt-3" (click)="goHome()">Return to Homepage</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Backdrop -->
+  <div class="modal-backdrop fade show" *ngIf="showModal"></div>
+  </div>
+

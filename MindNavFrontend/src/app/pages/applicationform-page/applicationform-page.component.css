@@ -1,0 +1,25 @@
+.container{
+  margin-top: 500px;
+}
+h1{
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+/* component.css */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-box {
+  background: #fff;
+  padding: 20px 30px;
+  border-radius: 10px;
+  max-width: 400px;
+  text-align: center;
+}

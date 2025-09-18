@@ -20,7 +20,7 @@ import { PricingResolver } from './pages/pricing-page/resolvers/pricing.resolver
 import { CourseComponent } from './pages/course/course.component';
 import { ArticaleTableComponent } from './pages/articale-table/articale-table.component';
 import { ArticleResolver } from './pages/articale-table/resolvers/articlePageResolver';
- 
+
 import { ProfilePageComponent } from './pages/profile-page/profile-page.component';
 import { LoginComponent } from './pages/auth/login/login.component';
 import { ForgetPasswordComponent } from './pages/auth/forget-password/forget-password.component';
@@ -51,6 +51,8 @@ import { RestaurantPageComponent } from './pages/restaurant-page/restaurant-page
 import { RestaurantResolver } from './pages/restaurant-page/resolvers/restaurant.resolver';
 import { ApplicationformPageComponent } from './pages/applicationform-page/applicationform-page.component';
 import { ApplicationformResolver } from './pages/applicationform-page/Resolvers/applicationform.resolver';
+import { OurLatestBlogsComponent } from '../app/pages/home-page/components/our-latest-blogs/our-latest-blogs.component';
+
 const routes: Routes = [
   //  ...StaticContentRoutes,
   //  ...HeroRoutes,
@@ -62,6 +64,8 @@ const routes: Routes = [
   //  ...DictationRoutes,
   //  ...GrammarRoutes,
   //  ...Grammar_DictationRoutes,
+
+    { path: 'latest-blogs', component: OurLatestBlogsComponent },
   { path: '', redirectTo: '/en/home', pathMatch: 'full' },
   {
     path: ':lang/home',
@@ -121,7 +125,7 @@ const routes: Routes = [
   },
   { path: ':lang/contact', component: ContactComponent },
   { path: ':lang/policy', component: PolicyPageComponent },
-  { path: ':lang/refund-policy', component: RefundPolicyPageComponent },  
+  { path: ':lang/refund-policy', component: RefundPolicyPageComponent },
   {
     path: ':lang/details/:pagename/:filename/:title',
     component: DetailsPageComponent,
@@ -182,7 +186,7 @@ const routes: Routes = [
   { path: ':lang/admin/dashboard', component: DashboardEditorComponent, canActivate: [dashboardLoginGuard] },
   { path: ':lang/admin/login', component: DashboardLoginComponent },
   { path: '**', component: NotfoundPageComponent },
-  
+
 ];
 
 @NgModule({

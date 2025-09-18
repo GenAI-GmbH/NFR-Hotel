@@ -1,0 +1,30 @@
+<section class="latest-blogs">
+  <!-- العنوان الرئيسي -->
+  <div class="section-header">
+    <h2>{{ data?.title }}</h2>
+    <p class="subtitle">{{ data?.subtitle }}</p>
+  </div>
+
+  <!-- عرض المقالات -->
+  <div class="blogs-list">
+    <div *ngFor="let blog of data?.blogs" class="blog-card">
+      <div class="blog-image">
+        <img [src]="blog.image" [alt]="blog.title" />
+      </div>
+      <div class="blog-content">
+        <h3>{{ blog.title }}</h3>
+        <p>{{ blog.description }}</p>
+        <a [routerLink]="getDetailsUrl(blog)" class="read-more">
+          {{ blog.readMoreText || 'Read More' }}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- زرار See All -->
+  <div class="see-all" *ngIf="data?.ctaLink">
+    <a [routerLink]="getSeeAllUrl()" class="see-all-btn">
+      {{ getSeeAllText() }}
+    </a>
+  </div>
+</section>

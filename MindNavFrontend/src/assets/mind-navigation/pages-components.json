@@ -24,7 +24,7 @@
       "type": "grid-without-frame",
       "fileName": "service-page/guidance-services"
     },
-    
+
      {
       "type": "app-one-image-with-text",
       "fileName": "home-page/Start Your Job Search"
@@ -37,14 +37,19 @@
       "type": "grid-without-frame",
       "fileName": "service-page/services-provided"
     },
+     
+     {
+      "type": "latest-blogs",
+      "fileName": "service-page/Our latest Blogs"
+    },
 
     {
       "type": "multi-images-with-text",
       "fileName": "home-page/why-chooseUs"
     },
-    
-    
-    
+
+
+
     {
       "type": "app-text-with-one-image",
       "fileName": "about-us"
@@ -66,6 +71,12 @@
     {
       "type": "multi-text-with-image",
       "fileName": "our-parteners"
+    }
+  ],
+  "applicationformComponents": [
+    {
+      "type": "app-applicationform-page",
+      "fileName": "applicationform-page/applicationform"
     }
   ]
 }

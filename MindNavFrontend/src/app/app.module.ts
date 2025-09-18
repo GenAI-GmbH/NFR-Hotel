@@ -111,6 +111,7 @@ import { BorderedIconCardComponent } from './root-components/bordered-icon-card/
 import { VerticalStepsComponent } from './root-components/vertical-steps/vertical-steps.component';
 import { ApplicationformPageComponent } from './pages/applicationform-page/applicationform-page.component';
 
+import { OurLatestBlogsComponent } from '../app/pages/home-page/components/our-latest-blogs/our-latest-blogs.component';
 
 
 const app = initializeApp(firebaseConfig);
@@ -130,7 +131,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     FooterComponent,
     AppButtonComponent,
     InfoPageComponent,
-    CustomWebsiteComponent,    
+    CustomWebsiteComponent,
     WebsitePreviewComponent,
     OurWorksComponent,
     AppTextareaComponent,
@@ -209,7 +210,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     RestaurantPageComponent,
     BorderedIconCardComponent,
     VerticalStepsComponent,
-    ApplicationformPageComponent
+    ApplicationformPageComponent,
+    OurLatestBlogsComponent
+
   ],
   imports: [
     BrowserModule,

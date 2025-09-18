@@ -94,12 +94,15 @@
       </div>
 
       <div *ngSwitchCase="'app-one-image-with-text'">
-        <app-one-image-with-text 
+        <app-one-image-with-text
           [data]="comp.details"
           [language]="language">
         </app-one-image-with-text>
       </div>
 
+      <div *ngSwitchCase="'latest-blogs'">
+        <app-our-latest-blogs [data]="comp.details" [language]="language" [fileName]="comp.fileName"></app-our-latest-blogs>
+      </div>
 
     </ng-container>
   </div>
