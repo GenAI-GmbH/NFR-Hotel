@@ -1,8 +1,10 @@
 package net.genai.MindNav.model;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import net.genai.MindNav.enums.BlogStatus;
 
 import java.time.LocalDateTime;
 
@@ -22,21 +24,28 @@ public class Blog {
     @Column(columnDefinition = "TEXT", nullable = false)
     private String content;
 
-    private String coverImage; // URL or file path to cover image
-
+    private String coverImage;
     private String category;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private BlogStatus status = BlogStatus.DRAFT;
+
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime createdAt;
+
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime updatedAt;
 
+    // 👇 lifecycle hooks go here
     @PrePersist
-    protected void onCreate() {
+    void onCreate() {
         createdAt = LocalDateTime.now();
         updatedAt = LocalDateTime.now();
     }
 
     @PreUpdate
-    protected void onUpdate() {
+    void onUpdate() {
         updatedAt = LocalDateTime.now();
     }
 }

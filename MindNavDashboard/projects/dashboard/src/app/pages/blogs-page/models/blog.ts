@@ -3,7 +3,8 @@ export interface Blog {
   title: string;
   content: string;
   category: string;
-  coverImage: File
-  date: Date;
+  coverImage: string;
+  createdAt: Date;
+  updatedAt: Date;
   status: 'published' | 'draft';
 }

@@ -1,4 +1,3 @@
-<!-- src/app/new-post/new-post.component.html -->
 <div class="mx-auto py-6">
   <h2 class="text-lg font-semibold mb-4">New Post</h2>
 
@@ -15,7 +14,7 @@
       class="w-full border border-[#DBE0E5] rounded px-3 py-2 mb-1 focus:outline-none focus:border-[#a1adba]"
     />
     @if(postForm.get('title')?.touched && postForm.get('title')?.invalid){
-    <div class="text-red-500 text-sm mb-4">Title is required</div>
+      <div class="text-red-500 text-sm mb-4">Title is required</div>
     }
 
     <!-- Content -->
@@ -27,13 +26,11 @@
       class="w-full border border-[#DBE0E5] rounded px-3 py-2 mb-1 focus:outline-none focus:border-[#a1adba]"
     ></textarea>
     @if(postForm.get('content')?.touched && postForm.get('content')?.invalid){
-    <div class="text-red-500 text-sm mb-4">Content is required</div>
+      <div class="text-red-500 text-sm mb-4">Content is required</div>
     }
 
     <!-- Cover Image -->
-    <label for="imageCover" class="block mb-2 text-[#121417] text-lg font-bold"
-      >Cover Image</label
-    >
+    <label for="imageCover" class="block mb-2 text-[#121417] text-lg font-bold">Cover Image</label>
     <div
       [ngClass]="{
         'border-yellow-500': isDragOver(),
@@ -45,19 +42,18 @@
       class="border-2 border-[#DBE0E5] border-dashed rounded-lg p-6 text-center mb-4"
     >
       @if(imagePreview()){
-      <div class="mt-4">
-        <img
-          [src]="imagePreview()"
-          alt="Cover Preview"
-          class="max-h-48 mx-auto rounded-lg shadow"
-        />
-      </div>
-      }@else {
-      <p class="text-[#121417] text-lg font-bold mb-2">Upload Cover Image</p>
-      <p class="text-sm text-[#121417] mb-3">
-        Drag and drop or click to upload
-      </p>
+        <div class="mt-4">
+          <img
+            [src]="imagePreview()"
+            alt="Cover Preview"
+            class="max-h-48 mx-auto rounded-lg shadow"
+          />
+        </div>
+      } @else {
+        <p class="text-[#121417] text-lg font-bold mb-2">Upload Cover Image</p>
+        <p class="text-sm text-[#121417] mb-3">Drag and drop or click to upload</p>
       }
+
       <input
         id="imageCover"
         type="file"
@@ -73,9 +69,7 @@
       >
         Upload
       </button>
-      @if(!coverImage && postForm.get('coverImage')?.touched){
-      <div class="text-red-500 text-sm mb-4">Image is required</div>
-      }
+      <!-- Removed error that referenced form control for coverImage -->
     </div>
 
     <!-- Category -->
@@ -90,43 +84,52 @@
       <option>Business</option>
       <option>Education</option>
     </select>
-    @if(postForm.get('category')?.touched && postForm.get('category')?.invalid)
-    {
-    <div class="text-red-500 text-sm mb-6">Category is required</div>
+    @if(postForm.get('category')?.touched && postForm.get('category')?.invalid){
+      <div class="text-red-500 text-sm mb-6">Category is required</div>
     }
 
     <!-- Buttons -->
     <div class="flex justify-center gap-3 mt-10">
-      @if(blogToEdit()?.status === 'draft') {
-      <button
-        (click)="publishDraft()"
-        type="submit"
-        class="px-4 py-2 bg-[#DAA520] text-white rounded-full font-semibold cursor-pointer hover:bg-yellow-500"
-      >
-        Publish
-      </button>
-      }@else { @if(blogToEdit()){
-      <button
-        type="button"
-        class="cursor-pointer underline text-[#1D3947] font-bold"
-        (click)="cancelEdits()"
-      >
-        cancel
-      </button>
-      }
-      <button
-        type="button"
-        (click)="blogToEdit() ? draftPublished() : saveAsDraft()"
-        class="px-4 py-2 border border-[#1D3947] font-bold cursor-pointer text-[#1D3947] rounded-full hover:bg-gray-100"
-      >
-        Save as Draft
-      </button>
-      <button
-        type="submit"
-        class="px-4 py-2 bg-[#DAA520] text-white rounded-full font-semibold cursor-pointer hover:bg-yellow-500"
-      >
-        {{ blogToEdit() ? "Edit Blog" : "Add now" }}
-      </button>
+      @if (blogToEdit()) {
+        <!-- Editing mode -->
+        <button
+          type="button"
+          class="cursor-pointer underline text-[#1D3947] font-bold"
+          (click)="cancelEdits()"
+        >
+          cancel
+        </button>
+
+        <button
+          type="button"
+          (click)="saveEditAsDraft()"
+          class="px-4 py-2 border border-[#1D3947] font-bold cursor-pointer text-[#1D3947] rounded-full hover:bg-gray-100"
+        >
+          Save as Draft
+        </button>
+
+        <button
+          type="submit"
+          class="px-4 py-2 bg-[#DAA520] text-white rounded-full font-semibold cursor-pointer hover:bg-yellow-500"
+        >
+          {{ postForm.get('status')?.value === 'DRAFT' ? 'Publish' : 'Edit Blog' }}
+        </button>
+      } @else {
+        <!-- Create mode -->
+        <button
+          type="button"
+          class="px-4 py-2 border border-[#1D3947] font-bold cursor-pointer text-[#1D3947] rounded-full hover:bg-gray-100"
+          (click)="saveAsDraft()"
+        >
+          Save as Draft
+        </button>
+
+        <button
+          type="submit"
+          class="px-4 py-2 bg-[#DAA520] text-white rounded-full font-semibold cursor-pointer hover:bg-yellow-500"
+        >
+          Add now
+        </button>
       }
     </div>
   </form>
