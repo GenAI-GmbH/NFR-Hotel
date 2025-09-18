@@ -1,10 +1,5 @@
-import {
-  AfterViewInit,
-  Component,
-  Input,
-  OnChanges,
-  SimpleChanges,
-} from '@angular/core';
+import { Component, Input } from '@angular/core';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-multi-text-with-image',
@@ -16,9 +11,23 @@ export class MultiTextWithImageComponent {
   @Input() fileName!: string;
   @Input() language!: string;
 
+  expandedState: boolean[] = []; // false by default on mobile
+
+  constructor(private sanitizer: DomSanitizer) {}
+
   getDetailsUrl(object: any): string {
-    return `/${this.language}/details/${this.fileName}/${object.title
-      .replaceAll(' ', '-')
-      .toLowerCase()}`;
+    const title = (object?.title || object?.titleTr || '')
+      .toString()
+      .trim()
+      .replace(/\s+/g, '-')
+      .toLowerCase();
+    return `/${this.language}/details/${this.fileName}/${title}`;
+  }
+
+  isExpanded(i: number): boolean {
+    return !!this.expandedState[i];
+  }
+  toggle(i: number): void {
+    this.expandedState[i] = !this.expandedState[i];
   }
 }

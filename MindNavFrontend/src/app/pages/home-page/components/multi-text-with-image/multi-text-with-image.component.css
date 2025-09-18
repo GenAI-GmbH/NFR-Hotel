@@ -1,106 +1,96 @@
-.container {
-  max-width: 1200px;  /* adjust if your design prefers 1140px or 1280px */
-  margin: 0 auto;
-  padding: 0 1rem;    /* small side padding for breathing space */
-}
-
+/* Section header (unchanged from your latest) */
 .section-title {
-  font-size: 2.5rem;
-  font-weight: 800;
   color: var(--secondary-color);
-  position: relative;
-}
-.section-title span {
-  color: var(--primary-color);
-}
-.section-title::after {
-  content: "";
-  display: block;
-  width: 80px;
-  height: 4px;
-  background: var(--primary-color);
-  border-radius: 4px;
-  margin: 0.75rem auto 0;
-}
-
-.service-block {
-  transition: transform 0.3s ease;
-  background: #ffffff;
-  border-radius: 1.5rem;
-  padding: 1rem 0.5rem;
-}
-
-.service-block:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
-}
-
-.service-title {
+  line-height: 1.15;
   font-weight: 700;
-  color: var(--secondary-color);
-  align-items: flex-start;
-  text-align: start;
-  margin-bottom: 1.5rem;
+  margin: 0 auto;
+  width: clamp(70%, 56vw, 50%);
+  font-size: clamp(1.6rem, 2.2vw + 1rem, 3rem);
+  text-align: center;
 }
+.section-title span { color: var(--third-color); font-size: inherit; }
 
-.description {
-  line-height: 1.5rem;
-  font-weight: 600;
-  color: #212529;
-}
-
-.image-wrapper img {
+/* Items */
+.container-item{
+  display: flex;
+  justify-content: space-between;
   width: 100%;
-  height: auto;
-  max-height: 320px;
-  object-fit: contain;
-  border-radius: 1.25rem;
+  background-color: rgba(247, 248, 250, 1);
+  padding: 40px;
+  border-radius: 10px;
+  border: rgba(0, 179, 179, 1) solid 2px;
+  gap: 24px;
 }
 
-.details-btn {
-  display: inline-block;
-  padding: 0.75rem 1.5rem;
-  border-radius: 1rem;
-  background-color: var(--secondary-color);
-  color: var(--white-color) !important;
-  text-transform: uppercase;
-  font-weight: 500;
-  font-size: 1rem;
-  outline: none;
-  letter-spacing: 0.05rem;
-  transition: all 0.3s ease-in-out;
-  border: 2px solid transparent;
+/* Left */
+.item-left{ width: 50%; display: flex; flex-direction: column; gap: 12px; }
+.item-left img{  height: auto; object-fit: contain; }
+.item-left-metaTitle{ margin: 10px 0; color: var(--secondary-color); font-weight: 600; }
+
+.container-metaChips{ display: flex; flex-wrap: wrap; gap: 10px; }
+.frame-of-each-ach{
+  padding: 10px 14px;
+  background-color: rgba(0, 179, 179, 0.1);
+  border: 1px solid rgba(0, 179, 179, 0.2);
+  margin: 0;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 400;
+  width: fit-content;
+}
+.frame-of-each-ach span{ color: rgba(0, 179, 179, 1); }
+
+/* Right */
+.item-right{
+  background-color: #fff;
+  width: 50%;
+  border-radius: 10px;
+  padding: 20px;
 }
 
-.details-btn:hover {
-  background-color: var(--white-color);
-  color: var(--secondary-color) !important;
-  border-color: var(--secondary-color);
+/* --- Mobile behaviour --- */
+.toggle-btn{ display: none; margin: auto;} /* hidden on desktop/tablet */
+
+/* Tablet */
+@media (max-width: 991px){
+  .section-title{ width: 70%; }
 }
 
-@media (max-width: 768px) {
-  .section-title {
-    font-size: 2rem;
+/* Mobile */
+@media (max-width: 768px){
+  .section-title{
+    width: 90%;
+    font-size: clamp(1.4rem, 5vw + 0.6rem, 2.1rem);
   }
+  .section-title span{ display: block; margin-top: .25rem; }
 
-  .service-title {
-    font-size: 1.8rem;
-  }
+  .container-item{ flex-direction: column; padding: 20px; gap: 16px; }
+  .item-left, .item-right{ width: 100%; }
+  .item-left{ align-items: flex-start; }
+  .item-left img{ max-width: 200px; margin: auto;}
 
-  .description {
-    font-size: 0.95rem;
-  }
+  /* collapse right side by default on mobile; desktop ignores this via display rule below */
+  .item-right.is-collapsed{ display: none; }
 
-  .image-wrapper img {
-    max-height: 220px;
+  /* show the toggle button only on mobile */
+  .toggle-btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    border: none;
+    color: var(--third-color);
+    font-weight: 100;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
   }
-  /* text column should come before image */
-  .service-block .col-md-7 {
-    order: 1 !important;
+  .toggle-btn[aria-expanded="true"]{
+    background: var(--third-color);
+    color: #fff;
   }
+}
 
-  /* image column should come after text */
-  .service-block .col-md-5 {
-    order: 2 !important;
-  }
+/* Very small phones */
+@media (max-width: 360px){
+  .section-title{ width: 95%; font-size: 1.35rem; }
 }

@@ -1,57 +1,97 @@
-.container {
-  max-width: 1200px;  /* adjust if your design prefers 1140px or 1280px */
-  margin: 0 auto;
-  padding: 0 1rem;    /* small side padding for breathing space */
-  margin-top: 20px;
+/* ====== THEME COLOR ====== */
+:root {
+  --carousel-accent: rgba(96, 45, 133, 1);      /* main purple */
+  --carousel-accent-20: rgba(96, 45, 133, .20);
+  --carousel-accent-35: rgba(96, 45, 133, .35);
+  --carousel-accent-10: rgba(96, 45, 133, .10);
 }
 
-
-::ng-deep .p-carousel-next,
-::ng-deep .p-carousel-prev {
-  color: rgba(22, 83, 75, 0.5);
+/* Arrows (prev/next) in purple */
+::ng-deep .clients-carousel .p-carousel-prev,
+::ng-deep .clients-carousel .p-carousel-next {
+  display: none;
+  /* color: var(--carousel-accent);
   border-radius: 50%;
-  box-shadow: 0px 1px 11px 0px #0808091a;
-  direction: ltr;
+  box-shadow: 0 1px 11px 0 #0808091a;
+  background: #fff;
+  transition: background .2s ease, color .2s ease, transform .2s ease; */
+}
+::ng-deep .clients-carousel .p-carousel-prev:hover,
+::ng-deep .clients-carousel .p-carousel-next:hover {
+  background: var(--carousel-accent-10);
+  color: var(--carousel-accent);
+  transform: scale(1.04);
 }
 
-::ng-deep .p-carousel-next:hover,
-::ng-deep .p-carousel-prev:hover {
-  background-color: rgba(239, 238, 238, 0.7);
+/* ====== SEGMENTED INDICATORS (“inverted cylinders”) ====== */
+/* Layout of the whole indicator row */
+::ng-deep .clients-carousel .p-carousel-indicators {
+  gap: 10px;
+  justify-content: center;
+  padding: 12px 0 6px;
 }
 
-img {
+/* Reset default button styles */
+::ng-deep .clients-carousel .p-carousel-indicator > button.p-link {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  width: auto; /* size comes from ::before */
+  height: auto;
+  position: relative;
+  cursor: pointer;
+}
+
+/* The “cylinder” shape (collapsed dot by default) */
+::ng-deep .clients-carousel .p-carousel-indicator > button.p-link::before {
+  content: "";
+  display: block;
+  width: 10px;                 /* dot width */
+  height: 10px;                /* dot height */
+  border-radius: 999px;        /* full pill rounding */
+  background: rgba(96, 45, 133, 1);
+  /* inverted look: light center, darker edge */
+  box-shadow:
+    inset 0 0 0 2px var(--carousel-accent-35),
+    inset 0 6px 8px rgba(255,255,255,.35);
+  transition: width .25s ease, background .25s ease, box-shadow .25s ease, opacity .25s ease;
+  opacity: .9;
+}
+
+/* Active page stretches into a long pill */
+::ng-deep .clients-carousel .p-carousel-indicator.p-highlight > button.p-link::before {
+  width: 36px;                /* “extended cylinder” */
+  height: 10px;
+  background: rgba(96, 45, 133, 1);
+  box-shadow:
+    inset 0 0 0 0 rgba(0,0,0,0),
+    inset 0 -4px 10px rgba(0,0,0,.15);
+}
+
+/* (Optional) keyboard/hover feedback */
+::ng-deep .clients-carousel .p-carousel-indicator > button.p-link:focus-visible::before,
+::ng-deep .clients-carousel .p-carousel-indicator > button.p-link:hover::before {
+  box-shadow:
+    inset 0 0 0 2px var(--carousel-accent),
+    0 0 0 4px var(--carousel-accent-10);
+}
+
+/* Keep your full-bleed & sizing styles (unchanged, just recolored where needed) */
+.carousel-bleed { width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); }
+::ng-deep .clients-carousel .p-carousel-content { padding: 0 2vw; }
+
+/* Bigger, responsive logos */
+.client-logo {
   width: 100%;
-  max-width: 120px;
-  /* أقصى عرض للصورة */
-  height: 120px;
-  /* ارتفاع موحد */
+  max-width: clamp(120px, 14vw, 180px);
+  height: clamp(100px, 14vw, 160px);
   object-fit: contain;
   margin: auto;
 }
+.logo-cell { flex: 0 0 auto; max-width: clamp(120px, 14vw, 180px); padding: 10px; display: flex; justify-content: center; align-items: center; }
+.logos-row { gap: clamp(1rem, 6vw, 4rem); }
 
-.col-6.col-sm-4.col-md-3 {
-  flex: 0 0 auto;
-  max-width: 120px;
-  /* نفس عرض الصورة */
-  padding: 10px;
-  /* مسافة بسيطة بين الصور */
-  justify-content: center;
-  align-items: center;
+/* Narrow screens */
+@media (max-width: 480px) {
+  ::ng-deep .clients-carousel .p-carousel-content { padding: 0 3vw; }
 }
-.d-flex {
-  gap: 8rem;
-  /* مسافة بين الصور */
-}
-
-  .service-title {  
-   margin-top: 100px;
-  }
-  .service-title::after {
-    content: "";
-     width: 80px;
-     height: 4px;
-     background: var(--secondary-color);
-     display: block;
-     margin: 0.75rem auto 0;
-    border-radius: 4px;
-  }

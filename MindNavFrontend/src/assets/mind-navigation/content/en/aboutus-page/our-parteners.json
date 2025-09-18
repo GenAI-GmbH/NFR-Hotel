@@ -1,64 +1,75 @@
 {
-  "title": "Our Strategic Partners & Collaborators",
+  "title": "OUR STRATEGIC PARTENERS & COLLABORATORS",
+  "smallDesc": "Experts and organizations bringing impact with Mind Nav",
   "isDetails": false,
   "services": [
     {
       "id": 1,
       "titleTr": "DPIC , Development  Performance & improvement center",
-"summary": "Home of Quality in Consultation & Training — 30+ years in MENA.<br><h4 class='highlight-services mt-3 mb-2'>Services:</h4>\n<ul>\n<li>Training & Development Courses</li>\n<li>Designing Training Toolkits</li>\n<li>Training Business Services</li>\n<li>Conferences & Events Management</li>\n</ul>\n<h4 class='highlight-services mt-3 mb-2'>Field of Training:</h4>\n<div class='field-of-training'>\n  <ul class='left-field'>\n    <li>Environmental Protection</li>\n    <li>Engineering & IT</li>\n    <li>Remote Sensing & GIS</li>\n    <li>Hotels & Food</li>\n    <li>Petroleum Technology</li>\n    <li>Various Programs</li>\n    <li>Diplomas</li>\n  </ul>\n  <ul class='right-field'>\n    <li>Professional Certificates</li>\n    <li>Professional Certificates</li>\n    <li>Fast Track Courses</li>\n    <li>Soft Skills & Administrative Programs</li>\n    <li>Marketing, Sales & CRM</li>\n    <li>Quality & Six Sigma</li>\n    <li>Finance & Economics</li>\n  </ul>\n</div>"
-,      "imageIconPath": "./assets/mind-navigation/media/aboutusComponents/Dpic.png"
+      "summary": "Home of Quality in Consultation & Training — 30+ years in MENA.<br><h4 class='highlight-services mt-3 mb-2'>Services:</h4>\n<ul>\n<li>Training & Development Courses</li>\n<li>Designing Training Toolkits</li>\n<li>Training Business Services</li>\n<li>Conferences & Events Management</li>\n</ul>\n<h4 class='highlight-services mt-3 mb-2'>Field of Training:</h4>\n<div class='field-of-training'>\n  <ul class='left-field'>\n    <li>Environmental Protection</li>\n    <li>Engineering & IT</li>\n    <li>Remote Sensing & GIS</li>\n    <li>Hotels & Food</li>\n    <li>Petroleum Technology</li>\n    <li>Various Programs</li>\n    <li>Diplomas</li>\n  </ul>\n  <ul class='right-field'>\n    <li>Professional Certificates</li>\n    <li>Professional Certificates</li>\n    <li>Fast Track Courses</li>\n    <li>Soft Skills & Administrative Programs</li>\n    <li>Marketing, Sales & CRM</li>\n    <li>Quality & Six Sigma</li>\n    <li>Finance & Economics</li>\n  </ul>\n</div>",
+      "imageIconPath": "./assets/mind-navigation/media/aboutusComponents/Dpic.png",
+      "metaTitle": "Best Programs",
+      "metaChips": [
+        "Professional HR Diploma",
+        "AI for Trainers & Coaches",
+        "Mini MBA",
+        "Training of Trainers (TOT)",
+        "Certified Manager (ICPM)"
+      ]
     },
     {
       "id": 2,
       "titleTr": "Dr. Sara  Helal, Create Your  Legacy",
       "summary": "Trainer | Performance Excellence Coach | Happiness Coach | Quality Consultant.<br><br>17+ years empowering individuals & organizations with gamified training and KPI-driven results.<br><h4 class='mt-3 mb-2 services-title highlight-services'>Services:</h4>\n<ul class='text-black'>\n<li class='mb-2'><span>Training & Development Programs</span></li>\n<li class='mb-2'><span>Leadership & Happiness Coaching</span></li>\n<li class='mb-2'><span>Quality Management Consulting</span></li>\n<li class='mb-2'><span>Business Mentoring</span></li>\n</ul>Worked with: Orchidia Pharmaceutical · IECD  Egypt · Hanns Seidel Foundation · Cairo University",
-      "imageIconPath": "./assets/mind-navigation/media/aboutusComponents/Dr. Sara  Helal.png"
+      "imageIconPath": "./assets/mind-navigation/media/aboutusComponents/Dr. Sara  Helal.png",
+      "metaTitle": "Certifications",
+      "metaChips": [
+        "Certified Unique Trainer",
+        "Managing Performance & KPIs",
+        "The Hook",
+        "The Profitable Training Toolkit",
+        "AI for Trainers & Coaches"
+      ]
     },
-
     {
       "id": 3,
       "titleTr": "Hoda Nour — Life & Addiction  Recovery   Coach",
-      "summary": "Career Services Provider | Trainer | Learning & Development Specialist.<br><br>Career pathways, employability training, and legal & business setup support for startups and youth.<br><h4 class='highlight-services''mt-3 mb-2 services-title >Services:</h4>\n<ul class='text-black'>\n<li class='mb-2'><span>Individual & Family Counseling</span></li>\n<li class='mb-2'><span>Addiction & Codependency Recovery</span></li>\n<li class='mb-2'><span>Emotional Regulation & Life Transition Support</span></li>\n</ul>Mission: Spiritually-rooted, recovery, connection, and sustainable transformation.",
-      "imageIconPath": "./assets/mind-navigation/media/aboutusComponents/Hoda Nour.png"
+      "summary": "Psychological Counselor | Certified Life & Addiction Recovery Coach<br><br>15+ years guiding teens, women, and families to healing through therapeutic coaching.<br><h4 class='highlight-services mt-3 mb-2 services-title'>Services:</h4>\n<ul class='text-black'>\n<li class='mb-2'><span>Individual & Family Counseling</span></li>\n<li class='mb-2'><span>Addiction & Codependency Recovery</span></li>\n<li class='mb-2'><span>Emotional Regulation & Life Transition Support</span></li>\n</ul><strong>Mission:</strong> Spiritually-rooted, recovery, connection, and sustainable transformation.",
+      "imageIconPath": "./assets/mind-navigation/media/aboutusComponents/Hoda Nour.png",
+      "metaTitle": "Used  Methods",
+      "metaChips": ["CBT", "DBT", "Motivational Interviewing (MI)"]
     },
-   {
+    {
       "id": 4,
-
       "titleTr": "Al Faiz , Legal & Tax Consulting Partner",
-      "summary": "Comprehensive legal, tax, and accounting solutions to keep startups compliant and scalable.<br><h4 class='highlight-services''mt-3 mb-2 services-title'>Services:</h4>\n<ul class='text-black'>\n<li class='mb-2'><span class=''>Legal Consultations & Contract Drafting</span></li>\n<li class='mb-2'><span class=''>Company Formation & Legal Entity Setup</span></li>\n<li class='mb-2'><span class=''>Tax Filing & Declarations</span></li>\n<li class='mb-2'><span class=''>Invoice & Billing Management</span></li>\n<li class='mb-2'><span class=''>Regulatory Compliance & Entity Modifications</span></li>\n<li class='mb-2'><span class=''>Corporate Documentation & Governance Support</span></li>\n</ul>"
-,
-      "imageIconPath": "./assets/mind-navigation/media/aboutusComponents/Al Faiz.png"
-      
-    }
-    ,
-   {
-      "id": 4,
-
+      "summary": "Comprehensive legal, tax, and accounting solutions to keep startups compliant and scalable.<br><h4 class='highlight-services mt-3 mb-2 services-title'>Services:</h4>\n<ul class='text-black'>\n<li class='mb-2'><span>Legal Consultations & Contract Drafting</span></li>\n<li class='mb-2'><span>Company Formation & Legal Entity Setup</span></li>\n<li class='mb-2'><span>Tax Filing & Declarations</span></li>\n<li class='mb-2'><span>Invoice & Billing Management</span></li>\n<li class='mb-2'><span>Regulatory Compliance & Entity Modifications</span></li>\n<li class='mb-2'><span>Corporate Documentation & Governance Support</span></li>\n</ul>",
+      "imageIconPath": "./assets/mind-navigation/media/aboutusComponents/Al Faiz.png",
+      "metaTitle": "Specialties",
+      "metaChips": ["Company Formation", "Tax Compliance", "Contract Drafting"]
+    },
+    {
+      "id": 5,
       "titleTr": "GenAI Consultant",
-"summary": "empower businesses with innovative solutions that drive growth and success.<br>strive to harness the power of technology to deliver tailored services that meet the evolving needs of our clients.<br><h4 class='highlight-services''mt-3 mb-2 services-title'>Marketing Services</h4>\n<ul class='text-red'>\n<li class='mb-2'><span class=''>Social Media Campaigns & Management</span></li>\n<li class='mb-2'><span class=''>Content Creation & Copywriting</span></li>\n<li class='mb-2'><span class=''>Market Research & Consumer Insights</span></li>\n<li class='mb-2'><span class=''>SEO & Digital Advertising</span></li>\n</ul>\n\n<h4 class='highlight-services''mt-3 mb-2 services-title'>Software Services</h4>\n<ul class='text-red'>\n<li class='mb-2'><span class=''>Custom Web & Mobile Applications</span></li>\n<li class='mb-2'><span class=''>Enterprise Software Development</span></li>\n<li class='mb-2'><span class=''>System Integration & API Development</span></li>\n<li class='mb-2'><span class=''>Quality Assurance & Testing</span></li>\n<li class='mb-2'><span class=''>Maintenance & Technical Support</span></li>\n</ul>"
-,
-      "imageIconPath": "./assets/mind-navigation/media/aboutusComponents/GenAI Consultant.png"
-      
-    }
-    ,
-   {
+      "summary": "empower businesses with innovative solutions that drive growth and success.<br>strive to harness the power of technology to deliver tailored services that meet the evolving needs of our clients.<br><h4 class='highlight-services mt-3 mb-2 services-title'>Marketing Services</h4>\n<ul class='text-black'>\n<li class='mb-2'><span>Social Media Campaigns & Management</span></li>\n<li class='mb-2'><span>Content Creation & Copywriting</span></li>\n<li class='mb-2'><span>Market Research & Consumer Insights</span></li>\n<li class='mb-2'><span>SEO & Digital Advertising</span></li>\n</ul>\n<h4 class='highlight-services mt-3 mb-2 services-title'>Software Services</h4>\n<ul class='text-black'>\n<li class='mb-2'><span>Custom Web & Mobile Applications</span></li>\n<li class='mb-2'><span>Enterprise Software Development</span></li>\n<li class='mb-2'><span>System Integration & API Development</span></li>\n<li class='mb-2'><span>Quality Assurance & Testing</span></li>\n<li class='mb-2'><span>Maintenance & Technical Support</span></li>\n</ul>",
+      "imageIconPath": "./assets/mind-navigation/media/aboutusComponents/GenAI Consultant.png",
+      "metaTitle": "Best services",
+      "metaChips": ["Advanced AI Solutions", "Website building", "Digital marketing"]
+    },
+    {
       "id": 6,
-
       "titleTr": "Up Career",
-"summary": "A company specialized in building personal brands and enhancing employment opportunities through professional marketing strategies. We help individuals showcase their skills and experience in the market.<br><h4 class='highlight-services''mt-3 mb-2 highlight-services'>Services:</h4>\n<ul class='text-black'>\n<li class='mb-2'>Career Coaching & Journaling Program (Catch, Craft, Commit, Connect)</li>\n<li class='mb-2'>Resume Writing & Interview Skills</li>\n<li class='mb-2'>Essential Work Skills for Youth (EWS)</li>\n<li class='mb-2'>Career Guidance & Personal Planning</li>\n<li class='mb-2'>Employment & Placement Support</li>\n<li class='mb-2'>Legal, Tax & Business Services Advisor for Startups (basic setup support)</li>\n</ul>"
-,
-      "imageIconPath": "./assets/mind-navigation/media/aboutusComponents/Up Career.png"
-      
-    }
-    ,
-   {
+      "summary": "A company specialized in building personal brands and enhancing employment opportunities through professional marketing strategies. We help individuals showcase their skills and experience in the market.<br><h4 class='highlight-services mt-3 mb-2'>Services:</h4>\n<ul class='text-black'>\n<li class='mb-2'>designing professional resumes</li>\n<li class='mb-2'>optimizing LinkedIn profiles</li>\n<li class='mb-2'>providing marketing content</li>\n</ul>",
+      "imageIconPath": "./assets/mind-navigation/media/aboutusComponents/Up Career.png",
+      "metaTitle": "Best services",
+      "metaChips": ["Career coaching", "LinkedIn optimization", "Virtual interviews"]
+    },
+    {
       "id": 7,
-
       "titleTr": "Doaa Ali , Career Coach and L&D Consultant",
-      "summary": "Career Services Provider | Trainer | Learning & Development Specialist.<br><br>Career pathways, employability training, and legal & business setup support for startups and youth.<br><h4 class='highlight-services''mt-3 mb-2 services-title'>Services:</h4>\n<ul class='text-black'>\n<li class='mb-2'><span class='fw-bold'>Career Coaching & Journaling Program</span> (Catch, Craft, Commit, Connect)</li>\n<li class='mb-2'><span class='fw-bold'>Resume Writing & Interview Skills</span></li>\n<li class='mb-2'><span class='fw-bold'>Essential Work Skills for Youth (EWS)</span></li>\n<li class='mb-2'><span class='fw-bold'>Career Guidance & Personal Planning</span></li>\n<li class='mb-2'><span class='fw-bold'>Employment & Placement Support</span></li>\n<li class='mb-2'><span class='fw-bold'>Legal, Tax & Business Services Advisor for Startups</span> (basic setup support)</li>\n</ul>"
-,
-      "imageIconPath": "./assets/mind-navigation/media/aboutusComponents/Doaa Ali.png"
-      
+      "summary": "Career Services Provider | Trainer | Learning & Development Specialist.<br><br>Career pathways, employability training, and legal & business setup support for startups and youth.<br><h4 class='highlight-services mt-3 mb-2 services-title'>Services:</h4>\n<ul class='text-black'>\n<li class='mb-2'><span class='fw-bold'>Career Coaching & Journaling Program</span> (Catch, Craft, Commit, Connect)</li>\n<li class='mb-2'><span class='fw-bold'>Resume Writing & Interview Skills</span></li>\n<li class='mb-2'><span class='fw-bold'>Essential Work Skills for Youth (EWS)</span></li>\n<li class='mb-2'><span class='fw-bold'>Career Guidance & Personal Planning</span></li>\n<li class='mb-2'><span class='fw-bold'>Employment & Placement Support</span></li>\n<li class='mb-2'><span class='fw-bold'>Legal, Tax & Business Services Advisor for Startups</span> (basic setup support)</li>\n</ul>",
+      "imageIconPath": "./assets/mind-navigation/media/aboutusComponents/Doaa Ali.png",
+      "metaTitle": "Certifications",
+      "metaChips": ["NCDA Certified Career Provider", "ICF Career Coach"]
     }
   ]
 }

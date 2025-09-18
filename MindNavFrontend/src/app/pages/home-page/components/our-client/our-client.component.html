@@ -1,24 +1,31 @@
 <section class="container">
-<h3 class="section-title text-center mb-3 service-title" *ngIf="data?.details?.title">
-  {{ data.details.title.split(" ")[0] }}
-  <span> {{ data.details.title.split(" ")[1] }}</span>
-</h3>
-<p-carousel
-  dir="ltr"
-  [value]="groupedServices"
-  [numVisible]="1"
-  [numScroll]="1"
-  [showIndicators]="true"
->
-  <ng-template let-items pTemplate="item">
-    <div class="d-flex justify-content-center flex-nowrap">
-      <div class="col-6 col-sm-4 col-md-3" *ngFor="let item of items; let i = index">
-        <div class="text-center p-3" [ngClass]="{ pointer: item.link }" (click)="openLink(item.link)">
-          <img [src]="item.image" [alt]="item.name" class="w-80" />
-        </div>
-      </div>
-    </div>
+  <h3 class="section-title text-center mb-3 service-title" *ngIf="data?.details?.title || data?.title">
+    {{ (data.details?.title || data.title).split(' ')[0] }}
+    <span> {{ (data.details?.title || data.title).split(' ')[1] }}</span>
+  </h3>
 
-  </ng-template>
-</p-carousel>
+  <!-- Full-bleed wrapper so the carousel spans the screen -->
+  <div class="carousel-bleed">
+    <p-carousel
+      class="clients-carousel"
+      dir="ltr"
+      [value]="groupedServices"
+      [numVisible]="1"
+      [numScroll]="1"
+      [showIndicators]="true"
+      [showNavigators]="true"
+      [circular]="(groupedServices?.length ?? 0) > 1"
+      [autoplayInterval]="autoplayMs"
+    >
+      <ng-template let-items pTemplate="item">
+        <div class="logos-row d-flex justify-content-center flex-nowrap">
+          <div class="logo-cell col-6 col-sm-4 col-md-3" *ngFor="let item of items">
+            <div class="text-center p-3" [ngClass]="{ pointer: item.link }" (click)="openLink(item.link)">
+              <img [src]="item.image" [alt]="item.name" class="client-logo" />
+            </div>
+          </div>
+        </div>
+      </ng-template>
+    </p-carousel>
+  </div>
 </section>
