@@ -33,6 +33,10 @@ public class Enroller {
     private String whatsappNumber;
     private String currentResidence;
 
+
+    @Column(nullable = false)
+    private boolean reviewed = false;
+
     private String photoUrl; // store file path or cloud URL
 
     // --- Professional Information ---
@@ -59,4 +63,11 @@ public class Enroller {
     // --- Getters & Setters ---
     // (generate with Lombok if you want)
     // @Data can simplify
+
+
+    @PrePersist
+    public void prePersist() {
+        if (submittedDate == null) submittedDate = LocalDate.now();
+    }
+
 }
