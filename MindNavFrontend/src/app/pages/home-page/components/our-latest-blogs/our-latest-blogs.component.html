@@ -1,27 +1,86 @@
 <section class="latest-blogs">
-  <!-- العنوان الرئيسي -->
   <div class="section-header">
-    <h2>{{ data?.title }}</h2>
+    <h3 class="section-title text-center mb-4" *ngIf="data?.title">
+      {{ data.title.split(' ')[0] }} {{ data.title.split(' ')[1] }}
+      <span>{{ data.title.split(' ').slice(2).join(' ') }}</span>
+    </h3>
     <p class="subtitle">{{ data?.subtitle }}</p>
   </div>
 
-  <!-- عرض المقالات -->
-  <div class="blogs-list">
-    <div *ngFor="let blog of data?.blogs" class="blog-card">
-      <div class="blog-image">
-        <img [src]="blog.image" [alt]="blog.title" />
+  <!-- Loading / Error states -->
+  <div class="state" *ngIf="loading">Loading blogs…</div>
+  <div class="state error" *ngIf="!loading && error">{{ error }}</div>
+
+  <!-- Blogs grid -->
+  <div class="blogs-list" *ngIf="!loading && !error">
+    <div
+      *ngFor="let blog of blogs | slice:0:visibleCount; trackBy: trackById"
+      class="blog-card"
+    >
+      <div class="blog-image" *ngIf="blog.coverImage">
+        <img [src]="getImgUrl(blog)" [alt]="blog.title" />
       </div>
+
       <div class="blog-content">
         <h3>{{ blog.title }}</h3>
-        <p>{{ blog.description }}</p>
-        <a [routerLink]="getDetailsUrl(blog)" class="read-more">
-          {{ blog.readMoreText || 'Read More' }}
-        </a>
+
+        <p class="blog-meta">
+          <time [attr.datetime]="blog.createdAt">
+            {{ blog.createdAt
+              | date:(language === 'ar' ? 'd MMM y, h:mm a' : 'MMM d, y, h:mm a')
+                      :'Africa/Cairo'
+                      :(language === 'ar' ? 'ar-EG' : 'en-US') }}
+          </time>
+          <span class="dot">•</span>
+          <span class="ago">{{ blog.createdAt | timeAgo }}</span>
+        </p>
+
+        <p>{{ excerpt(blog.content, 160) }}</p>
+        <!-- <a [routerLink]="getDetailsUrl(blog)" class="read-more">
+          {{ data?.readMoreText || 'Read More' }}
+        </a> -->
       </div>
     </div>
   </div>
 
-  <!-- زرار See All -->
+  <!-- See more / See less (only if there are more than 4 blogs) -->
+  <div class="see-more-row" *ngIf="(blogs?.length || 0) > 4">
+    <button
+      type="button"
+      class="see-more-btn"
+      (click)="toggleMore()"
+      [attr.aria-expanded]="expanded"
+      
+    >
+      <span>
+        {{ expanded ? (language === 'ar' ? 'عرض أقل' : 'See less')
+                    : (language === 'ar' ? 'عرض المزيد' : 'See ALL') }}
+      </span>
+
+      <!-- Right arrow (only when collapsed). Flips in Arabic. -->
+      <svg
+        *ngIf="!expanded"
+        class="btn-arrow"
+        viewBox="0 0 24 24"
+        width="18"
+        height="18"
+        aria-hidden="true"
+        [style.transform]="language === 'ar' ? 'scaleX(-1)' : null"
+      >
+        <path
+          d="M8 5l7 7-7 7"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+  </div>
+
+
+  <!-- See All (kept, if you still want a link to the full listing page) -->
   <div class="see-all" *ngIf="data?.ctaLink">
     <a [routerLink]="getSeeAllUrl()" class="see-all-btn">
       {{ getSeeAllText() }}

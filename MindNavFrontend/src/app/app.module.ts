@@ -112,6 +112,8 @@ import { VerticalStepsComponent } from './root-components/vertical-steps/vertica
 import { ApplicationformPageComponent } from './pages/applicationform-page/applicationform-page.component';
 
 import { OurLatestBlogsComponent } from '../app/pages/home-page/components/our-latest-blogs/our-latest-blogs.component';
+import { TimeAgoPipe } from './shared/services/TimeAgoPipe/time-ago.pipe';
+import { BlogsComponent } from './pages/home-page/components/our-latest-blogs/components/blogs/blogs.component';
 
 
 const app = initializeApp(firebaseConfig);
@@ -211,7 +213,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     BorderedIconCardComponent,
     VerticalStepsComponent,
     ApplicationformPageComponent,
-    OurLatestBlogsComponent
+    OurLatestBlogsComponent,
+    TimeAgoPipe,
+    BlogsComponent
 
   ],
   imports: [

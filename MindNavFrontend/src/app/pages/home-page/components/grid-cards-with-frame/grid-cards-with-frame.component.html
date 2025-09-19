@@ -1,60 +1,82 @@
-<div class="container mt-3" [dir]="language == 'ar' ? 'rtl' : 'ltr'">
-  <h3>
-    {{ data.details.title.split(" ")[0] }}
-    <span>{{ data.details.title.split(" ").slice(1).join(" ") }}</span>
+<div
+  class="container full-bleed mt-3"
+  [dir]="language === 'ar' ? 'rtl' : 'ltr'"
+>
+  <!-- Heading -->
+  <h3 class="section-heading">
+    {{ data.details.title.split(' ')[0] }}
+    <span>{{ data.details.title.split(' ').slice(1).join(' ') }}</span>
   </h3>
 
-  <div class="row justify-content-between">
+  <!-- Cards grid -->
+  <div class="row g-4 " style="margin:auto; display: flex; justify-content: space-between;">
     <div
-      class="col-12 col-sm-6 col-md-4"
-      *ngFor="let mainservice of data.details.services"
+      class="col-12 col-sm-6 col-md-4 d-flex justify-content-space-between"
+      *ngFor="let svc of data.details.services"
     >
-      <!-- Use anchor tag for navigation -->
+      <!-- Link vs Static wrapper (no duplicate inner content) -->
+      <ng-container *ngIf="data.details.isDetails; else staticCard">
+        <ng-container
+          [ngTemplateOutlet]="linkCard"
+          [ngTemplateOutletContext]="{ svc: svc }"
+        ></ng-container>
+      </ng-container>
 
-      <a
-        *ngIf="!data.details.isDetails"
-        class="card-content card-blue"
-        [ngStyle]="{
-          'text-decoration': 'none',
-          color: 'inherit',
-          display: 'block'
-        }"
-      >
-        <div class="card-img" *ngIf="mainservice.imageIconPath">
-          <fa-icon [icon]="icons[mainservice.imageIconPath]"></fa-icon>
-          <i class=" {{ mainservice.imageIconPath }}"></i>
-        </div>
-        <div class="card-title" [dir]="language == 'ar' ? 'rtl' : 'ltr'">
-          {{ mainservice.titleTr }}
-        </div>
-        <div class="card-description">
-          <div [dir]="language == 'ar' ? 'rtl' : 'ltr'">
-            {{ mainservice.summary }}
-          </div>
-        </div>
-      </a>
-      <a
-        *ngIf="data.details.isDetails"
-        [href]="getDetailsUrl(mainservice)"
-        class="card-content card-blue pointer"
-        [ngStyle]="{
-          'text-decoration': 'none',
-          color: 'inherit',
-          display: 'block'
-        }"
-      >
-        <div class="card-img" *ngIf="mainservice.imageIconPath">
-          <fa-icon [icon]="icons[mainservice.imageIconPath]"></fa-icon>
-        </div>
-        <div class="card-title" [dir]="language == 'ar' ? 'rtl' : 'ltr'">
-          {{ mainservice.titleTr }}
-        </div>
-        <div class="card-description">
-          <div [dir]="language == 'ar' ? 'rtl' : 'ltr'">
-            {{ mainservice.summary }}
-          </div>
-        </div>
-      </a>
+      <ng-template #staticCard>
+        <ng-container
+          [ngTemplateOutlet]="plainCard"
+          [ngTemplateOutletContext]="{ svc: svc }"
+        ></ng-container>
+      </ng-template>
     </div>
   </div>
+
+  <!-- TEMPLATES -->
+
+  <!-- Anchor card -->
+  <ng-template #linkCard let-svc="svc">
+    <a
+      class="card-content card-blue pointer mx-auto w-100"
+      [href]="getDetailsUrl(svc)"
+      rel="noopener noreferrer"
+    >
+      <ng-container
+        [ngTemplateOutlet]="cardInner"
+        [ngTemplateOutletContext]="{ svc: svc }"
+      ></ng-container>
+    </a>
+  </ng-template>
+
+  <!-- Div card -->
+  <ng-template #plainCard let-svc="svc">
+    <div class="card-content card-blue mx-auto w-100">
+      <ng-container
+        [ngTemplateOutlet]="cardInner"
+        [ngTemplateOutletContext]="{ svc: svc }"
+      ></ng-container>
+    </div>
+  </ng-template>
+
+  <!-- Shared inner content -->
+  <ng-template #cardInner let-svc="svc">
+    <div class="card-img" *ngIf="svc.imageIconPath">
+      <fa-icon
+        *ngIf="icons?.[svc.imageIconPath]; else fallbackIcon"
+        [icon]="icons[svc.imageIconPath]"
+      ></fa-icon>
+      <ng-template #fallbackIcon>
+        <i [class]="svc.imageIconPath"></i>
+      </ng-template>
+    </div>
+
+    <div class="card-title" [dir]="language === 'ar' ? 'rtl' : 'ltr'">
+      {{ svc.titleTr }}
+    </div>
+
+    <div class="card-description">
+      <div [dir]="language === 'ar' ? 'rtl' : 'ltr'">
+        {{ svc.summary }}
+      </div>
+    </div>
+  </ng-template>
 </div>

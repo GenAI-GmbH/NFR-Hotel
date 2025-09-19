@@ -1,12 +1,12 @@
 <div class="container">
   <!-- Section Title -->
-  <h2 class="main-title" [innerHTML]="data.title"></h2>
+    <h3 class="section-title text-center mb-4" *ngIf="data?.title">
+      {{ data.title.split(' ')[0] }} {{ data.title.split(' ')[1] }} {{ data.title.split(' ')[2] }}
+      <span>{{ data.title.split(' ').slice(3).join(' ') }}</span>
+    </h3>
 
   <div class="content-row">
-    <!-- Image -->
-    <div class="image-col">
-      <img [src]="data.imgsrc" alt="section image" />
-    </div>
+
 
     <!-- Text -->
     <div class="text-col">
@@ -14,10 +14,18 @@
 
       <!-- زرار تحت الليستة -->
       <div class="btn-wrapper" *ngIf="data.buttonText && data.buttonLink">
-        <button class="btn-primary" [routerLink]="['/', language, data.buttonLink]">
+        <button class="btn-primary" [routerLink]="['/', language, data.buttonLink]" style="padding: 16px 80px;">
           {{ data.buttonText }}
         </button>
       </div>
     </div>
+
+
+        <!-- Image -->
+    <div class="image-col">
+      <img [src]="data.imgsrc" alt="section image" />
+    </div>
+
+
   </div>
 </div>

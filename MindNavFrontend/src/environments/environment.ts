@@ -1,6 +1,6 @@
 export const environment = {
   production: false,
-  baseURL: 'http://localhost:3000/api',
+  baseURL: 'http://localhost:5010',
 
   projectName: 'mind-navigation',
 

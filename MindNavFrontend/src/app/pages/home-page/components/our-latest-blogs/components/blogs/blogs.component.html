@@ -1,0 +1,46 @@
+<section class="latest-blogs">
+  <div class="section-header">
+    <h3 class="section-title text-center mb-4" *ngIf="data?.title">
+      {{ data.title.split(' ')[0] }} {{ data.title.split(' ')[1] }}
+      <span>{{ data.title.split(' ').slice(2).join(' ') }}</span>
+    </h3>
+    <p class="subtitle">{{ data?.subtitle }}</p>
+  </div>
+
+  <!-- Loading / Error states -->
+  <div class="state" *ngIf="loading">Loading blogs…</div>
+  <div class="state error" *ngIf="!loading && error">{{ error }}</div>
+
+  <!-- Blogs grid -->
+  <div class="blogs-list" *ngIf="!loading && !error">
+    <div
+      *ngFor="let blog of blogs"
+      class="blog-card"
+    >
+      <div class="blog-image" *ngIf="blog.coverImage">
+        <img [src]="getImgUrl(blog)" [alt]="blog.title" />
+      </div>
+
+      <div class="blog-content">
+        <h3>{{ blog.title }}</h3>
+
+        <p class="blog-meta">
+          <time [attr.datetime]="blog.createdAt">
+            {{ blog.createdAt
+              | date:(language === 'ar' ? 'd MMM y, h:mm a' : 'MMM d, y, h:mm a')
+                      :'Africa/Cairo'
+                      :(language === 'ar' ? 'ar-EG' : 'en-US') }}
+          </time>
+          <span class="dot">•</span>
+          <span class="ago">{{ blog.createdAt | timeAgo }}</span>
+        </p>
+
+        <p>{{ excerpt(blog.content, 160) }}</p>
+        <!-- <a [routerLink]="getDetailsUrl(blog)" class="read-more">
+          {{ data?.readMoreText || 'Read More' }}
+        </a> -->
+      </div>
+    </div>
+  </div>
+
+</section>

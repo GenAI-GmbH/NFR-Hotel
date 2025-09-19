@@ -75,6 +75,21 @@
     inset 0 0 0 2px var(--carousel-accent),
     0 0 0 4px var(--carousel-accent-10);
 }
+.section-title{
+  font-size: 32px;
+  font-weight: 700px;
+  
+}
+
+.section-title::after {
+  content: "";
+  width: 80px;
+  height: 4px;
+  background: var(--secondary-color);
+  display: block;
+  margin: 0.75rem auto 0;
+  border-radius: 4px;
+}
 
 /* Keep your full-bleed & sizing styles (unchanged, just recolored where needed) */
 .carousel-bleed { width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); }
@@ -92,6 +107,20 @@
 .logos-row { gap: clamp(1rem, 6vw, 4rem); }
 
 /* Narrow screens */
-@media (max-width: 480px) {
+@media (max-width: 600px) {
   ::ng-deep .clients-carousel .p-carousel-content { padding: 0 3vw; }
+
+  .section-title{
+  font-size: 16px;
+  font-weight: 400px;
+}
+}
+
+
+@media (max-width: 1440px) {
+
+  .section-title{
+  font-size: 25px;
+  font-weight: 500px;
+}
 }

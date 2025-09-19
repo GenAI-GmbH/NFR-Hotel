@@ -1,4 +1,8 @@
-<div class="container card py-5" [id]="data?.details?.id" [dir]="language === 'ar' ? 'rtl' : 'ltr'">
+<div
+  class="container full-bleed card py-5"
+  [id]="data?.details?.id"
+  [dir]="language === 'ar' ? 'rtl' : 'ltr'"
+>
   <div>
     <div class="col-12">
       <h3 class="section-heading">
@@ -6,15 +10,27 @@
         <span>{{ extractTitle(data.details.title, 2) }}</span>
       </h3>
     </div>
+
     <div class="row row-cols-2 row-cols-md-3 justify-content-center">
       <div class="col" *ngFor="let item of data.details.services">
-        <a *ngIf="data.details.isDetails" [href]="getDetailsUrl(item)" class="service-card">
+        <!-- Link card (details enabled) -->
+        <a
+          *ngIf="data.details.isDetails"
+          [href]="getDetailsUrl(item)"
+          class="service-card"
+        >
           <div class="service-img-wrapper">
-            <img [src]="item.imageIconPath" [alt]="item.imageAlt" class="service-img" [class.side]="
+            <img
+              [src]="item.imageIconPath"
+              [alt]="item.imageAlt"
+              class="service-img"
+              [class.side]="
                 data.details.imageCover !== undefined
                   ? !data.details.imageCover
                   : false
-              " loading="lazy" />
+              "
+              loading="lazy"
+            />
           </div>
           <div class="service-body">
             <div class="service-title">{{ item.titleTr }}</div>
@@ -22,10 +38,16 @@
           </div>
         </a>
 
+        <!-- Static card (no details link) -->
         <div *ngIf="!data.details.isDetails" class="service-card">
           <div class="service-img-wrapper">
-            <img *ngIf="item.imageIconPath" [src]="item.imageIconPath" [alt]="item.imageAlt" class="service-img"
-              loading="lazy" />
+            <img
+              *ngIf="item.imageIconPath"
+              [src]="item.imageIconPath"
+              [alt]="item.imageAlt"
+              class="service-img"
+              loading="lazy"
+            />
           </div>
           <div class="service-body" [ngClass]="{ 'with-border': item.withBorder }">
             <div class="service-title">{{ item.titleTr }}</div>

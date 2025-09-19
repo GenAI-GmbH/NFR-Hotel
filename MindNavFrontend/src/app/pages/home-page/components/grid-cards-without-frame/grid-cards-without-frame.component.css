@@ -1,13 +1,13 @@
 .container {
-  max-width: 1200px;  /* adjust if your design prefers 1140px or 1280px */
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 0 1rem;    /* small side padding for breathing space */
+  padding: 0 1rem;
 }
 
 
 .section-heading {
-  font-size: 2.4rem;
-  font-weight: 800;
+  font-size: 32px;
+  font-weight: 700px;
   text-align: center;
   color: var(--secondary-color);
   margin-bottom: 3.5rem;
@@ -58,6 +58,8 @@
 }
 
 .service-summary {
+  width: 70%;
+  margin: auto;
   line-height: 1.5rem;
   color: #212529;
   font-size: 1.1rem;
@@ -99,6 +101,7 @@
 
   .service-summary {
     font-size: 1rem;
+    
   }
 }
 
@@ -110,4 +113,45 @@
   .service-summary {
     font-size: 0.95rem;
   }
+}
+
+
+/* Make it full-viewport width on desktop (“normal screen”) */
+@media (min-width: 992px) {
+  .container.full-bleed {
+    width: 100vw;
+    max-width: 100vw;
+    /* Pull the section edges to the viewport edges */
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+
+    /* Keep some side padding so content doesn’t touch the edges */
+    padding-left: clamp(16px, 4vw, 48px);
+    padding-right: clamp(16px, 4vw, 48px);
+  }
+}
+
+/* Optional: if you want the card’s radius to look nicer at full width */
+@media (min-width: 992px) {
+  .full-bleed.card {
+    border-radius: 0; /* or keep your radius if you like */
+  }
+}
+
+
+
+/* Narrow screens */
+@media (max-width: 600px) {
+  .section-heading{
+  font-size: 16px;
+  font-weight: 400px;
+}
+}
+
+
+@media (max-width: 1440px) {
+  .section-heading{
+  font-size: 25px;
+  font-weight: 500px;
+}
 }

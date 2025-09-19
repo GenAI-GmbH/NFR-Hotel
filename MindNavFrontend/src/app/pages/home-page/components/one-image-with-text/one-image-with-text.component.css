@@ -5,16 +5,17 @@
 }
 
 .section-title {
+  color: var(--secondary-color);
+  line-height: 1.15;
+  font-weight: 700;
+  font-size: 32px;
+  margin: 0 auto;
+  width: clamp(70%, 56vw, 50%);
   text-align: center;
-  font-size: 2rem;
-  font-weight: bold;
-  margin-bottom: 1rem;
-  color: #f68c1f;
 }
 
-.section-title span {
-  color: #f68c1f;
-}
+
+
 
 .content-row {
   display: flex;
@@ -81,6 +82,7 @@
   width: 100%;
   text-align: center;
   margin-top: 1rem;
+  padding: 20;
 }
 .text-col {
   display: flex;
@@ -91,8 +93,8 @@
 .btn-primary {
   display: inline-block;
   margin-top: 1rem;
-  padding: 0.75rem 2rem;
-  background: linear-gradient(135deg, #f68c1f, #e67c0f);
+  padding: 8px 40px;
+  background-color: var(--secondary-color);
   color: #fff;
   font-size: 1rem;
   font-weight: 600;

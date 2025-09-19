@@ -52,6 +52,7 @@ import { RestaurantResolver } from './pages/restaurant-page/resolvers/restaurant
 import { ApplicationformPageComponent } from './pages/applicationform-page/applicationform-page.component';
 import { ApplicationformResolver } from './pages/applicationform-page/Resolvers/applicationform.resolver';
 import { OurLatestBlogsComponent } from '../app/pages/home-page/components/our-latest-blogs/our-latest-blogs.component';
+import { BlogsComponent } from './pages/home-page/components/our-latest-blogs/components/blogs/blogs.component';
 
 const routes: Routes = [
   //  ...StaticContentRoutes,
@@ -71,6 +72,10 @@ const routes: Routes = [
     path: ':lang/home',
     component: HomeComponent,
     resolve: { homeData: HomeResolver },
+  },
+  {
+    path: ':lang/home/blogs',
+    component: BlogsComponent
   },
   {
     path: ':lang/about',
