@@ -16,6 +16,7 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Paths;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -176,5 +177,13 @@ public class EnrollerService {
             e = repository.save(e);
         }
         return e;
+    }
+
+    public List<Enroller> getUnreviewed() {
+        return repository.findByReviewedFalse();
+    }
+
+    public List<Enroller> getReviewed() {
+        return repository.findByReviewedTrue();
     }
 }

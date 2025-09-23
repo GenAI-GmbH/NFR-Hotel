@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { BlogStatus } from 'src/app/enum/blog-enum/blog';
 import { Blog } from 'src/app/interface/blog-interface/blog';
-import { BlogService } from 'src/app/services/blog-service/blog.service';
+import { BlogService } from 'src/app/shared/services/blog-service/blog.service';
 import { environment } from 'src/environments/environment';
 
 @Component({

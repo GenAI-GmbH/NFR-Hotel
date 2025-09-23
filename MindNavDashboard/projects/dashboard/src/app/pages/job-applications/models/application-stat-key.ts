@@ -1,1 +1,1 @@
-export type statKey = 'all' | 'reviewed' | 'unreviewered';
+export type statKey = 'all' | 'reviewed' | 'unreviewed';

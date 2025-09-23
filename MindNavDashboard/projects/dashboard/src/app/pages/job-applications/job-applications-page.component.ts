@@ -1,68 +1,85 @@
-import { Component, computed, effect, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { ApplicationsStatsComponent } from "./components/applications-stats/applications-stats.component";
 import { ApplicationsFiltersComponent } from "./components/applications-filters/applications-filters.component";
 import { ApplicationsTableComponent } from "./components/applications-table/applications-table.component";
-import { JobApplication } from './models/job-application';
 import { FilterOptions } from './models/filter-options';
 import { FormsModule } from '@angular/forms';
-import { ApplicationStatOptions } from './models/application-stat-options';
 import { statKey } from './models/application-stat-key';
-import { JobApplicationService } from './services/job-application.service';
 import { Router } from '@angular/router';
+import { Enroller } from './models/enroller.model';
+import { EnrollerService } from './services/job-application.service';
 
 @Component({
   selector: 'app-job-applications-page',
-  imports: [ApplicationsStatsComponent, ApplicationsFiltersComponent, ApplicationsTableComponent, FormsModule],
+  imports: [
+    ApplicationsStatsComponent,
+    ApplicationsFiltersComponent,
+    ApplicationsTableComponent,
+    FormsModule
+  ],
   templateUrl: './job-applications-page.component.html',
   styleUrl: './job-applications-page.component.css'
 })
 export class JobApplicationsPageComponent implements OnInit {
-  private readonly _Router = inject(Router)
-  private readonly _JobApplicationService = inject(JobApplicationService);
-  applications = signal<JobApplication[]>([]);
-  searchText = signal<string>("");
+  private readonly _Router = inject(Router);
+  private readonly _EnrollerService = inject(EnrollerService);
+
+  applications = signal<Enroller[]>([]);
+  searchText = signal<string>('');
+
   currentFilters = signal<FilterOptions>({
     industry: '',
     yearsOfExperience: '',
     englishLevel: ''
   });
-  currentStat = signal<statKey>("all");
+  currentStat = signal<statKey>('all'); // 'all' | 'reviewed' | 'unreviewed'
 
-  filteredApplications = computed<JobApplication[]>(() => {
+  filteredApplications = computed<Enroller[]>(() => {
     const apps = this.applications();
     const filters = this.currentFilters();
+    const stat = this.currentStat();
+    const search = this.searchText().trim().toLowerCase();
+
     return apps.filter(app => {
+      // stat filter (uses backend "reviewed" boolean)
+      if (stat === 'reviewed' && !app.reviewed) return false;
+      if (stat === 'unreviewed' && app.reviewed) return false;
+
       // industry filter
-      if (filters.industry && app.industry.toLowerCase() !== filters.industry.toLowerCase()) {
+      if (filters.industry && (app.currentIndustry || '').toLowerCase() !== filters.industry.toLowerCase()) {
         return false;
       }
 
-      // years of experience filter
+      // years of experience filter (FilterOptions is string like "3-5" or "10+")
       if (filters.yearsOfExperience) {
-        if (filters.yearsOfExperience.includes("-")) {
-          const [min, max] = filters.yearsOfExperience.split("-").map(Number);
-          if (app.yearsOfExperience < min || app.yearsOfExperience > max) {
-            return false;
+        const y = app.yearsOfExperience ?? 0;
+        const v = filters.yearsOfExperience;
+        if (v.includes('-')) {
+          const [min, max] = v.split('-').map(n => parseInt(n, 10));
+          if (isFinite(min) && isFinite(max)) {
+            if (y < min || y > max) return false;
           }
-        } else if (filters.yearsOfExperience.includes("+")) {
-          const min = parseInt(filters.yearsOfExperience, 10);
-          if (app.yearsOfExperience < min) {
-            return false;
-          }
-        } else {
-          console.warn("Invalid yearsOfExperience format. Expected '-' or '+'");
-          return false;
+        } else if (v.endsWith('+')) {
+          const min = parseInt(v, 10);
+          if (isFinite(min) && y < min) return false;
         }
       }
 
-      // englishLevel filter
-      if (filters.englishLevel && app.englishLevel.toLowerCase() !== filters.englishLevel.toLowerCase()) {
-        return false;
+      // english level filter (frontend may hold lowercase; backend enum is UPPERCASE)
+      if (filters.englishLevel) {
+        const el = (app.englishLevel || '').toString().toLowerCase();
+        if (el !== filters.englishLevel.toLowerCase()) return false;
       }
 
-      if (this.currentStat() !== "all") {
-        console.log(this.currentStat());
-        if (this.currentStat() !== app.status) return false;
+      // simple search on fullName/email/phoneNumber
+      if (search) {
+        const hay = [
+          app.fullName,
+          app.email,
+          app.phoneNumber,
+          app.currentJobTitle
+        ].filter(Boolean).join(' ').toLowerCase();
+        if (!hay.includes(search)) return false;
       }
 
       return true;
@@ -70,19 +87,42 @@ export class JobApplicationsPageComponent implements OnInit {
   });
 
   ngOnInit() {
-    this.loadApplications();
+    this.loadApplications(); // default: all
   }
+
   private loadApplications() {
-    this.applications.set(this._JobApplicationService.getApplications());
+    const stat = this.currentStat();
+    if (stat === 'reviewed') {
+      this._EnrollerService.getReviewed().subscribe(list => this.applications.set(list));
+    } else if (stat === 'unreviewed') {
+      this._EnrollerService.getUnreviewed().subscribe(list => this.applications.set(list));
+    } else {
+      // "all" – if you have a pageable endpoint, use it; else combine both:
+      // Option A: use pageable endpoint (uncomment if you implemented getPage)
+      // this._EnrollerService.getPage({ page: 0, size: 50 }).subscribe(p => this.applications.set(p.content));
+
+      // Option B: quick combo (two calls)
+      Promise.all([
+        this._EnrollerService.getReviewed().toPromise(),
+        this._EnrollerService.getUnreviewed().toPromise()
+      ]).then(([rev = [], unrev = []]) => this.applications.set([...(rev), ...(unrev)]));
+    }
   }
+
   onFiltersChange(filters: FilterOptions) {
     this.currentFilters.set(filters);
   }
+
   onStatChange(stat: statKey): void {
     this.currentStat.set(stat);
+    this.loadApplications(); // reload from server based on stat
   }
-  onActionClick(id: string) {
-    console.log('Action clicked:', event);
-    this._Router.navigate(['applications', id])
+
+  onActionClick(enroller: Enroller) {
+    // navigate with router state
+    this._Router.navigate(['applications', enroller.id], {
+      state: { enroller }
+    });
   }
+
 }

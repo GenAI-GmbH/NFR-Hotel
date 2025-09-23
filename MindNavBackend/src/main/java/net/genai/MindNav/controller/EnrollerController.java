@@ -12,6 +12,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.time.LocalDate;
+import java.util.List;
 
 @RestController
 @RequestMapping("/mindnav/enrollers")
@@ -76,6 +77,16 @@ public class EnrollerController {
     @PostMapping("/review/{id}")
     public Enroller markReviewed(@PathVariable Long id) {
         return service.markReviewed(id);
+    }
+
+    @GetMapping("/unreviewed")
+    public List<Enroller> getUnreviewed() {
+        return service.getUnreviewed();
+    }
+
+    @GetMapping("/reviewed")
+    public List<Enroller> getReviewed() {
+        return service.getReviewed();
     }
 
     // Optional single-file endpoints (handy for UI)

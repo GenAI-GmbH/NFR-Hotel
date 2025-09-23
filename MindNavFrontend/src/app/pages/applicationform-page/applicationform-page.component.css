@@ -23,3 +23,14 @@ h1{
   max-width: 400px;
   text-align: center;
 }
+
+
+.mn-card { padding: 2rem 2.5rem; border: 0; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.08); }
+.mn-close { position: absolute; right: 12px; top: 12px; }
+.mn-icon-wrap { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; margin: 0 auto 12px; border-radius: 999px; color: #22c55e; /* base color for icon */ background: rgba(34,197,94,.12); }
+.mn-icon { width: 28px; height: 28px; }
+.mn-title { margin: 8px 0 6px; font-weight: 700; font-size: 1.25rem; }
+.mn-subtitle { margin: 0 0 10px; color: #6b7280; }
+.mn-link-btn { background: transparent; border: 0; padding: 6px 10px; margin-top: 6px; color: #16a34a; font-weight: 500; text-decoration: underline; cursor: pointer; }
+.mn-link-btn:hover { opacity: .9; }
+.mn-link-arrow { margin-left: 6px; }

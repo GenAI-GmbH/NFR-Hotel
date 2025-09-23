@@ -1,7 +1,6 @@
-import { Component, computed, input, InputSignal, output, signal, WritableSignal } from '@angular/core';
-import { JobApplication } from '../../models/job-application';
+import { Component, computed, input, output, signal } from '@angular/core';
+import { Enroller } from '../../models/enroller.model';   // <-- replace JobApplication later
 import { ApplicationStatOptions } from '../../models/application-stat-options';
-import { StatOptions } from 'fs';
 import { statKey } from '../../models/application-stat-key';
 
 @Component({
@@ -11,12 +10,14 @@ import { statKey } from '../../models/application-stat-key';
   styleUrl: './applications-stats.component.css'
 })
 export class ApplicationsStatsComponent {
-  applications = input.required<JobApplication[]>();
+  applications = input.required<Enroller[]>();   // ← switch to real Enroller data
   private activeTab = signal<statKey>('all');
   statChange = output<statKey>();
+
   onStatChange(): void {
     this.statChange.emit(this.activeTab());
   }
+
   stats = computed<ApplicationStatOptions[]>(() => {
     const activeTabValue = this.activeTab();
     return [
@@ -31,18 +32,21 @@ export class ApplicationsStatsComponent {
         active: activeTabValue === 'reviewed'
       },
       {
-        key: 'unreviewered',
-        label: 'Unreviewered',
-        active: activeTabValue === 'unreviewered'
+        key: 'unreviewed',
+        label: 'Unreviewed',
+        active: activeTabValue === 'unreviewed'
       }
     ];
   });
+
   getButtonClass(isActive: boolean): string {
-    return `inline-flex  items-center font-bold cursor-pointer border-b-2 border-transparent px-4 py-2 text-sm font-medium transition-colors duration-200 ${isActive
-      ? ' !border-[#242424] text-[#242424] '
-      : 'text-[#999999] hover:text-[#242424]'
-      }`;
+    return `inline-flex items-center font-bold cursor-pointer border-b-2 border-transparent px-4 py-2 text-sm font-medium transition-colors duration-200 ${
+      isActive
+        ? '!border-[#242424] text-[#242424]'
+        : 'text-[#999999] hover:text-[#242424]'
+    }`;
   }
+
   onStatClick(key: statKey): void {
     this.activeTab.set(key);
     this.onStatChange();

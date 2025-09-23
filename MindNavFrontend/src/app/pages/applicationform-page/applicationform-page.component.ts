@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ApplicationService } from '../../../../src/app/shared/services/application-form/application-form.service';
@@ -13,25 +13,22 @@ export class ApplicationformPageComponent implements OnInit {
   data: any;
   language: string = 'en';
   form!: FormGroup;
-  showModal: boolean = false; // ✅ modal visibility
+  showModal = false;
 
-  countries: string[] = [
-    'Egyptian',
-    'Saudi',
-    'Emirati',
-    'Kuwaiti',
-    'Jordanian',
-    'Other',
-  ];
+  countries: string[] = ['Egyptian', 'Saudi', 'Emirati', 'Kuwaiti', 'Jordanian', 'Other'];
+  industries: string[] = ['IT', 'Finance', 'Education', 'Healthcare', 'Engineering', 'Other'];
 
-  industries: string[] = [
-    'IT',
-    'Finance',
-    'Education',
-    'Healthcare',
-    'Engineering',
-    'Other',
-  ];
+  // store files outside the control-bound DOM elements
+  files: { cv: File | null; photo: File | null; projects: File | null } = {
+    cv: null,
+    photo: null,
+    projects: null,
+  };
+
+  // optional: for clearing inputs after submit
+  @ViewChild('cvInput') cvInput!: ElementRef<HTMLInputElement>;
+  @ViewChild('photoInput') photoInput!: ElementRef<HTMLInputElement>;
+  @ViewChild('projectsInput') projectsInput!: ElementRef<HTMLInputElement>;
 
   constructor(
     private route: ActivatedRoute,
@@ -51,10 +48,10 @@ export class ApplicationformPageComponent implements OnInit {
     this.form = this.fb.group({
       fullName: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(50)]],
       title: [''],
-      email: ['', [
-        Validators.required,
-        Validators.pattern(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/)
-      ]],
+
+      // use Angular's email validator
+      email: ['', [Validators.required, Validators.email]],
+
       phone: ['', [Validators.required, Validators.pattern(/^\+?[0-9]{8,15}$/)]],
       company: [''],
       currentJob: ['', Validators.required],
@@ -64,9 +61,12 @@ export class ApplicationformPageComponent implements OnInit {
       industry: ['', Validators.required],
       whatsapp: ['', [Validators.required, Validators.pattern(/^\+?[0-9]{8,15}$/)]],
       residence: [''],
+
+      // logic-only controls for files
       photo: [null],
       cv: [null, Validators.required],
       projects: [null],
+
       dob: [''],
       degree: [''],
       englishLevel: ['', Validators.required],
@@ -77,59 +77,112 @@ export class ApplicationformPageComponent implements OnInit {
       currentJobDetails: [''],
       availability: [''],
       noticePeriod: [''],
+
       currentSalary: ['', [Validators.required, Validators.min(0), Validators.pattern(/^\d+$/)]],
-      expectedSalary: ['', [Validators.required, Validators.min(0), Validators.pattern(/^\d+$/)]],
+
+      // label says optional -> make it optional
+      expectedSalary: ['', [Validators.min(0), Validators.pattern(/^\d+$/)]],
     });
   }
 
-  onFileChange(event: any, controlName: string): void {
-    if (event.target.files.length > 0) {
-      const file = event.target.files[0];
-      const maxSize = 5 * 1024 * 1024; // 5MB
+  onFileChange(event: Event, controlName: 'cv' | 'photo' | 'projects'): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files && input.files[0] ? input.files[0] : null;
 
-      const allowedTypes: any = {
-        cv: [
-          'application/pdf',
-          'application/msword',
-          'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
-        ],
-        photo: ['image/jpeg', 'image/png'],
-        projects: ['application/pdf', 'application/zip']
-      };
+    const maxSize = 5 * 1024 * 1024; // 5MB
+    const allowed: Record<string, string[]> = {
+      cv: [
+        'application/pdf',
+        'application/msword',
+        'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+      ],
+      photo: ['image/jpeg', 'image/png'],
+      projects: ['application/pdf', 'application/zip']
+    };
 
-      if (allowedTypes[controlName] && !allowedTypes[controlName].includes(file.type)) {
-        this.form.get(controlName)?.setErrors({ invalidType: true });
-        return;
-      }
+    const ctrl = this.form.get(controlName);
+    ctrl?.setErrors(null); // clear previous custom errors
 
-      if (file.size > maxSize) {
-        this.form.get(controlName)?.setErrors({ fileTooLarge: true });
-        return;
-      }
-
-      this.form.patchValue({ [controlName]: file });
+    if (!file) {
+      this.files[controlName] = null;
+      if (controlName === 'cv') ctrl?.setErrors({ required: true });
+      ctrl?.markAsTouched();
+      return;
     }
+
+    if (allowed[controlName] && !allowed[controlName].includes(file.type)) {
+      this.files[controlName] = null;
+      ctrl?.setErrors({ invalidType: true });
+      ctrl?.markAsTouched();
+      return;
+    }
+
+    if (file.size > maxSize) {
+      this.files[controlName] = null;
+      ctrl?.setErrors({ fileTooLarge: true });
+      ctrl?.markAsTouched();
+      return;
+    }
+
+    // ✅ store file in component state (NOT into the input’s DOM value)
+    this.files[controlName] = file;
+
+    // ✅ mark control satisfied (boolean is enough for required)
+    ctrl?.setValue(true);
+    ctrl?.markAsDirty();
+    ctrl?.updateValueAndValidity();
+  }
+
+  private logInvalidControls(): void {
+    const controls = this.form.controls;
+    const invalid: string[] = [];
+    Object.keys(controls).forEach(k => {
+      const c = controls[k];
+      if (c.invalid) {
+        invalid.push(`${k} -> ${JSON.stringify(c.errors)}`);
+        c.markAsTouched();
+      }
+    });
+    if (invalid.length) console.warn('INVALID CONTROLS:', invalid);
   }
 
   onSubmit(): void {
-    if (this.form.valid) {
-      const formData = new FormData();
-      Object.keys(this.form.controls).forEach((key) => {
-        formData.append(key, this.form.get(key)?.value);
-      });
+    console.log('onSubmit() called. form.valid =', this.form.valid);
 
-      this.applicationService.createApplication(formData).subscribe({
-        next: (res) => {
-          console.log('Application submitted successfully', res);
-          this.showModal = true; // ✅ open modal
-        },
-        error: (err) => {
-          console.error('Error submitting application', err);
-        }
-      });
-    } else {
-      this.form.markAllAsTouched();
+    if (this.form.invalid) {
+      this.logInvalidControls();
+      return;
     }
+
+    const { cv, photo, projects } = this.files;
+    console.log('Files about to send:', { cv, photo, projects });
+
+    this.applicationService.createApplication({
+      formValue: this.form.value,
+      cv,
+      photo,
+      projects
+    }).subscribe({
+      next: (res) => {
+        console.log('Application submitted successfully', res);
+        this.showModal = true;
+
+        // optional: clear inputs & form
+        // this.form.reset();
+        // this.resetFileInputs();
+      },
+      error: (err) => {
+        console.error('Error submitting application', err);
+      }
+    });
+  }
+
+  private resetFileInputs() {
+    if (this.cvInput) this.cvInput.nativeElement.value = '';
+    if (this.photoInput) this.photoInput.nativeElement.value = '';
+    if (this.projectsInput) this.projectsInput.nativeElement.value = '';
+    this.files = { cv: null, photo: null, projects: null };
+    this.form.patchValue({ cv: null, photo: null, projects: null });
   }
 
   closeModal(): void {
@@ -137,6 +190,6 @@ export class ApplicationformPageComponent implements OnInit {
   }
 
   goHome(): void {
-    this.router.navigate(['/home']);
+    this.router.navigate([`/${this.language}/home`]);
   }
 }
