@@ -21,8 +21,9 @@
         <td class="py-4 px-2 whitespace-nowrap text-sm text-[#1D3947]">
           {{ application.email }}
         </td>
+        <!-- phone -->
         <td class="py-4 px-2 whitespace-nowrap text-sm text-[#1D3947]">
-          {{ application.phone }}
+          {{ application.phoneNumber || '—' }}
         </td>
         <td class="py-4 px-2 text-sm text-[#1D3947]">
           {{ application.currentJobTitle }}
@@ -34,8 +35,9 @@
           {{ application.nationality }}
         </td>
         <td class="py-4 px-2 whitespace-nowrap text-sm text-[#1D3947]">
-          {{ application.submissionCode }}
+          {{ application.submissionCode || '—' }}
         </td>
+        
         <td class="py-4 px-2 whitespace-nowrap text-sm">
           <button
             (click)="onActionClick(application.id)"

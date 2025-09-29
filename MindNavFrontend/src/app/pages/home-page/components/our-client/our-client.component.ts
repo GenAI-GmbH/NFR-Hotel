@@ -1,4 +1,5 @@
-import { Component, HostListener, Input, OnInit } from '@angular/core';
+import { Component, HostListener, Input, OnInit, ViewChild } from '@angular/core';
+import { Carousel } from 'primeng/carousel'; // make sure primeng exports this in your version
 
 @Component({
   selector: 'app-our-client',
@@ -10,42 +11,83 @@ export class OurClientComponent implements OnInit {
   @Input() fileName!: string;
   @Input() language!: string;
 
-  groupedServices: any[] = [];
-  autoplayMs = 0;
+  logoList: Array<{ image: string; name?: string; link?: string }> = [];
+
+  // 👇 loop buffer
+  loopLogos: Array<{ image: string; name?: string; link?: string }> = [];
+  baseLen = 0;
+
+  // control current "page" (first visible item index when numScroll=1)
+  page = 0;
+
+  autoplayMs = 3000;
+
+  // show many, move one
+  numVisible = 7;
+  responsiveOptions = [
+    { breakpoint: '1400px', numVisible: 7, numScroll: 1 },
+    { breakpoint: '1200px', numVisible: 6, numScroll: 1 },
+    { breakpoint: '992px',  numVisible: 5, numScroll: 1 },
+    { breakpoint: '640px',  numVisible: 4, numScroll: 1 },
+    { breakpoint: '480px',  numVisible: 3, numScroll: 1 },
+  ];
+
+  @ViewChild('carousel') carousel?: Carousel;
 
   ngOnInit(): void {
-    this.updateGroupedServices();
-  }
+    this.logoList = this.data?.details?.services ?? this.data?.services ?? [];
+    this.baseLen = this.logoList.length;
 
-  private groupArray<T>(arr: T[], chunkSize: number): T[][] {
-    const out: T[][] = [];
-    for (let i = 0; i < arr.length; i += chunkSize) out.push(arr.slice(i, i + chunkSize));
-    return out;
-  }
-
-  updateGroupedServices() {
-    const list = this.data?.details?.services ?? this.data?.services ?? [];
-    const w = window.innerWidth;
-
-    // Bigger logos → fewer per slide
-    // desktop ≥1200: 5, laptop/tablet: 4/3, small: 2
-    let chunk = 7;
-    if (w < 1200 && w >= 992) chunk = 4;
-    else if (w < 992 && w >= 640) chunk = 3;
-    else if (w < 640) chunk = 2;
-
-    this.groupedServices = this.groupArray(list, chunk);
-
-    // Auto-play only if more than one slide
-    this.autoplayMs = this.groupedServices.length > 1 ? 3500 : 0;
-  }
-
-  openLink(link: string) {
-    if (link) window.open(link, '_blank');
+    // build seamless loop
+    if (this.baseLen > 0) {
+      this.loopLogos = [...this.logoList, ...this.logoList, ...this.logoList];
+      // start in the middle copy
+      this.page = this.baseLen;
+    } else {
+      this.loopLogos = [];
+      this.page = 0;
+    }
+    this.updateAutoplay();
   }
 
   @HostListener('window:resize')
   onResize() {
-    this.updateGroupedServices();
+    this.updateAutoplay();
   }
+
+  @HostListener('window:keydown', ['$event'])
+  onKeydown(e: KeyboardEvent) {
+    if (e.key === 'ArrowLeft') {
+      (document.querySelector('.bs-control.prev') as HTMLButtonElement)?.click();
+    } else if (e.key === 'ArrowRight') {
+      (document.querySelector('.bs-control.next') as HTMLButtonElement)?.click();
+    }
+  }
+
+  private updateAutoplay() {
+    this.autoplayMs = (this.baseLen > 1) ? 3000 : 0;
+  }
+
+
+  pauseAutoplay() { this.autoplayMs = 0; }
+  resumeAutoplay() { this.updateAutoplay(); }
+
+  openLink(link?: string) {
+    if (link) window.open(link, '_blank');
+  }
+
+  onPageChange(newPage: number) {
+  this.page = newPage;
+
+  if (this.baseLen === 0) return;
+
+  const leftBound  = this.baseLen * 0.5;
+  const rightBound = this.baseLen * 2.5;
+
+  if (this.page < leftBound) {
+    this.page += this.baseLen;   // jump forward by one block
+  } else if (this.page > rightBound) {
+    this.page -= this.baseLen;   // jump backward by one block
+  }
+}
 }

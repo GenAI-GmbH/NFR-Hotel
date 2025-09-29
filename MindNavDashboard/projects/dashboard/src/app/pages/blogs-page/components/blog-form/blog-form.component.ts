@@ -1,59 +1,87 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, signal, WritableSignal, computed, OnInit, effect } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { BlogsService } from '../../services/blogs.service';
-import { Blog } from '../../models/blog';
 import { environment } from '../../../../envoirments';
+import { BlogService } from '../../../../shared/services/blog/blog.service';
+import { BlogRequest } from '../../../../models/blogRequest';
 
 @Component({
   selector: 'app-blog-form',
+  standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './blog-form.component.html',
-  styleUrl: './blog-form.component.css'
+  styleUrls: ['./blog-form.component.css'] // plural
 })
 export class BlogFormComponent implements OnInit {
-  private readonly _FormBuilder = inject(FormBuilder);
-  private readonly _BlogsService = inject(BlogsService);
+  private readonly _fb = inject(FormBuilder);
+  private readonly _blogService = inject(BlogService);
 
-  blogToEdit = computed<Blog | null>(() => this._BlogsService.blogToEdit());
-  coverImage: WritableSignal<File | null> = signal(null);                 // file kept ONLY as a signal
+  // read the selected blog to edit from the service signal
+  blogToEdit = computed(() => this._blogService.blogToEdit());
+
+  // image handling
+  coverImage: WritableSignal<File | null> = signal(null);
   imagePreview: WritableSignal<string | ArrayBuffer | null> = signal(null);
   isDragOver: WritableSignal<boolean> = signal(false);
 
-  // ✅ No coverImage in form (server gets it via multipart "image" part)
-  postForm: FormGroup = this._FormBuilder.group({
-    id: [null],
+  /**
+   * We align the form to your backend BlogRequest:
+   * {
+   *   title, description, htmlContent, category, language,
+   *   metaTitle, metaDescription, metaKeywords
+   * }
+   * If you also support blogStatus (DRAFT/PUBLISHED) on the backend,
+   * keep the optional control below and map it through.
+   */
+  postForm: FormGroup = this._fb.group({
+    blogId: [null],                // used when editing existing
     title: ['', Validators.required],
-    content: ['', Validators.required],
+    description: [''],
+    htmlContent: ['', Validators.required],
     category: ['', Validators.required],
-    status: ['PUBLISHED'],
+    language: ['EN', Validators.required],
+    metaTitle: [''],
+    metaDescription: [''],
+    metaKeywords: [''],
+    blogStatus: ['PUBLISHED'],     // optional: only if your backend supports it
   });
 
   constructor() {
+    // Patch the form when user enters edit mode
     effect(() => {
       const blog = this.blogToEdit();
-      if (blog) {
-        this.postForm.patchValue({
-          id: blog.id,
-          title: blog.title,
-          content: blog.content,
-          category: blog.category,
-          status: 'PUBLISHED', // default to publish when entering edit mode
-        });
+      if (!blog) return;
 
-        if (blog.coverImage) {
-          this.imagePreview.set(
-            blog.coverImage.startsWith('http')
-              ? blog.coverImage
-              : this.getImageUrl(blog.coverImage)
-          );
-        }
+      // Patch fields based on your Blog model -> BlogRequest mapping
+      this.postForm.patchValue({
+        blogId: blog.blogId,                 // your list code uses blogId
+        title: blog.title,
+        description: blog.description ?? '',
+        htmlContent: blog.htmlContent ?? '',
+        category: blog.category,
+        language: blog.language ?? 'EN',
+        metaTitle: blog.metaTitle ?? '',
+        metaDescription: blog.metaDescription ?? '',
+        metaKeywords: blog.metaKeywords ?? '',
+        blogStatus: blog.blogStatus ?? 'PUBLISHED'
+      });
+
+      if (blog.imageUrl) {
+        this.imagePreview.set(
+          blog.imageUrl.startsWith('http')
+            ? blog.imageUrl
+            : this.getImageUrl(blog.imageUrl)
+        );
+      } else {
+        this.imagePreview.set(null);
       }
+      this.coverImage.set(null); // reset to force explicit re-upload if needed
     });
   }
 
   ngOnInit(): void {}
 
+  // ---------- file handlers ----------
   handleFile(file: File) {
     if (!file.type.startsWith('image/')) {
       alert('Please select an image file');
@@ -69,115 +97,107 @@ export class BlogFormComponent implements OnInit {
     const file = (event.target as HTMLInputElement).files?.[0] || null;
     if (file) this.handleFile(file);
   }
-
-  onDragOver(event: DragEvent) {
-    event.preventDefault();
-    this.isDragOver.set(true);
-  }
-
-  onDragLeave(event: DragEvent) {
-    event.preventDefault();
+  onDragOver(e: DragEvent)  { e.preventDefault(); this.isDragOver.set(true); }
+  onDragLeave(e: DragEvent) { e.preventDefault(); this.isDragOver.set(false); }
+  onDrop(e: DragEvent) {
+    e.preventDefault();
     this.isDragOver.set(false);
-  }
-
-  onDrop(event: DragEvent) {
-    event.preventDefault();
-    this.isDragOver.set(false);
-    const file = event.dataTransfer?.files[0];
+    const file = e.dataTransfer?.files[0];
     if (file) this.handleFile(file);
   }
 
+  // ---------- actions ----------
   addNow() {
-    if (this.postForm.valid) {
-      this.postForm.patchValue({ status: 'PUBLISHED', id: null }); // ensure create
-      this._BlogsService
-        .createBlog(this.postForm.value as Blog, this.coverImage() ?? undefined)
-        .subscribe({
-          next: () => this.clearEdit(),
-          error: (err) => console.error('Error creating blog', err),
-        });
-    } else {
-      this.postForm.markAllAsTouched();
-    }
+    if (this.postForm.invalid) { this.postForm.markAllAsTouched(); return; }
+    this.postForm.patchValue({ blogStatus: 'PUBLISHED', blogId: null });
+
+    const req = this.asRequest(this.postForm.value);
+    this._blogService.createBlog(req, this.coverImage() ?? undefined).subscribe({
+      next: () => this.clearEdit(),
+      error: (err) => console.error('Error creating blog', err),
+    });
   }
 
   saveAsDraft() {
-    if (this.postForm.valid) {
-      this.postForm.patchValue({ status: 'DRAFT', id: null }); // ensure create
-      this._BlogsService
-        .createBlog(this.postForm.value as Blog, this.coverImage() ?? undefined)
-        .subscribe({
-          next: () => this.clearEdit(),
-          error: (err) => console.error('Error saving draft', err),
-        });
-    } else {
-      this.postForm.markAllAsTouched();
-    }
-  }
+    if (this.postForm.invalid) { this.postForm.markAllAsTouched(); return; }
+    this.postForm.patchValue({ blogStatus: 'DRAFT', blogId: null });
 
-  updateBlog(): void {
-    const blog = this.blogToEdit();
-    if (!blog) return;
-
-    if (this.postForm.valid) {
-      // default publish when updating
-      this.postForm.patchValue({ status: 'PUBLISHED' });
-
-      this._BlogsService
-        .updateBlog(
-          blog.id!,
-          this.postForm.value as Blog,
-          this.coverImage() ?? undefined
-        )
-        .subscribe({
-          next: () => this.clearEdit(),
-          error: (err) => console.error('Error updating blog', err),
-        });
-    } else {
-      this.postForm.markAllAsTouched();
-    }
-  }
-
-  // Explicit "Save as Draft" while editing
-  saveEditAsDraft(): void {
-    const blog = this.blogToEdit();
-    if (!blog) return;
-
-    if (this.postForm.valid) {
-      this.postForm.patchValue({ status: 'DRAFT' });
-
-      this._BlogsService
-        .updateBlog(
-          blog.id!,
-          this.postForm.value as Blog,
-          this.coverImage() ?? undefined
-        )
-        .subscribe({
-          next: () => this.clearEdit(),
-          error: (err) => console.error('Error saving draft', err),
-        });
-    } else {
-      this.postForm.markAllAsTouched();
-    }
-  }
-
-  cancelEdits(): void {
-    this.clearEdit();
-  }
-
-  clearEdit(): void {
-    setTimeout(() => {
-      this.imagePreview.set(null);
-      this.coverImage.set(null);
-      this.postForm.reset({
-        id: null,
-        title: '',
-        content: '',
-        category: '',
-        status: 'PUBLISHED',
-      });
-      this._BlogsService.blogToEdit.set(null);
+    const req = this.asRequest(this.postForm.value);
+    this._blogService.createBlog(req, this.coverImage() ?? undefined).subscribe({
+      next: () => this.clearEdit(),
+      error: (err) => console.error('Error saving draft', err),
     });
+  }
+
+  updateBlog() {
+    const blog = this.blogToEdit();
+    if (!blog) return;
+    if (this.postForm.invalid) { this.postForm.markAllAsTouched(); return; }
+
+    // default to publish on update (customize if you want)
+    this.postForm.patchValue({ blogStatus: 'PUBLISHED' });
+
+    const req = this.asRequest(this.postForm.value);
+    this._blogService
+      .updateBlog$(blog.blogId, req, this.coverImage() ?? undefined)
+      .subscribe({
+        next: () => this.clearEdit(),
+        error: (err) => console.error('Error updating blog', err),
+      });
+  }
+
+  saveEditAsDraft() {
+    const blog = this.blogToEdit();
+    if (!blog) return;
+    if (this.postForm.invalid) { this.postForm.markAllAsTouched(); return; }
+
+    this.postForm.patchValue({ blogStatus: 'DRAFT' });
+    const req = this.asRequest(this.postForm.value);
+
+    this._blogService
+      .updateBlog$(blog.blogId, req, this.coverImage() ?? undefined)
+      .subscribe({
+        next: () => this.clearEdit(),
+        error: (err) => console.error('Error saving draft', err),
+      });
+  }
+
+  cancelEdits() { this.clearEdit(); }
+
+  clearEdit() {
+    // reset form and editing state
+    this.imagePreview.set(null);
+    this.coverImage.set(null);
+    this.postForm.reset({
+      blogId: null,
+      title: '',
+      description: '',
+      htmlContent: '',
+      category: '',
+      language: 'EN',
+      metaTitle: '',
+      metaDescription: '',
+      metaKeywords: '',
+      blogStatus: 'PUBLISHED',
+    });
+    this._blogService.blogToEdit.set(null);
+  }
+
+  // ---------- helpers ----------
+  private asRequest(v: any): BlogRequest {
+    // Map reactive-form value to your backend BlogRequest
+    return {
+      title: v.title,
+      description: v.description ?? '',
+      htmlContent: v.htmlContent,
+      category: v.category,
+      language: v.language ?? 'EN',
+      metaTitle: v.metaTitle ?? '',
+      metaDescription: v.metaDescription ?? '',
+      metaKeywords: v.metaKeywords ?? '',
+      // If the backend supports this field, include it in BlogRequest model and pass it through:
+      blogStatus: v.blogStatus, // remove if your backend doesn't use it
+    } as BlogRequest;
   }
 
   getImageUrl(path: string) {

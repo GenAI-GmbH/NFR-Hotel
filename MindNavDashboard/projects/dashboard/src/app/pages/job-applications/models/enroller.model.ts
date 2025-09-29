@@ -9,7 +9,8 @@ export interface Enroller {
   fullName: string;
   title?: string | null;
   email: string;
-  phoneNumber: string;
+  phoneNumber?: string;      // <-- not "phone"
+  submittedAt?: string;      
   company?: string | null;
   currentJobTitle?: string | null;
   nationality?: string | null;
@@ -40,5 +41,5 @@ export interface Enroller {
   currentSalaryCurrency?: string | null;
   expectedSalaryCurrency?: string | null;
 
-  submittedDate?: string | null; // ISO date
+  submissionCode?: string;
 }

@@ -83,15 +83,22 @@
             </td> -->
             <td class="p-3">{{ blog.title }}</td>
             <td class="p-3">{{ blog.category }}</td>
+            <!-- created/updated (use updatedDate) -->
             <td class="p-3">{{ blog.createdAt | date:'yyyy-MM-dd' }}</td>
-            <td class="p-3">{{ blog.updatedAt | date:'yyyy-MM-dd' }}</td>
-            <td class="p-3" [ngClass]="{'text-red-600 font-bold': blog.status === 'DRAFT', 'text-green-600 font-bold': blog.status !== 'DRAFT'}">
-              {{ blog.status }}
+            <td class="p-3">{{ blog.updatedDate | date:'yyyy-MM-dd' }}</td>
+
+            <!-- status -->
+            <td class="p-3"
+                [ngClass]="{
+                  'text-red-600 font-bold': blog.blogStatus === 'DRAFT',
+                  'text-green-600 font-bold': blog.blogStatus === 'PUBLISHED'
+                }">
+              {{ blog.blogStatus }}
             </td>
             <td class="p-3 flex gap-3 text-[#1D3947] font-bold ">
               <button class="hover:text-blue-800 cursor-pointer" (click)="editBlog(blog)">Edit</button>
               <span>|</span>
-              <button class="hover:text-red-800 cursor-pointer" (click)="openDeleteModal(blog.id)">Delete</button>
+              <button class="hover:text-red-800 cursor-pointer" (click)="openDeleteModal(blog.blogId)">Delete</button>
             </td>
           </tr>
 

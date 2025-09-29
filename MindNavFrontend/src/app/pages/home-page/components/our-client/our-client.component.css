@@ -1,86 +1,15 @@
 /* ====== THEME COLOR ====== */
 :root {
-  --carousel-accent: rgba(96, 45, 133, 1);      /* main purple */
-  --carousel-accent-20: rgba(96, 45, 133, .20);
+  --carousel-accent: rgba(96, 45, 133, 1);
   --carousel-accent-35: rgba(96, 45, 133, .35);
   --carousel-accent-10: rgba(96, 45, 133, .10);
+  --secondary-color: var(--carousel-accent);
 }
 
-/* Arrows (prev/next) in purple */
-::ng-deep .clients-carousel .p-carousel-prev,
-::ng-deep .clients-carousel .p-carousel-next {
-  display: none;
-  /* color: var(--carousel-accent);
-  border-radius: 50%;
-  box-shadow: 0 1px 11px 0 #0808091a;
-  background: #fff;
-  transition: background .2s ease, color .2s ease, transform .2s ease; */
-}
-::ng-deep .clients-carousel .p-carousel-prev:hover,
-::ng-deep .clients-carousel .p-carousel-next:hover {
-  background: var(--carousel-accent-10);
-  color: var(--carousel-accent);
-  transform: scale(1.04);
-}
-
-/* ====== SEGMENTED INDICATORS (“inverted cylinders”) ====== */
-/* Layout of the whole indicator row */
-::ng-deep .clients-carousel .p-carousel-indicators {
-  gap: 10px;
-  justify-content: center;
-  padding: 12px 0 6px;
-}
-
-/* Reset default button styles */
-::ng-deep .clients-carousel .p-carousel-indicator > button.p-link {
-  background: transparent;
-  border: 0;
-  padding: 0;
-  width: auto; /* size comes from ::before */
-  height: auto;
-  position: relative;
-  cursor: pointer;
-}
-
-/* The “cylinder” shape (collapsed dot by default) */
-::ng-deep .clients-carousel .p-carousel-indicator > button.p-link::before {
-  content: "";
-  display: block;
-  width: 10px;                 /* dot width */
-  height: 10px;                /* dot height */
-  border-radius: 999px;        /* full pill rounding */
-  background: rgba(96, 45, 133, 1);
-  /* inverted look: light center, darker edge */
-  box-shadow:
-    inset 0 0 0 2px var(--carousel-accent-35),
-    inset 0 6px 8px rgba(255,255,255,.35);
-  transition: width .25s ease, background .25s ease, box-shadow .25s ease, opacity .25s ease;
-  opacity: .9;
-}
-
-/* Active page stretches into a long pill */
-::ng-deep .clients-carousel .p-carousel-indicator.p-highlight > button.p-link::before {
-  width: 36px;                /* “extended cylinder” */
-  height: 10px;
-  background: rgba(96, 45, 133, 1);
-  box-shadow:
-    inset 0 0 0 0 rgba(0,0,0,0),
-    inset 0 -4px 10px rgba(0,0,0,.15);
-}
-
-/* (Optional) keyboard/hover feedback */
-::ng-deep .clients-carousel .p-carousel-indicator > button.p-link:focus-visible::before,
-::ng-deep .clients-carousel .p-carousel-indicator > button.p-link:hover::before {
-  box-shadow:
-    inset 0 0 0 2px var(--carousel-accent),
-    0 0 0 4px var(--carousel-accent-10);
-}
 .section-title{
   font-size: 32px;
-  font-weight: 700px;
-  
+  font-weight: 700; /* fixed: was 700px */
 }
-
 .section-title::after {
   content: "";
   width: 80px;
@@ -91,36 +20,72 @@
   border-radius: 4px;
 }
 
-/* Keep your full-bleed & sizing styles (unchanged, just recolored where needed) */
-.carousel-bleed { width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); }
-::ng-deep .clients-carousel .p-carousel-content { padding: 0 2vw; }
+/* Full-bleed wrapper + subtle edge fade so focus is on the current logo */
+.carousel-bleed { width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); position: relative; }
+.edge-fade {
+  pointer-events: none;
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 12%, rgba(255,255,255,0) 88%, rgba(255,255,255,1) 100%);
+  z-index: 1;
+}
+::ng-deep .clients-carousel .p-carousel-content { padding: 0 6vw; position: relative; z-index: 2; }
 
-/* Bigger, responsive logos */
+/* Indicators as “inverted cylinders” */
+::ng-deep .clients-carousel .p-carousel-indicators {
+  gap: 10px; justify-content: center; padding: 12px 0 6px;
+}
+::ng-deep .clients-carousel .p-carousel-indicator > button.p-link {
+  background: transparent; border: 0; padding: 0; width: auto; height: auto; position: relative; cursor: pointer;
+}
+::ng-deep .clients-carousel .p-carousel-indicator > button.p-link::before {
+  content: ""; display: block; width: 10px; height: 10px; border-radius: 999px; background: var(--carousel-accent);
+  box-shadow: inset 0 0 0 2px var(--carousel-accent-35), inset 0 6px 8px rgba(255,255,255,.35);
+  transition: width .25s ease, background .25s ease, box-shadow .25s ease, opacity .25s ease;
+  opacity: .9;
+}
+::ng-deep .clients-carousel .p-carousel-indicator.p-highlight > button.p-link::before {
+  width: 36px; height: 10px; background: var(--carousel-accent);
+  box-shadow: inset 0 -4px 10px rgba(0,0,0,.15);
+}
+::ng-deep .clients-carousel .p-carousel-indicator > button.p-link:focus-visible::before,
+::ng-deep .clients-carousel .p-carousel-indicator > button.p-link:hover::before {
+  box-shadow: inset 0 0 0 2px var(--carousel-accent), 0 0 0 4px var(--carousel-accent-10);
+}
+
+/* Logo sizing = big and centered */
 .client-logo {
   width: 100%;
-  max-width: clamp(120px, 14vw, 180px);
-  height: clamp(100px, 14vw, 160px);
+  max-width: clamp(200px, 36vw, 420px);
+  height: clamp(120px, 24vw, 260px);
   object-fit: contain;
   margin: auto;
 }
-.logo-cell { flex: 0 0 auto; max-width: clamp(120px, 14vw, 180px); padding: 10px; display: flex; justify-content: center; align-items: center; }
-.logos-row { gap: clamp(1rem, 6vw, 4rem); }
+.logo-cell { display: flex; justify-content: center; align-items: center; padding: 10px; }
+.pointer { cursor: pointer; }
 
-/* Narrow screens */
+/* Hide PrimeNG default prev/next since we use custom buttons */
+::ng-deep .clients-carousel .p-carousel-prev,
+::ng-deep .clients-carousel .p-carousel-next { display: none; }
+
+/* Custom Bootstrap-like controls */
+.bs-control {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 44px; height: 44px; border-radius: 50%;
+  border: none; background: #fff; box-shadow: 0 1px 11px 0 #0808091a;
+  z-index: 3; cursor: pointer;
+}
+.bs-control:hover { background: rgba(96, 45, 133, .10); }
+.bs-control.prev { left: 12px; }
+.bs-control.next { right: 12px; }
+.bs-control-icon { display: inline-block; width: 16px; height: 16px; border-top: 2px solid #333; border-right: 2px solid #333; }
+.bs-control-icon.left { transform: rotate(-135deg); margin-left: 2px; }
+.bs-control-icon.right { transform: rotate(45deg); margin-right: 2px; }
+
+/* Responsive title tweaks */
 @media (max-width: 600px) {
-  ::ng-deep .clients-carousel .p-carousel-content { padding: 0 3vw; }
-
-  .section-title{
-  font-size: 16px;
-  font-weight: 400px;
+  ::ng-deep .clients-carousel .p-carousel-content { padding: 0 8vw; }
+  .section-title { font-size: 18px; font-weight: 600; } /* fixed: was 400px */
 }
-}
-
-
 @media (max-width: 1440px) {
-
-  .section-title{
-  font-size: 25px;
-  font-weight: 500px;
-}
+  .section-title { font-size: 25px; font-weight: 600; } /* fixed: was 500px */
 }

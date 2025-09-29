@@ -27,7 +27,11 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Bean
     public WebMvcConfigurer corsConfigurer() {
-        List<String> origins = Arrays.asList(allowedOrigins.split(","));
+        List<String> origins = Arrays.stream(allowedOrigins.split(","))
+                .map(String::trim)     // 👈 important
+                .filter(s -> !s.isEmpty())
+                .toList();
+
         return new WebMvcConfigurer() {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
@@ -39,4 +43,5 @@ public class WebConfig implements WebMvcConfigurer {
             }
         };
     }
+
 }

@@ -1,118 +1,207 @@
 package net.genai.MindNav.service;
 
+
 import net.genai.MindNav.enums.BlogStatus;
+import net.genai.MindNav.exceptions.notFoundExceptions.BlogNotFoundException;
 import net.genai.MindNav.model.Blog;
+import net.genai.MindNav.model.BlogContainer;
+import net.genai.MindNav.model.Meta;
+import net.genai.MindNav.repository.BlogContainerRepository;
 import net.genai.MindNav.repository.BlogRepository;
+import net.genai.MindNav.repository.MetaRepository;
+import net.genai.MindNav.request.BlogRequest;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
+
 
 import java.io.File;
 import java.io.IOException;
-import java.util.List;
-import java.util.Optional;
-import org.springframework.util.FileSystemUtils;
-import org.springframework.web.multipart.MultipartFile;
-
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.Paths;
-import org.springframework.beans.factory.annotation.Value;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.UUID;
+import java.time.LocalDateTime;
 
 
 @Service
 public class BlogService {
 
-    private final BlogRepository repository;
+    @Autowired
+    private BlogRepository blogTranslationRepository;
+    @Autowired
+    private MetaRepository metaRepository;
+    @Autowired
+    private BlogContainerRepository blogRepository;
 
-    @Value("${app.upload.dir}")
-    private String uploadDir;
 
-    public BlogService(BlogRepository repository) {
-        this.repository = repository;
-    }
+    private final String BASE_DIR = "assets/blogImages&Videos/";
 
-    public Blog createBlog(Blog blog, MultipartFile imageFile) throws IOException {
-        // First save blog to get ID
-        Blog savedBlog = repository.save(blog);
 
-        // Save files after blog has ID
-        if (imageFile != null && !imageFile.isEmpty()) {
-            String imagePath = saveBlogFile(savedBlog.getId(), imageFile, "images");
-            savedBlog.setCoverImage(imagePath);
+
+    public Blog addblog(BlogRequest request, MultipartFile image, MultipartFile video) {
+        try {
+            Meta meta = new Meta();
+            meta.setTitle(request.getMetaTitle());
+            meta.setDescription(request.getMetaDescription());
+            meta.setKeywords(request.getMetaKeywords());
+            metaRepository.save(meta);
+
+            Blog blog = new Blog();
+            blog.setTitle(request.getTitle());
+            blog.setLanguage(request.getLanguage());
+            blog.setDescription(request.getDescription());
+            blog.setHtmlContent(request.getHtmlContent());
+            blog.setCategory(request.getCategory());
+            blog.setImageUrl(saveFile(image, "images"));
+            blog.setVideoUrl(saveFile(video, "videos"));
+            blog.setMeta(meta);
+
+            // status: default to DRAFT if null
+            BlogStatus incoming = request.getBlogStatus() != null ? request.getBlogStatus() : BlogStatus.DRAFT;
+            blog.setBlogStatus(incoming);
+
+            // first publish timestamp on create
+            if (incoming == BlogStatus.PUBLISHED && blog.getPublishedAt() == null) {
+                blog.setPublishedAt(LocalDateTime.now());
+            }
+
+            return blogTranslationRepository.save(blog);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
         }
-
-        return repository.save(savedBlog);
     }
 
-    public Blog updateBlog(Long id, Blog updatedBlog, MultipartFile imageFile) throws IOException {
-        return repository.findById(id).map(blog -> {
-            blog.setTitle(updatedBlog.getTitle());
-            blog.setContent(updatedBlog.getContent());
-            blog.setCategory(updatedBlog.getCategory());
-            blog.setStatus(updatedBlog.getStatus());
+    public Blog updateblog(UUID blogId, BlogRequest request, MultipartFile image, MultipartFile video) {
+        Blog blog = blogTranslationRepository.findById(blogId)
+                .orElseThrow(() -> new BlogNotFoundException(blogId));
 
-            try {
-                if (imageFile != null && !imageFile.isEmpty()) {
-                    deleteFile(blog.getCoverImage());
-                    blog.setCoverImage(saveBlogFile(id, imageFile, "images"));
+        try {
+            blog.setTitle(request.getTitle());
+            blog.setLanguage(request.getLanguage());
+            blog.setDescription(request.getDescription());
+            blog.setHtmlContent(request.getHtmlContent());
+            blog.setCategory(request.getCategory());
+
+            // handle status change & first publish
+            if (request.getBlogStatus() != null) {
+                BlogStatus old = blog.getBlogStatus();
+                BlogStatus incoming = request.getBlogStatus();
+                blog.setBlogStatus(incoming);
+
+                if (incoming == BlogStatus.PUBLISHED
+                        && (old != BlogStatus.PUBLISHED)
+                        && blog.getPublishedAt() == null) {
+                    blog.setPublishedAt(LocalDateTime.now());
                 }
-
-            } catch (IOException e) {
-                throw new RuntimeException("Failed to save blog media", e);
             }
 
-            return repository.save(blog);
-        }).orElseThrow(() -> new RuntimeException("Blog not found with id: " + id));
-    }
-
-    public void deleteBlog(Long id) {
-        repository.findById(id).ifPresent(blog -> {
-            String folderPath = Paths.get(uploadDir, "blogs", String.valueOf(id)).toString();
-            File folder = new File(folderPath);
-            if (folder.exists()) {
-                FileSystemUtils.deleteRecursively(folder);
+            if (image != null && !image.isEmpty()) {
+                deleteFile(blog.getImageUrl());
+                blog.setImageUrl(saveFile(image, "images"));
             }
-            repository.delete(blog);
-        });
-    }
 
-    private String saveBlogFile(Long blogId, MultipartFile file, String type) throws IOException {
-        // Make absolute folder path
-        File folder = Paths.get(uploadDir, "blogs", String.valueOf(blogId), type)
-                .toAbsolutePath()
-                .toFile();
-
-        // Ensure directory exists
-        if (!folder.exists()) {
-            boolean created = folder.mkdirs();
-            if (!created) {
-                throw new IOException("Failed to create directory: " + folder.getAbsolutePath());
+            if (video != null && !video.isEmpty()) {
+                deleteFile(blog.getVideoUrl()); // FIX: delete old video
+                blog.setVideoUrl(saveFile(video, "videos"));
             }
+
+            Meta meta = blog.getMeta();
+            if (meta != null) {
+                meta.setTitle(request.getMetaTitle());
+                meta.setDescription(request.getMetaDescription());
+                meta.setKeywords(request.getMetaKeywords());
+                metaRepository.save(meta);
+            }
+
+            return blogTranslationRepository.save(blog);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
         }
-
-        // Full file path
-        File destFile = new File(folder, file.getOriginalFilename());
-        file.transferTo(destFile);
-
-        // Return relative path for frontend
-        return "/uploads/blogs/" + blogId + "/" + type + "/" + file.getOriginalFilename();
     }
 
 
+    public Blog getblog(UUID blogId) {
+        return blogTranslationRepository.findById(blogId)
+                .orElseThrow(() -> new BlogNotFoundException(blogId));
+    }
+
+    public Blog getblogWithView(UUID blogId){
+        Blog blog = getblog(blogId);
+        blog.incrementViews();
+        return blogTranslationRepository.save(blog);
+    }
+
+    public List<Blog> getAllblogs(){
+        return blogTranslationRepository.findAll();
+    }
+
+    public Blog uploadImage(UUID blogId, MultipartFile image){
+        Blog blog = blogTranslationRepository.findById(blogId)
+                .orElseThrow(() -> new BlogNotFoundException(blogId));
+        if (!image.isEmpty()) {
+            deleteFile(blog.getImageUrl());
+            blog.setImageUrl(saveFile(image, "images"));
+        }
+        return blogTranslationRepository.save(blog);
+    }
+
+    public Blog uploadVideo(UUID blogId, MultipartFile video){
+        Blog blog = blogTranslationRepository.findById(blogId)
+                .orElseThrow(() -> new BlogNotFoundException(blogId));
+        if (!video.isEmpty()) {
+            deleteFile(blog.getImageUrl());
+            blog.setVideoUrl(saveFile(video, "videos"));
+        }
+        return blogTranslationRepository.save(blog);
+    }
+
+    public void deleteblog(UUID blogId) {
+        Blog blog = getblog(blogId);
+        BlogContainer blogContainer = blog.getblog();
+        try {
+            deleteFile(blog.getVideoUrl());
+            deleteFile(blog.getImageUrl());
+            blogTranslationRepository.delete(blog);
+            if(blogContainer.getblogTranslations().isEmpty()){
+                blogRepository.delete(blogContainer);
+            }
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private String saveFile(MultipartFile file, String folder) {
+        if (file == null || file.isEmpty()) return null;
+
+        try {
+            Path dir = Paths.get(BASE_DIR, folder).toAbsolutePath().normalize();
+            Files.createDirectories(dir);
+
+            String filename = UUID.randomUUID() + "_" + file.getOriginalFilename();
+            Path filePath = dir.resolve(filename);
+            file.transferTo(filePath.toFile());
+
+            return BASE_DIR + folder + "/" + filename;
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
     private void deleteFile(String filePath) {
         if (filePath == null || filePath.isBlank()) return;
-        File file = Paths.get(uploadDir, filePath.replace("/uploads/", "")).toFile();
-        if (file.exists()) {
-            file.delete();
+
+        try {
+            Path path = Paths.get(filePath);
+            File file = path.toFile();
+
+            if (file.exists() && file.isFile()) {
+                Files.delete(path);
+                System.out.println("Deleted file: " + filePath);
+            }
+        } catch (Exception e) {
+            System.err.println("Failed to delete file: " + filePath + " — " + e.getMessage());
         }
-    }
-
-    public List<Blog> getAllBlogs() {
-        return repository.findAll();
-    }
-
-    public Optional<Blog> getBlogById(Long id) {
-        return repository.findById(id);
-    }
-
-    public List<Blog> getBlogsByStatus(BlogStatus status) {
-        return repository.findByStatus(status);
     }
 }

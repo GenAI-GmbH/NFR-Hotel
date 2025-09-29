@@ -18,7 +18,7 @@ export class OurLatestBlogsComponent {
   blogs: Blog[] = [];
   loading = false;
   error: string | null = null;
-  visibleCount = 4;
+  visibleCount = 3;
   expanded = false;
 
   constructor(private blogService: BlogService) {}
@@ -102,7 +102,7 @@ export class OurLatestBlogsComponent {
 
   toggleMore(): void {
     this.expanded = !this.expanded;
-    this.visibleCount = this.expanded ? this.blogs.length : 4;
+    this.visibleCount = this.expanded ? this.blogs.length : 3;
   }
 
   trackById = (_: number, b: Blog) => b.id;

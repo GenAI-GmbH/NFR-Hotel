@@ -23,7 +23,7 @@ export class ApplicationsTableComponent {
   headers = [
     { key: 'fullName', label: 'Full Name' },
     { key: 'email', label: 'Email' },
-    { key: 'phone', label: 'Phone' },
+    { key: 'phoneNumber', label: 'Phone' },       // <-- updated
     { key: 'currentJobTitle', label: 'Current Job Title' },
     { key: 'yearsOfExperience', label: 'Years of Experience' },
     { key: 'nationality', label: 'Nationality' },

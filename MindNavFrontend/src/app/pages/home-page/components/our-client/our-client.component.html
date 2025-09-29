@@ -4,28 +4,48 @@
     <span> {{ (data.details?.title || data.title).split(' ')[1] }}</span>
   </h3>
 
-  <!-- Full-bleed wrapper so the carousel spans the screen -->
   <div class="carousel-bleed">
-    <p-carousel
-      class="clients-carousel"
-      dir="ltr"
-      [value]="groupedServices"
-      [numVisible]="1"
-      [numScroll]="1"
-      [showIndicators]="true"
-      [showNavigators]="true"
-      [circular]="(groupedServices?.length ?? 0) > 1"
-      [autoplayInterval]="autoplayMs"
-    >
-      <ng-template let-items pTemplate="item">
-        <div class="logos-row d-flex justify-content-center flex-nowrap">
-          <div class="logo-cell col-6 col-sm-4 col-md-3" *ngFor="let item of items">
-            <div class="text-center p-3" [ngClass]="{ pointer: item.link }" (click)="openLink(item.link)">
-              <img [src]="item.image" [alt]="item.name" class="client-logo" />
-            </div>
+    <div class="edge-fade"></div>
+
+      <p-carousel
+        #carousel                                  
+        class="clients-carousel"
+        dir="ltr"
+        [value]="loopLogos"
+        [numVisible]="numVisible"
+        [numScroll]="1"
+        [responsiveOptions]="responsiveOptions"
+        [showIndicators]="true"
+        [showNavigators]="false"
+        [circular]="false"
+        [page]="page"
+        (onPage)="onPageChange($event?.page || 0)"
+        [autoplayInterval]="autoplayMs"
+        (mouseenter)="pauseAutoplay()"
+        (mouseleave)="resumeAutoplay()"
+      >
+
+        <ng-template pTemplate="item" let-item>
+          <div class="logo-cell text-center p-3" [ngClass]="{ pointer: item.link }" (click)="openLink(item.link)">
+            <img [src]="item.image" [alt]="item.name || 'client logo'" class="client-logo" />
           </div>
-        </div>
-      </ng-template>
-    </p-carousel>
+        </ng-template>
+        <!-- ... -->
+        <ng-template pTemplate="footer">
+          <button class="bs-control prev" type="button"
+                  (click)="carousel?.navBackward($event)"
+                  aria-label="Previous">
+            <span class="bs-control-icon left" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button class="bs-control next" type="button"
+                  (click)="carousel?.navForward($event)"
+                  aria-label="Next">
+            <span class="bs-control-icon right" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </ng-template>
+      </p-carousel>
+
   </div>
 </section>

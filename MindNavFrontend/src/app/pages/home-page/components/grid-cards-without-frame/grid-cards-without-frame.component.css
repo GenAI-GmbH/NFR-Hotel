@@ -32,6 +32,7 @@
 .service-card {
   text-align: center;
   /* يخلي الكلام في النص */
+  margin: 5px;
 }
 
 .service-card:hover {
