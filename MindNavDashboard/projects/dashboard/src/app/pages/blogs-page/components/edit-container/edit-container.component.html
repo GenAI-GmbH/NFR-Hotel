@@ -1,0 +1,387 @@
+<section class="flex justify-center items-start" style="margin: 25px auto;">
+  <div class="max-w-10xl w-full bg-white rounded-2xl shadow-md shadow-gray-300 p-6" style="background-color: rgba(237, 244, 248, 1);">
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-2xl font-bold text-gray-800">Edit Post (All Languages)</h2>
+      <span class="text-xs text-gray-600">Container: <code>{{ containerId }}</code></span>
+    </div>
+
+    <!-- Language Selection (Add/Activate/Remove) -->
+    <div class="mb-8">
+      <div class="flex flex-wrap gap-3 bg-white p-2 rounded-xl w-fit">
+
+        <!-- EN -->
+        <ng-container *ngIf="!isLanguageEnabled('EN'); else enEnabled">
+          <button
+            type="button"
+            (click)="addLanguage('EN')"
+            class="flex items-center px-4 py-2 rounded-xl text-[rgba(44,87,109,1)] bg-white border-2 border-dashed border-[rgba(44,87,109,0.45)] hover:bg-[rgba(44,87,109,0.06)] hover:border-[rgba(44,87,109,0.75)] transition-all">
+            <i class="fas fa-plus mr-2 text-sm"></i><span class="mr-2">🇺🇸</span> English
+          </button>
+        </ng-container>
+        <ng-template #enEnabled>
+          <button
+            type="button"
+            (click)="setActiveLanguage('EN')"
+            [ngClass]="activeLanguage === 'EN'
+              ? 'bg-[rgba(44,87,109,1)] text-white hover:bg-[rgba(36,71,89,1)]'
+              : 'bg-[rgba(44,87,109,0.75)] text-white hover:bg-[rgba(44,87,109,0.9)]'"
+            class="flex items-center px-4 py-2 rounded-xl transition-all relative">
+            <span class="mr-2">🇺🇸</span>
+            English
+            <span class="ml-2 text-[10px] px-2 py-0.5 rounded bg-white/20" *ngIf="blogEN?.blogId; else enNew">Existing</span>
+            <ng-template #enNew><span class="ml-2 text-[10px] px-2 py-0.5 rounded bg-white/20">New</span></ng-template>
+            <button
+              type="button"
+              *ngIf="canRemoveLanguage('EN')"
+              (click)="removeLanguage('EN'); $event.stopPropagation()"
+              class="ml-2 text-xs hover:text-[rgba(44,87,109,1)] transition-colors">
+              <i class="fas fa-times"></i>
+            </button>
+          </button>
+        </ng-template>
+
+        <!-- AR -->
+        <ng-container *ngIf="!isLanguageEnabled('AR'); else arEnabled">
+          <button
+            type="button"
+            (click)="addLanguage('AR')"
+            class="flex items-center px-4 py-2 rounded-xl text-[rgba(44,87,109,1)] bg-white border-2 border-dashed border-[rgba(44,87,109,0.45)] hover:bg-[rgba(44,87,109,0.06)] hover:border-[rgba(44,87,109,0.75)] transition-all">
+            <i class="fas fa-plus mr-2 text-sm"></i><span class="mr-2">🇸🇦</span> Arabic
+          </button>
+        </ng-container>
+        <ng-template #arEnabled>
+          <button
+            type="button"
+            (click)="setActiveLanguage('AR')"
+            [ngClass]="activeLanguage === 'AR'
+              ? 'bg-[rgba(44,87,109,1)] text-white hover:bg-[rgba(36,71,89,1)]'
+              : 'bg-[rgba(44,87,109,0.75)] text-white hover:bg-[rgba(44,87,109,0.9)]'"
+            class="flex items-center px-4 py-2 rounded-xl transition-all relative">
+            <span class="mr-2">🇸🇦</span>
+            Arabic
+            <span class="ml-2 text-[10px] px-2 py-0.5 rounded bg-white/20" *ngIf="blogAR?.blogId; else arNew">Existing</span>
+            <ng-template #arNew><span class="ml-2 text-[10px] px-2 py-0.5 rounded bg-white/20">New</span></ng-template>
+            <button
+              type="button"
+              *ngIf="canRemoveLanguage('AR')"
+              (click)="removeLanguage('AR'); $event.stopPropagation()"
+              class="ml-2 text-xs hover:text-[rgba(44,87,109,1)] transition-colors">
+              <i class="fas fa-times"></i>
+            </button>
+          </button>
+        </ng-template>
+
+        <!-- FR -->
+        <ng-container *ngIf="!isLanguageEnabled('FR'); else frEnabled">
+          <button
+            type="button"
+            (click)="addLanguage('FR')"
+            class="flex items-center px-4 py-2 rounded-xl text-[rgba(44,87,109,1)] bg-white border-2 border-dashed border-[rgba(44,87,109,0.45)] hover:bg-[rgba(44,87,109,0.06)] hover:border-[rgba(44,87,109,0.75)] transition-all">
+            <i class="fas fa-plus mr-2 text-sm"></i><span class="mr-2">🇫🇷</span> French
+          </button>
+        </ng-container>
+        <ng-template #frEnabled>
+          <button
+            type="button"
+            (click)="setActiveLanguage('FR')"
+            [ngClass]="activeLanguage === 'FR'
+              ? 'bg-[rgba(44,87,109,1)] text-white hover:bg-[rgba(36,71,89,1)]'
+              : 'bg-[rgba(44,87,109,0.75)] text-white hover:bg-[rgba(44,87,109,0.9)]'"
+            class="flex items-center px-4 py-2 rounded-xl transition-all relative">
+            <span class="mr-2">🇫🇷</span>
+            French
+            <span class="ml-2 text-[10px] px-2 py-0.5 rounded bg-white/20" *ngIf="blogFR?.blogId; else frNew">Existing</span>
+            <ng-template #frNew><span class="ml-2 text-[10px] px-2 py-0.5 rounded bg-white/20">New</span></ng-template>
+            <button
+              type="button"
+              *ngIf="canRemoveLanguage('FR')"
+              (click)="removeLanguage('FR'); $event.stopPropagation()"
+              class="ml-2 text-xs hover:text-[rgba(44,87,109,1)] transition-colors">
+              <i class="fas fa-times"></i>
+            </button>
+          </button>
+        </ng-template>
+
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="flex space-x-2 mb-6 border-b border-gray-200" *ngIf="enabledLanguages.size > 0">
+      <button *ngIf="isLanguageEnabled('EN')" (click)="setActiveLanguage('EN')"
+              [class]="activeLanguage === 'EN' ? 'border-gray-900 text-gray-900' : 'border-transparent text-gray-500 hover:text-gray-700'"
+              class="px-4 py-2 border-b-2 font-medium transition-colors">
+        <span class="mr-2">🇺🇸</span>English
+      </button>
+      <button *ngIf="isLanguageEnabled('AR')" (click)="setActiveLanguage('AR')"
+              [class]="activeLanguage === 'AR' ? 'border-gray-900 text-gray-900' : 'border-transparent text-gray-500 hover:text-gray-700'"
+              class="px-4 py-2 border-b-2 font-medium transition-colors">
+        <span class="mr-2">🇸🇦</span>Arabic
+      </button>
+      <button *ngIf="isLanguageEnabled('FR')" (click)="setActiveLanguage('FR')"
+              [class]="activeLanguage === 'FR' ? 'border-gray-900 text-gray-900' : 'border-transparent text-gray-500 hover:text-gray-700'"
+              class="px-4 py-2 border-b-2 font-medium transition-colors">
+        <span class="mr-2">🇫🇷</span>French
+      </button>
+    </div>
+
+    <!-- ========= EN FORM ========= -->
+    <form *ngIf="activeLanguage === 'EN' && isLanguageEnabled('EN')" class="space-y-6" novalidate>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Title <span class="text-red-500">*</span></label>
+          <input [(ngModel)]="blogEN.title" name="en_title"
+                 placeholder="Enter blog title"
+                 class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-transparent" required />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Category <span class="text-red-500">*</span></label>
+          <input [(ngModel)]="blogEN.category" name="en_category"
+                 placeholder="Enter category"
+                 class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-transparent" required />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+        <textarea [(ngModel)]="blogEN.description" name="en_description" rows="3"
+                  placeholder="Brief description of the blog"
+                  class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-transparent resize-vertical bg-white"></textarea>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-2">Content <span class="text-red-500">*</span></label>
+        <div class="border border-gray-300 rounded-lg overflow-hidden bg-white">
+          <quill-editor [(ngModel)]="blogEN.htmlContent" name="en_htmlContent" [theme]="'snow'" class="min-h-[200px]"></quill-editor>
+        </div>
+      </div>
+
+      <!-- SEO -->
+      <div class="p-6 rounded-lg bg-white">
+        <h4 class="text-lg font-semibold text-gray-800 mb-4">SEO Meta Information</h4>
+        <div class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Meta Title <span class="text-xs text-gray-500 ml-1">(Max 60)</span></label>
+            <input [(ngModel)]="blogEN.metaTitle" name="en_metaTitle" maxlength="60"
+                   placeholder="SEO title for search engines"
+                   class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-transparent" />
+            <div class="text-right text-xs text-gray-500 mt-1">{{ blogEN.metaTitle?.length || 0 }}/60</div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Meta Description <span class="text-xs text-gray-500 ml-1">(Max 160)</span></label>
+            <textarea [(ngModel)]="blogEN.metaDescription" name="en_metaDescription" maxlength="160" rows="3"
+                      placeholder="SEO description for search engines"
+                      class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-transparent resize-vertical"></textarea>
+            <div class="text-right text-xs text-gray-500 mt-1">{{ blogEN.metaDescription?.length || 0 }}/160</div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Keywords</label>
+            <input [(ngModel)]="blogEN.metaKeywords" name="en_metaKeywords" placeholder="keyword1, keyword2, keyword3"
+                   class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-transparent" />
+            <small class="text-xs text-gray-500">Separate each keyword with a comma (,)</small>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <!-- ========= AR FORM ========= -->
+    <form *ngIf="activeLanguage === 'AR' && isLanguageEnabled('AR')" class="space-y-6" dir="rtl" novalidate>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">العنوان <span class="text-red-500">*</span></label>
+          <input [(ngModel)]="blogAR.title" name="ar_title" placeholder="أدخل عنوان المدونة"
+                 class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-transparent" required />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">الفئة <span class="text-red-500">*</span></label>
+          <input [(ngModel)]="blogAR.category" name="ar_category" placeholder="أدخل الفئة"
+                 class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-transparent" required />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-2">الوصف</label>
+        <textarea [(ngModel)]="blogAR.description" name="ar_description" rows="3" placeholder="وصف موجز للمدونة"
+                  class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-transparent resize-vertical"></textarea>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-2">المحتوى <span class="text-red-500">*</span></label>
+        <div class="border border-gray-300 rounded-lg overflow-hidden">
+          <quill-editor [(ngModel)]="blogAR.htmlContent" name="ar_htmlContent" [theme]="'snow'" class="min-h-[200px]"></quill-editor>
+        </div>
+      </div>
+
+      <!-- SEO -->
+      <div class="bg-gray-50 p-6 rounded-lg">
+        <h4 class="text-lg font-semibold text-gray-800 mb-4">معلومات SEO</h4>
+        <div class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">عنوان SEO <span class="text-xs text-gray-500 ml-1">(حد أقصى 60 حرف)</span></label>
+            <input [(ngModel)]="blogAR.metaTitle" name="ar_metaTitle" maxlength="60" placeholder="عنوان محرك البحث"
+                   class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-transparent" />
+            <div class="text-left text-xs text-gray-500 mt-1">{{ blogAR.metaTitle?.length || 0 }}/60</div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">وصف SEO <span class="text-xs text-gray-500 ml-1">(حد أقصى 160 حرف)</span></label>
+            <textarea [(ngModel)]="blogAR.metaDescription" name="ar_metaDescription" maxlength="160" rows="3" placeholder="وصف محرك البحث"
+                      class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-transparent resize-vertical"></textarea>
+            <div class="text-left text-xs text-gray-500 mt-1">{{ blogAR.metaDescription?.length || 0 }}/160</div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">الكلمات المفتاحية</label>
+            <input [(ngModel)]="blogAR.metaKeywords" name="ar_metaKeywords" placeholder="كلمة1، كلمة2، كلمة3"
+                   class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-transparent" />
+            <small class="text-xs text-gray-500">افصل كل كلمة مفتاحية بفاصلة (،)</small>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <!-- ========= FR FORM ========= -->
+    <form *ngIf="activeLanguage === 'FR' && isLanguageEnabled('FR')" class="space-y-6" novalidate>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Titre <span class="text-red-500">*</span></label>
+          <input [(ngModel)]="blogFR.title" name="fr_title" placeholder="Entrez le titre du blog"
+                 class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-transparent" required />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Catégorie <span class="text-red-500">*</span></label>
+          <input [(ngModel)]="blogFR.category" name="fr_category" placeholder="Entrez la catégorie"
+                 class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-transparent" required />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+        <textarea [(ngModel)]="blogFR.description" name="fr_description" rows="3" placeholder="Brève description du blog"
+                  class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-transparent resize-vertical"></textarea>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-2">Contenu <span class="text-red-500">*</span></label>
+        <div class="border border-gray-300 rounded-lg overflow-hidden">
+          <quill-editor [(ngModel)]="blogFR.htmlContent" name="fr_htmlContent" [theme]="'snow'" class="min-h-[200px]"></quill-editor>
+        </div>
+      </div>
+
+      <!-- SEO -->
+      <div class="bg-gray-50 p-6 rounded-lg">
+        <h4 class="text-lg font-semibold text-gray-800 mb-4">Informations SEO</h4>
+        <div class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Titre Meta <span class="text-xs text-gray-500 ml-1">(Max 60)</span></label>
+            <input [(ngModel)]="blogFR.metaTitle" name="fr_metaTitle" maxlength="60" placeholder="Titre pour les moteurs de recherche"
+                   class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-transparent" />
+            <div class="text-right text-xs text-gray-500 mt-1">{{ blogFR.metaTitle?.length || 0 }}/60</div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Description Meta <span class="text-xs text-gray-500 ml-1">(Max 160)</span></label>
+            <textarea [(ngModel)]="blogFR.metaDescription" name="fr_metaDescription" maxlength="160" rows="3" placeholder="Description pour les moteurs de recherche"
+                      class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-transparent resize-vertical"></textarea>
+            <div class="text-right text-xs text-gray-500 mt-1">{{ blogFR.metaDescription?.length || 0 }}/160</div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Mots-clés</label>
+            <input [(ngModel)]="blogFR.metaKeywords" name="fr_metaKeywords" placeholder="mot1, mot2, mot3"
+                   class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-transparent" />
+            <small class="text-xs text-gray-500">Séparez chaque mot-clé par une virgule (,)</small>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <!-- ======= SHARED MEDIA (ONE PLACE) ======= -->
+    <div class="bg-blue-50 p-6 rounded-lg mt-8">
+      <h4 class="text-lg font-semibold text-gray-800 mb-4">Media Files (shared)</h4>
+      <p class="text-sm font-medium" style="color: rgba(44, 87, 109, 1);">
+        <i class="fas fa-info-circle mr-1"></i>
+        Images and videos are shared across all blog languages.
+      </p>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-4">
+        <!-- Image Upload -->
+        <div>
+          <label class="block text-sm font-medium mb-3" style="font-weight: bold;font-size: 18px;">Featured Image</label>
+          <div class="aspect-video bg-gray-100 border-2 border-dashed border-gray-300 rounded-xl flex flex-col items-center justify-center cursor-pointer hover:bg-gray-200 transition relative overflow-hidden"
+               (click)="imageFileInput.click()">
+            <input type="file" #imageFileInput (change)="onFileSelected($event, 'image')" accept="image/*" class="hidden" />
+            <ng-container *ngIf="imagePreview; else addImagePrompt">
+              <img [src]="imagePreview" class="absolute inset-0 w-full h-full object-cover rounded-xl" />
+            </ng-container>
+            <ng-template #addImagePrompt>
+              <span class="text-gray-500 text-sm font-medium">Click to add featured image</span>
+            </ng-template>
+          </div>
+        </div>
+
+        <!-- Video Upload -->
+        <div>
+          <label class="block text-sm font-medium mb-3" style="font-weight: bold;font-size: 18px;">Featured Video</label>
+          <div class="aspect-video bg-gray-100 border-2 border-dashed border-gray-300 rounded-xl flex flex-col items-center justify-center cursor-pointer hover:bg-gray-200 transition relative overflow-hidden"
+               (click)="videoFileInput.click()">
+            <input type="file" #videoFileInput (change)="onFileSelected($event, 'video')" accept="video/*" class="hidden" />
+            <ng-container *ngIf="videoPreview; else addVideoPrompt">
+              <video [src]="videoPreview" controls class="absolute inset-0 w-full h-full object-cover rounded-xl"></video>
+            </ng-container>
+            <ng-template #addVideoPrompt>
+              <span class="text-gray-500 text-sm font-medium">Click to add featured video</span>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======= ACTIONS ======= -->
+    <div class="mt-8 pt-6 border-t border-gray-200">
+      <div class="flex items-center justify-end gap-3">
+
+        <button
+          id="cancelButton"
+          type="button"
+          routerLink="/blogs"
+          (click)="resetForm()"
+          class="text-sm font-medium text-[rgba(44,87,109,1)] hover:underline px-2 py-2 cursor-pointer">
+          <i class="fas fa-arrow-left mr-1"></i> Cancel
+        </button>
+
+        <button
+          id="draftBtn"
+          type="button"
+          (click)="submitDraft()"
+          [disabled]="!isLanguageEnabled('EN') && !isLanguageEnabled('AR') && !isLanguageEnabled('FR') ||
+                      (isLanguageEnabled('EN') && (!blogEN.title || !blogEN.category || !blogEN.htmlContent)) ||
+                      (isLanguageEnabled('AR') && (!blogAR.title || !blogAR.category || !blogAR.htmlContent)) ||
+                      (isLanguageEnabled('FR') && (!blogFR.title || !blogFR.category || !blogFR.htmlContent))"
+          class="text-sm font-semibold rounded-full border border-[rgba(44,87,109,0.6)] text-[rgba(44,87,109,1)] bg-white hover:bg-[rgba(44,87,109,0.05)] px-4 py-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+          <i class="fas fa-save mr-1"></i> Save as Draft
+        </button>
+
+        <button
+          id="publishBtn"
+          type="button"
+          (click)="submitPublished()"
+          [disabled]="!isLanguageEnabled('EN') && !isLanguageEnabled('AR') && !isLanguageEnabled('FR') ||
+                      (isLanguageEnabled('EN') && (!blogEN.title || !blogEN.category || !blogEN.htmlContent)) ||
+                      (isLanguageEnabled('AR') && (!blogAR.title || !blogAR.category || !blogAR.htmlContent)) ||
+                      (isLanguageEnabled('FR') && (!blogFR.title || !blogFR.category || !blogFR.htmlContent))"
+          class="text-sm font-semibold rounded-full text-white px-4 py-2 hover:opacity-90 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          style="background-color: rgba(218, 165, 32, 1);">
+          <i class="fas fa-bullhorn mr-1"></i>
+          Publish
+          <span class="ml-1 opacity-75">({{ enabledLanguages.size }} lang{{ enabledLanguages.size !== 1 ? 's' : '' }})</span>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Loading overlay (optional) -->
+    <div *ngIf="isLoading" class="fixed inset-0 bg-black/20 flex items-center justify-center z-50">
+      <div class="bg-white rounded-xl px-6 py-4 shadow-lg flex items-center gap-3">
+        <i class="fas fa-spinner fa-spin"></i>
+        <span>Saving…</span>
+      </div>
+    </div>
+
+  </div>
+</section>

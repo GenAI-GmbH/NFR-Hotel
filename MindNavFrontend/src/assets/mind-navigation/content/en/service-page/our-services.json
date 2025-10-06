@@ -1,6 +1,7 @@
 {
   "title": "Our Services",
   "isDetails": true,
+  "otherStyle": false,
   "services": [
     {
       "id": 1,

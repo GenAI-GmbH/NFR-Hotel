@@ -1,50 +1,35 @@
 <div class="rounded-lg">
   <!-- Search -->
   <div class="w-full">
-    <label
-      for="default-search"
-      class="mb-2 text-sm font-medium text-gray-900 sr-only"
-      >Search</label
-    >
+    <label for="default-search" class="mb-2 text-sm font-medium text-gray-900 sr-only">Search</label>
     <div class="relative">
-      <div
-        class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none"
-      >
-        <svg
-          class="w-4 h-4 text-gray-500"
-          xmlns="http://www.w3.org/2000/svg"
-          fill="none"
-          viewBox="0 0 20 20"
-        >
-          <path
-            stroke="currentColor"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"
-          />
+      <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+        <svg class="w-4 h-4 text-gray-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z" />
         </svg>
       </div>
       <input
         type="search"
-        [(ngModel)]="searchText"
+        [ngModel]="searchText()"
+        (ngModelChange)="searchText.set($event)"
         id="default-search"
         class="block w-full p-2 ps-10 text-sm text-gray-900 border border-[#CCCCCC] rounded-full bg-gray-50 focus:ring-blue-500 focus:border-blue-500"
-        placeholder="Search"
+        placeholder="Search EN/AR/FR title"
         required
       />
     </div>
   </div>
 
-  <!-- Sort -->
-  <div class="p-4 flex justify-between items-center">
-    <div class="max-w-sm">
+  <!-- Filters row -->
+  <div class="flex flex-wrap gap-3 items-center mb-4 mt-4">
+    <!-- Sort -->
+    <div class="select-wrap">
       <select
-        id="countries"
-        title="sort blogs"
         #sortSelect
         (change)="onSortChange(sortSelect.value)"
         class="bg-gray-50 cursor-pointer border block w-full py-2 px-4 border-gray-300 text-gray-900 text-sm rounded-full focus:ring-blue-500 focus:border-blue-500 focus:outline-0"
+        title="Sort blogs"
       >
         <option value="dateDesc" selected>Sort by Date (Newest)</option>
         <option value="dateAsc">Sort by Date (Oldest)</option>
@@ -52,17 +37,31 @@
         <option value="nameDesc">Sort by Name (Z-A)</option>
       </select>
     </div>
+
+    <!-- Status -->
+    <div class="select-wrap">
+      <select
+        (change)="onStatusChange($event)"
+        class="bg-gray-50 cursor-pointer border block w-full py-2 px-4 border-gray-300 text-gray-900 text-sm rounded-full focus:ring-blue-500 focus:border-blue-500 focus:outline-0"
+        title="Filter by status"
+      >
+        <option value="ALL">All statuses</option>
+        <option value="PUBLISHED">Published</option>
+        <option value="DRAFT">Draft</option>
+        <option value="MIXED">Mixed (langs differ)</option>
+      </select>
+    </div>
   </div>
 
   <!-- Table -->
   <div class="border border-[#CACACA] rounded-lg overflow-hidden">
-    <!-- Scrollable body -->
     <div class="h-56 overflow-y-auto scroll-hidden">
       <table class="w-full text-left">
         <thead class="bg-[#FBFDFE] sticky top-0">
           <tr class="text-[#0D141C] text-sm">
-            <!-- <th class="p-3 font-medium">Logo</th> -->
-            <th class="p-3 font-medium">Title</th>
+            <th class="p-3 font-medium">Title (EN)</th>
+            <th class="p-3 font-medium">Title (AR)</th>
+            <th class="p-3 font-medium">Title (FR)</th>
             <th class="p-3 font-medium">Category</th>
             <th class="p-3 font-medium">Created At</th>
             <th class="p-3 font-medium">Updated At</th>
@@ -70,49 +69,53 @@
             <th class="p-3 font-medium">Actions</th>
           </tr>
         </thead>
-        <tbody>
-          <tr *ngFor="let blog of blogs() | sortBy: sortField():sortOrder() | searchBy: searchText():'title'; trackBy: trackById" class="hover:bg-gray-50 border-b border-gray-200">
-            <!-- <td class="p-3">
-              <img 
-                *ngIf="blog.coverImage" 
-                [src]="getImageUrl(blog.coverImage)" 
-                alt="Cover Image" 
-                class="w-16 h-10 object-cover rounded"
-              />
-              <span *ngIf="!blog.coverImage" class="text-gray-400">No Image</span>
-            </td> -->
-            <td class="p-3">{{ blog.title }}</td>
-            <td class="p-3">{{ blog.category }}</td>
-            <!-- created/updated (use updatedDate) -->
-            <td class="p-3">{{ blog.createdAt | date:'yyyy-MM-dd' }}</td>
-            <td class="p-3">{{ blog.updatedDate | date:'yyyy-MM-dd' }}</td>
 
-            <!-- status -->
+        <!-- ... keep header/filters/table head the same ... -->
+
+        <tbody>
+          <tr
+            *ngFor="let row of (filteredRows() | sortBy: sortFieldValue():sortOrderValue() | searchBy: searchTextValue():'searchKey')"
+            class="hover:bg-gray-50 border-b border-gray-200 text-sm"
+          >
+            <td class="p-3">{{ row.titles.EN }}</td>
+            <td class="p-3">{{ row.titles.AR }}</td>
+            <td class="p-3">{{ row.titles.FR }}</td>
+            <td class="p-3">{{ row.category || '---' }}</td>
+            <td class="p-3">{{ row.createdAt   | date:'yyyy-MM-dd' }}</td>
+            <td class="p-3">{{ row.updatedDate | date:'yyyy-MM-dd' }}</td>
+
             <td class="p-3"
                 [ngClass]="{
-                  'text-red-600 font-bold': blog.blogStatus === 'DRAFT',
-                  'text-green-600 font-bold': blog.blogStatus === 'PUBLISHED'
+                  'text-green-600 font-bold': row.blogStatus === 'PUBLISHED',
+                  'text-yellow-700 font-bold': row.blogStatus === 'MIXED',
+                  'text-red-600 font-bold': row.blogStatus === 'DRAFT'
                 }">
-              {{ blog.blogStatus }}
+              {{ row.blogStatus }}
             </td>
-            <td class="p-3 flex gap-3 text-[#1D3947] font-bold ">
-              <button class="hover:text-blue-800 cursor-pointer" (click)="editBlog(blog)">Edit</button>
-              <span>|</span>
-              <button class="hover:text-red-800 cursor-pointer" (click)="openDeleteModal(blog.blogId)">Delete</button>
+
+            <td class="p-3">
+              <div class="flex gap-3 flex-wrap text-[#1D3947] font-bold items-center">
+                <button type="button" class="hover:text-purple-800" (click)="emitEditContainer(row)" [disabled]="!row.containerId" [class.opacity-40]="!row.containerId">Edit All</button>
+                <span>|</span>
+                <!-- NEW: one-button delete for the WHOLE CONTAINER -->
+                <button class="hover:text-red-800" (click)="openDeleteContainerModal(row)" [disabled]="!row.containerId" [class.opacity-40]="!row.containerId">Delete All</button>
+              </div>
             </td>
           </tr>
 
-          <!-- Show this row if no blogs are available -->
-          <tr *ngIf="(blogs() | sortBy: sortField():sortOrder() | searchBy: searchText():'title').length === 0">
-            <td colspan="6" class="p-5 text-center text-gray-500">
+          <tr *ngIf="(filteredRows() | sortBy: sortFieldValue():sortOrderValue() | searchBy: searchTextValue():'searchKey').length === 0">
+            <td colspan="8" class="p-5 text-center text-gray-500">
               No data available
-              <img src="./icons/empty-box.webp" width="70px" class="block mx-auto mt-2" alt="" />
+              <img src="./icons/empty-box.webp" width="70" class="block mx-auto mt-2" alt="" />
             </td>
           </tr>
         </tbody>
+
+        <!-- Update modal binding to call container delete -->
+
       </table>
     </div>
   </div>
-
 </div>
-<app-blog-delete-modal #deleteModal (confirm)="deleteBlog()" />
+
+<app-blog-delete-modal #deleteModal (confirm)="deleteContainer()" />

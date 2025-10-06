@@ -9,9 +9,6 @@ export interface Blog {
   imageUrl?: string | null;
   videoUrl?: string | null;
 
-  metaTitle?: string | null;
-  metaDescription?: string | null;
-  metaKeywords?: string | null;
 
   blogStatus: 'DRAFT' | 'PUBLISHED';
 
@@ -19,7 +16,16 @@ export interface Blog {
   updatedDate?: string | Date | null;   // ⬅️ add this (backend name)
   publishedAt?: string | Date | null;
 
+  meta?: { id: string; title?: string; description?: string; keywords?: string };
+
+  // flattened (optional)
+  metaTitle?: string;
+  metaDescription?: string;
+  metaKeywords?: string;
+
   views?: number;
   author?: unknown;
-  meta?: unknown;
+
+
+  containerId?: string | null;
 }

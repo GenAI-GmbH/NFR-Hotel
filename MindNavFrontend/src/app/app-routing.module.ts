@@ -197,10 +197,11 @@ const routes: Routes = [
 @NgModule({
   imports: [
     RouterModule.forRoot(routes, {
-      scrollPositionRestoration: 'enabled',
-      anchorScrolling: 'enabled',
+      scrollPositionRestoration: 'top', // ✅ restores to top automatically
+      anchorScrolling: 'disabled',       // optional if you use #anchors
       initialNavigation: 'enabledBlocking',
-    }),
+    })
+
   ],
   exports: [RouterModule],
 })

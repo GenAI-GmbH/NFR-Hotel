@@ -36,17 +36,31 @@
 }
 ::ng-deep .clients-carousel .p-carousel-indicator > button.p-link {
   background: transparent; border: 0; padding: 0; width: auto; height: auto; position: relative; cursor: pointer;
+  background: rgba(96, 45, 133, 1);
+  border-radius: 50%;
 }
+/* Indicators as “inverted cylinders” */
 ::ng-deep .clients-carousel .p-carousel-indicator > button.p-link::before {
-  content: ""; display: block; width: 10px; height: 10px; border-radius: 999px; background: var(--carousel-accent);
-  box-shadow: inset 0 0 0 2px var(--carousel-accent-35), inset 0 6px 8px rgba(255,255,255,.35);
+  content: "";
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--carousel-accent); /* already rgba(96, 45, 133, 1) */
+  box-shadow: inset 0 0 0 2px var(--carousel-accent-35),
+              inset 0 6px 8px rgba(255, 255, 255, .35);
   transition: width .25s ease, background .25s ease, box-shadow .25s ease, opacity .25s ease;
   opacity: .9;
 }
+
+/* Highlighted indicator (active capsule) */
 ::ng-deep .clients-carousel .p-carousel-indicator.p-highlight > button.p-link::before {
-  width: 36px; height: 10px; background: var(--carousel-accent);
-  box-shadow: inset 0 -4px 10px rgba(0,0,0,.15);
+  width: 36px;
+  height: 10px;
+  background: rgba(96, 45, 133, 1); /* your exact color */
+  box-shadow: 0 0 10px rgba(96, 45, 133, .4); /* subtle glow */
 }
+
 ::ng-deep .clients-carousel .p-carousel-indicator > button.p-link:focus-visible::before,
 ::ng-deep .clients-carousel .p-carousel-indicator > button.p-link:hover::before {
   box-shadow: inset 0 0 0 2px var(--carousel-accent), 0 0 0 4px var(--carousel-accent-10);
@@ -89,3 +103,5 @@
 @media (max-width: 1440px) {
   .section-title { font-size: 25px; font-weight: 600; } /* fixed: was 500px */
 }
+
+

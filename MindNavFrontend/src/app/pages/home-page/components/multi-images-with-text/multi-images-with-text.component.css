@@ -1,36 +1,3 @@
-.container {
-  max-width: 100%;
-  /* يخليها فارشة */
-  margin: 0 auto;
-  padding: 0 1.5rem;
-}
-
-/* Card Section */
-.component-card {
-  padding: 3rem 1.5rem;
-  border-radius: 1.25rem;
-  width: 80%;
-  /* كان 85% خليته 100% */
-  margin: auto;
-
-}
-
-/* Title */
-
-.title {
-  color: var(--secondary-color);
-  font-size: 3rem;
-  font-weight: bold;
-  line-height: 1.2;
-  text-align: center;
-}
-
-.description {
-  color: var(--secondary-color);
-  font-weight: 400;
-  font-size: 1.1rem;
-  line-height: 1.7;
-}
 
 .pointer {
   cursor: pointer;
@@ -38,11 +5,8 @@
 
 /* Service Row */
 .service-row {
-  transition: all 0.35s ease;
-  border-radius: 1.25rem;
-  background: #fff;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
-  border: none;
+  display: flex;
+  flex-direction: row;
 }
 
 .service-row:hover {
@@ -67,6 +31,22 @@
 }
 
 /* Service Content */
+.section-title {
+  font-size: 32px;
+  font-weight: 700; /* fixed: was 700px */
+}
+
+.section-title::after {
+  content: "";
+  width: 80px;
+  height: 4px;
+  background: var(--secondary-color);
+  display: block;
+  margin: 0.75rem auto 0;
+  border-radius: 4px;
+}
+
+
 .service-title {
   font-size: 1.25rem;
   font-weight: 700;

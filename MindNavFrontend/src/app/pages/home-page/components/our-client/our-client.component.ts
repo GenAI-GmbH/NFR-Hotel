@@ -86,8 +86,17 @@ export class OurClientComponent implements OnInit {
 
   if (this.page < leftBound) {
     this.page += this.baseLen;   // jump forward by one block
+    if (this.page >= this.numVisible){
+      this.page = 0;
+    }
   } else if (this.page > rightBound) {
     this.page -= this.baseLen;   // jump backward by one block
+    if (this.page >= this.numVisible){
+      this.page = 0;
+    }
   }
 }
+
+
+
 }

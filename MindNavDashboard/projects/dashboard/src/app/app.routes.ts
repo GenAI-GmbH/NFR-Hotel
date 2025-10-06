@@ -10,7 +10,8 @@ export const routes: Routes = [
       { path: "", redirectTo: "blogs", pathMatch: "full" },
       { path: 'blogs', component: BlogsPageComponent },
       { path: 'applications', component: JobApplicationsPageComponent },
-      { path: 'applications/:id', component: JobApplicationDetailsComponent }
+      { path: 'applications/:id', component: JobApplicationDetailsComponent },
+      { path: 'blogs/edit-container/:id', loadComponent: () => import('./pages/blogs-page/components/edit-container/edit-container.component').then(m => m.EditContainerComponent) }
     ]
   }
 ];

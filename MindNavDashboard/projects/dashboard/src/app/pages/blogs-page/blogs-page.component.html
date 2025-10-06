@@ -15,11 +15,25 @@
 
       </div>
 
-      <!-- Blog List -->
-      <app-blog-list></app-blog-list>
-      <!-- Blog Form -->
-      <!-- <app-blog-form></app-blog-form> -->
-      <app-create-blog #createHost #createCmp></app-create-blog>
+    <app-blog-list
+    (edit)="onEdit($event)"
+    (editContainer)="onEditContainer($event)"
+  ></app-blog-list>
+
+  <div #createHost></div>
+
+  <app-create-blog
+    *ngIf="mode === 'create' || mode === 'editSingle'"
+    #createCmp
+  ></app-create-blog>
+
+  <app-edit-container
+    *ngIf="mode === 'editContainer'"
+    [containerId]="editingContainerId!"
+    (saved)="onEditContainerSaved()"
+    #editContainerCmp
+  ></app-edit-container>
+
 
     </main>
   </div>

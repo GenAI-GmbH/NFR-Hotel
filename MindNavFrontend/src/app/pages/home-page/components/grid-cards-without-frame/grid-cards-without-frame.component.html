@@ -12,7 +12,7 @@
     </div>
 
     <div class="row row-cols-2 row-cols-md-3 justify-content-center">
-      <div class="col" *ngFor="let item of data.details.services">
+      <div class="col"  *ngFor="let item of data.details.services"   [ngClass]="{ newStyle: data.details.otherStyle }">
         <!-- Link card (details enabled) -->
         <a
           *ngIf="data.details.isDetails"

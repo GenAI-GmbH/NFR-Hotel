@@ -8,6 +8,7 @@ import { BlogService } from '../../../../shared/services/blog/blog.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { QuillModule } from 'ngx-quill';              // ✅ for <quill-editor>
+import { Blog } from '../../../../models/blog';
 
 type Lang = 'EN' | 'AR' | 'FR';
 type BlogStatus = 'DRAFT' | 'PUBLISHED';
@@ -32,6 +33,10 @@ export class CreateBlogComponent {
   videoPreview: string | null = null;
 
   enabledLanguages: Set<'EN' | 'AR' | 'FR'> = new Set(['EN']);
+  editing = false;
+  editingBlogId: string | null = null;
+
+
 
   blogEN: BlogRequest = {
     title: '',
@@ -65,6 +70,18 @@ export class CreateBlogComponent {
   };
 
   constructor(private blogService: BlogService, private router: Router) {}
+
+  ngOnInit(): void {
+    const blog = this.blogService.blogToEdit();
+    if (blog) {
+      this.startEdit(blog);                   // reuse your mapper
+      this.blogService.blogToEdit.set(null);  // ⬅️ important: clear the edit context
+    }
+  }
+
+
+
+
 
   // Media
   onFileSelected(event: Event, type: 'image' | 'video') {
@@ -126,13 +143,98 @@ export class CreateBlogComponent {
     return this.enabledLanguages.has(lang);
   }
 
+
+  private getActiveModel(): BlogRequest {
+    return this.activeLanguage === 'EN' ? this.blogEN
+         : this.activeLanguage === 'AR' ? this.blogAR
+         : this.blogFR;
+  
+  }
+
+
+startEdit(blog: Blog) {
+  console.log('edittttt', blog);
+
+  this.editing = true;
+  this.editingBlogId = blog.blogId;
+
+  // enable only this blog's language
+  this.enabledLanguages = new Set([blog.language as 'EN' | 'AR' | 'FR']);
+  this.activeLanguage = blog.language as 'EN' | 'AR' | 'FR';
+
+  // choose the right model
+  const target =
+    blog.language === 'EN' ? this.blogEN :
+    blog.language === 'AR' ? this.blogAR : this.blogFR;
+
+  target.title        = blog.title ?? '';
+  target.description  = blog.description ?? '';
+  target.htmlContent  = blog.htmlContent ?? '';
+  target.category     = blog.category ?? '';
+  target.language     = blog.language as any;
+
+  // 🔧 read SEO from nested meta
+  target.metaTitle       = blog.meta?.title ?? '';
+  target.metaDescription = blog.meta?.description ?? '';
+  target.metaKeywords    = blog.meta?.keywords ?? '';
+
+  // media previews (keep existing if user doesn't upload new)
+  this.imagePreview = blog.imageUrl || null;
+  this.videoPreview = blog.videoUrl || null;
+  this.imageFile = null;
+  this.videoFile = null;
+  
+}
+
+
+
+
   async submit(status: BlogStatus) {
-    // Sanitize
+    // sanitize
     this.blogEN = sanitizeBlog(this.blogEN);
     this.blogAR = sanitizeBlog(this.blogAR);
     this.blogFR = sanitizeBlog(this.blogFR);
 
-    // Only enabled languages
+    if (this.editing) {
+      // EDIT: only update the active language blog (the one user is editing)
+      const model = this.getActiveModel();
+      const blogId = this.editingBlogId!;
+      model.blogStatus = status;
+
+      const errors = validateBlog(model, model.language as any);
+      const errorMessages: string[] = [];
+
+      if (errors.length) {
+        errorMessages.push(`<strong>${model.language}:</strong><ul>${errors.map(e => `<li>${e}</li>`).join('')}</ul>`);
+      }
+
+      // In edit mode, keep existing image/video if no new file chosen
+      if (errorMessages.length) {
+        Swal.fire({ title: 'Validation Errors', html: errorMessages.join('<hr/>'), icon: 'error' });
+        return;
+      }
+
+      try {
+        await firstValueFrom(
+          this.blogService.updateBlog$(blogId, model, this.imageFile ?? undefined, this.videoFile ?? undefined)
+        );
+        Swal.fire({
+          title: status === 'PUBLISHED' ? 'Updated & Published!' : 'Updated as Draft!',
+          text: `Blog ${status === 'PUBLISHED' ? 'published' : 'saved as draft'} successfully.`,
+          icon: 'success'
+        });
+
+        // refresh list
+        this.blogService.getAllBlogs();
+        // scroll back to list or keep here; up to you
+      } catch (err) {
+        Swal.fire({ title: 'Error', text: 'Failed to update blog. Please try again.', icon: 'error' });
+      }
+      return;
+    }
+
+    // CREATE: your existing multi-language creation flow
+    // (unchanged except we use current code)
     const candidates: Array<{ blog: BlogRequest; lang: Lang }> = [];
     if (this.enabledLanguages.has('EN')) candidates.push({ blog: this.blogEN, lang: 'EN' });
     if (this.enabledLanguages.has('AR')) candidates.push({ blog: this.blogAR, lang: 'AR' });
@@ -144,27 +246,16 @@ export class CreateBlogComponent {
     }
 
     const errorMessages: string[] = [];
-
-    // Validate only non-empty
     for (const { blog, lang } of candidates) {
-      if (!isBlogEmpty(blog)) {
-        const errors = validateBlog(blog, lang);
-        if (errors.length) {
-          errorMessages.push(`<strong>${lang}:</strong><ul>${errors.map(e => `<li>${e}</li>`).join('')}</ul>`);
-        }
-      } else {
-        errorMessages.push(`<strong>${lang}:</strong><ul><li>No content provided.</li></ul>`);
+      const errors = validateBlog(blog, lang);
+      if (errors.length) {
+        errorMessages.push(`<strong>${lang}:</strong><ul>${errors.map(e => `<li>${e}</li>`).join('')}</ul>`);
       }
     }
 
-    // Media validation (keep as you prefer)
     if (!this.imageFile) {
       errorMessages.push(`<strong>Media:</strong><ul><li>Featured image is required.</li></ul>`);
     }
-    // Make video optional (or keep required if you want)
-    // if (!this.videoFile) {
-    //   errorMessages.push(`<strong>Media:</strong><ul><li>Featured video is required.</li></ul>`);
-    // }
 
     if (errorMessages.length) {
       Swal.fire({ title: 'Validation Errors', html: errorMessages.join('<hr/>'), icon: 'error' });
@@ -173,12 +264,8 @@ export class CreateBlogComponent {
 
     try {
       const blogIds: string[] = [];
-
-      // submit each enabled blog with the chosen status
       for (const { blog } of candidates) {
-        // set status for this submission
         blog.blogStatus = status;
-
         const created = await firstValueFrom(
           this.blogService.createBlog(blog, this.imageFile ?? undefined, this.videoFile ?? undefined)
         );
@@ -192,14 +279,14 @@ export class CreateBlogComponent {
           text: `Blogs ${status === 'PUBLISHED' ? 'published' : 'saved as draft'} successfully.`,
           icon: 'success'
         });
+        this.blogService.getAllBlogs();
         this.router.navigate(['/blogs']);
-      } else {
-        Swal.fire({ title: 'Nothing Submitted', text: 'No blog content was provided.', icon: 'info' });
       }
     } catch (err) {
       Swal.fire({ title: 'Error', text: 'Failed to create blogs. Please try again.', icon: 'error' });
     }
   }
+
 
   /** convenience wrappers for the buttons */
   submitDraft() { return this.submit('DRAFT'); }

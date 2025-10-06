@@ -328,3 +328,6 @@ h2::after {
   }
 }
 
+html {
+  scroll-behavior: auto !important;
+}
