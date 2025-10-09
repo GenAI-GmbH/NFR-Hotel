@@ -88,18 +88,28 @@ export class CreateBlogComponent {
     const file = (event.target as HTMLInputElement).files?.[0];
     if (!file) return;
 
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (type === 'image') {
-        this.imageFile = file;
-        this.imagePreview = reader.result as string;
-      } else {
-        this.videoFile = file;
-        this.videoPreview = reader.result as string;
-      }
-    };
-    reader.readAsDataURL(file);
+    if (type === 'image') {
+      // Force JPEG (or switch to 'image/png' if you prefer PNG)
+      this.normalizeImageFile(file, 'image/jpeg')
+        .then((normalized) => {
+          this.imageFile = normalized;
+          // Preview from the normalized file
+          const url = URL.createObjectURL(normalized);
+          this.imagePreview = url;
+        })
+        .catch(() => {
+          // Fallback: keep the original (or show a warning)
+          this.imageFile = file;
+          const url = URL.createObjectURL(file);
+          this.imagePreview = url;
+        });
+    } else {
+      this.videoFile = file;
+      const url = URL.createObjectURL(file);
+      this.videoPreview = url;
+    }
   }
+
 
   setActiveLanguage(lang: 'EN' | 'AR' | 'FR') {
     this.activeLanguage = lang;
@@ -311,4 +321,66 @@ startEdit(blog: Blog) {
     this.blogAR = { title:'', description:'', htmlContent:'', category:'', language:'AR', metaTitle:'', metaDescription:'', metaKeywords:'' };
     this.blogFR = { title:'', description:'', htmlContent:'', category:'', language:'FR', metaTitle:'', metaDescription:'', metaKeywords:'' };
   }
+
+
+  /** Convert any image file to a JPEG/PNG File via canvas (strips JFIF). */
+  private async normalizeImageFile(
+    file: File,
+    targetMime: 'image/jpeg' | 'image/png' = 'image/jpeg',
+    maxWidth = 2560,              // optional: resize/compress
+    quality = 0.92                // only used for JPEG
+  ): Promise<File> {
+    // If the browser can’t decode it (e.g. HEIC), we’ll just return the original file
+    // and let the backend complain (or you can show a toast).
+    const canDecode = file.type.startsWith('image/');
+    if (!canDecode) return file;
+
+    // Read as data URL
+    const dataUrl = await new Promise<string>((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(r.result as string);
+      r.onerror = reject;
+      r.readAsDataURL(file);
+    });
+
+    // Decode into an Image/Bitmap
+    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const i = new Image();
+      i.onload = () => resolve(i);
+      i.onerror = reject;
+      i.src = dataUrl;
+    });
+
+    // Optional resize (keeps aspect ratio)
+    let { width, height } = img;
+    if (width > maxWidth) {
+      const scale = maxWidth / width;
+      width = Math.round(width * scale);
+      height = Math.round(height * scale);
+    }
+
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d')!;
+    ctx.drawImage(img, 0, 0, width, height);
+
+    // Export to desired mime
+    const blob: Blob | null = await new Promise(resolve =>
+      canvas.toBlob(
+        resolve,
+        targetMime,
+        targetMime === 'image/jpeg' ? quality : undefined
+      )
+    );
+    if (!blob) return file;
+
+    // Build a clean filename with the right extension
+    const base = (file.name || 'image').replace(/\.[^.]+$/, '');
+    const ext = targetMime === 'image/png' ? 'png' : 'jpg';
+    const cleanName = `${base}.${ext}`;
+
+    return new File([blob], cleanName, { type: targetMime, lastModified: Date.now() });
+  }
+
 }

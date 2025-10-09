@@ -21,9 +21,16 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
+        // serve uploaded files
         registry.addResourceHandler("/uploads/**")
                 .addResourceLocations("file:" + uploadDir + "/");
+
+        // ✅ add this to expose your assets folder
+        registry.addResourceHandler("/assets/**")
+                .addResourceLocations("file:" + System.getProperty("user.dir") + "/assets/")
+                .setCachePeriod(3600); // optional caching
     }
+
 
     @Bean
     public WebMvcConfigurer corsConfigurer() {

@@ -289,13 +289,13 @@
             <div
               class="aspect-video bg-gray-100 border-2 border-dashed border-gray-300 rounded-xl flex flex-col items-center justify-center cursor-pointer hover:bg-gray-200 transition relative overflow-hidden"
               (click)="fileInputRef.click()">
-              <input 
-                id="uploadImageEN" 
-                type="file" 
-                #fileInputRef 
+              <input
+                id="uploadImageEN"
+                type="file"
+                #fileInputRef
                 (change)="onFileSelected($event, 'image')"
-                accept="image/*" 
-                class="hidden" />
+                accept="image/jpeg,image/png"
+              />
               <ng-container *ngIf="imagePreview; else addImagePrompt">
                 <img [src]="imagePreview" class="absolute inset-0 w-full h-full object-cover rounded-xl" />
               </ng-container>

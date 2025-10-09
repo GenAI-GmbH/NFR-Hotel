@@ -37,7 +37,7 @@ public class BlogService {
     private BlogContainerRepository blogRepository;
 
 
-    private final String BASE_DIR = "assets/blogImages&Videos/";
+    private final String BASE_DIR = "assets/blogImagesandVideos/";
 
 
 
@@ -120,6 +120,10 @@ public class BlogService {
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public List<Blog> getBlogsByStatusAndLanguage(BlogStatus blogStatus, String language){
+        return blogTranslationRepository.findByBlogStatusAndLanguageIgnoreCase(blogStatus, language);
     }
 
 

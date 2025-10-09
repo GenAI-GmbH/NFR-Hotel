@@ -36,7 +36,7 @@ export class OurLatestBlogsComponent {
   private fetchBlogs(): void {
     this.loading = true;
     this.error = null;
-    this.blogService.getBlogsByStatus(this.status).subscribe({
+    this.blogService.getBlogsByStatus(this.status, this.language).subscribe({
       next: (res) => {
         this.blogs = res ?? [];
         this.loading = false;
@@ -86,7 +86,7 @@ export class OurLatestBlogsComponent {
   }
 
   getImgUrl(blog: Blog): string {
-    const src = blog?.coverImage || '';
+    const src = blog?.imageUrl || '';
     if (!src) return '';
 
     // Already absolute? leave it.
@@ -105,7 +105,7 @@ export class OurLatestBlogsComponent {
     this.visibleCount = this.expanded ? this.blogs.length : 3;
   }
 
-  trackById = (_: number, b: Blog) => b.id;
+  trackById = (_: number, b: Blog) => b.blogId;
 
 
 }

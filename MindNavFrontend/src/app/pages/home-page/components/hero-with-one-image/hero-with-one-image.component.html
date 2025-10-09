@@ -1,13 +1,8 @@
 <div class="premium-hero-container" [class.loaded]="componentLoaded">
-  <!-- Background with multiple layers -->
-  <div class="hero-background">
-    <div class="gradient-overlay"></div>
-    <div class="animated-shapes">
-      <div class="shape shape-1"></div>
-      <div class="shape shape-2"></div>
-      <div class="shape shape-3"></div>
-      <div class="shape shape-4"></div>
-    </div>
+
+
+  <div class="background-image">
+    <img src="../../../../../assets/mind-navigation/icons/Frame2095588164.png" alt="">
   </div>
 
   <!-- Main image container with advanced effects -->
@@ -55,89 +50,12 @@
     </div>
   </div>
 
-  <!-- Floating interactive elements -->
-  <div class="floating-ui-elements">
-    <div class="ui-card card-1" *ngIf="data?.stats as stats">
-      <div class="card-icon">📊</div>
-      <!-- property → attribute binding -->
-      <div class="card-value" [attr.countUp]="stats.value1">0</div>
-      <div class="card-label">{{ stats.label1 }}</div>
+  <div class="ui-card card-3" style="display: flex;flex-wrap: wrap;width: 50%;">
+    <div class="status-text">
+      <span class="status-text-3"> Build </span> bold <span class="status-text-3"> , reach </span> beyond
     </div>
-
-    
-    <div class="ui-card card-2" *ngIf="data?.features as features">
-      <div class="feature-list">
-        <div class="feature-item"
-            *ngFor="let feature of features.slice(0,3); let i = index"
-            [style.animation-delay.s]="i * 0.2">
-          <span class="feature-check">✓</span>
-          <span class="feature-text">{{ feature }}</span>
-        </div>
-      </div>
-    </div>
-
-    
-    <div class="ui-card card-3" >
-      <div class="pulse-indicator" style="width: 20px;height: 20px;"></div>
-      <div class="status-text">Submit your experiences, build your skills, and read blogs to stay connected and familiar with the system.</div>
-    </div>
-  </div>
-
-  <!-- Particle system -->
-  <div class="particle-system">
-    <div class="particle" *ngFor="let p of particles" 
-         [style.left.%]="p.x" 
-         [style.top.%]="p.y"
-         [style.animation-delay.s]="p.delay"
-         [style.animation-duration.s]="p.duration">
-    </div>
-  </div>
-
-  <!-- Main content with cinematic reveal -->
-  <div class="hero-content">
-    <div class="content-container">
-      <!-- Badge/Label -->
-      <div class="hero-badge" *ngIf="data?.badge">
-        <span class="badge-text">{{ data.badge }}</span>
-        <div class="badge-glow"></div>
-      </div>
-
-      <!-- Main heading with split animation -->
-      <h1 class="hero-title" *ngIf="data?.title">
-        <span class="title-line" *ngFor="let line of titleLines; let i = index" 
-              [style.animation-delay.s]="i * 0.1">
-          {{ line }}
-        </span>
-      </h1>
-
-      <!-- Subtitle with typewriter effect -->
-      <div class="hero-subtitle" *ngIf="data?.subtitle">
-        <span class="typewriter-text">{{ displayedSubtitle }}</span>
-        <span class="cursor" [class.blink]="showCursor">|</span>
-      </div>
-
-      <!-- CTA Buttons -->
-      <div class="hero-actions" *ngIf="data?.actions">
-        <button class="btn btn-primary magic-btn" 
-                *ngFor="let action of data.actions; let i = index"
-                [style.animation-delay.s]="0.5 + (i * 0.1)"
-                (click)="onActionClick(action)">
-          <span class="btn-text">{{ action.text }}</span>
-          <div class="btn-ripple"></div>
-          <div class="btn-shine"></div>
-        </button>
-      </div>
-
-      <!-- Stats or metrics -->
-      <div class="hero-metrics" *ngIf="data?.metrics as metrics">
-        <div class="metric" *ngFor="let metric of metrics; let i = index"
-            [style.animation-delay.s]="0.8 + (i * 0.1)">
-          <!-- property → attribute binding -->
-          <div class="metric-value" [attr.countUp]="metric.value">0</div>
-          <div class="metric-label">{{ metric.label }}</div>
-        </div>
-      </div>
-
+    <div class="status-text-2">
+      Your trusted partner in HR solutions.
     </div>
   </div>
 
@@ -149,10 +67,5 @@
     <div class="scroll-text">Scroll to explore</div>
   </div>
 
-  <!-- Ambient light effects -->
-  <div class="ambient-lights">
-    <div class="light light-1"></div>
-    <div class="light light-2"></div>
-    <div class="light light-3"></div>
-  </div>
+
 </div>

@@ -77,7 +77,7 @@ export class OurClientComponent implements OnInit {
   }
 
   onPageChange(newPage: number) {
-  this.page = newPage;
+    this.page = newPage;
 
   if (this.baseLen === 0) return;
 

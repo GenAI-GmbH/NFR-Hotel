@@ -1,6 +1,7 @@
 package net.genai.MindNav.controller;
 
 
+import net.genai.MindNav.enums.BlogStatus;
 import net.genai.MindNav.model.Blog;
 import net.genai.MindNav.request.BlogRequest;
 import net.genai.MindNav.service.BlogService;
@@ -87,5 +88,13 @@ public class BlogController {
     public ResponseEntity<?> uploadVideo(@PathVariable UUID id,@RequestParam MultipartFile video){
         return ResponseEntity.ok(blogService.uploadVideo(id,video));
 
+    }
+
+    @GetMapping("status/{status}")
+    public ResponseEntity<List<Blog>> getAllBlogsByStatus(
+            @PathVariable BlogStatus status,
+            @RequestParam(required = false)  String language
+    ) {
+        return  ResponseEntity.ok(blogService.getBlogsByStatusAndLanguage(status, language));
     }
 }

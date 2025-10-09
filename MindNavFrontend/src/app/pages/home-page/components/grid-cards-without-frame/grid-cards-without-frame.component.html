@@ -14,6 +14,8 @@
     <div class="row row-cols-2 row-cols-md-3 justify-content-center">
       <div class="col"  *ngFor="let item of data.details.services"   [ngClass]="{ newStyle: data.details.otherStyle }">
         <!-- Link card (details enabled) -->
+
+        <!-- Our Services -->
         <a
           *ngIf="data.details.isDetails"
           [href]="getDetailsUrl(item)"
@@ -38,7 +40,11 @@
           </div>
         </a>
 
+
+
+
         <!-- Static card (no details link) -->
+         <!-- E-GUIDANCE & SERIVCE PROVIDED -->
         <div *ngIf="!data.details.isDetails" class="service-card">
           <div class="service-img-wrapper">
             <img
@@ -49,11 +55,14 @@
               loading="lazy"
             />
           </div>
+          
           <div class="service-body" [ngClass]="{ 'with-border': item.withBorder }">
             <div class="service-title">{{ item.titleTr }}</div>
             <div class="service-summary" [innerHTML]="item.summary"></div>
           </div>
         </div>
+
+        
       </div>
     </div>
   </div>

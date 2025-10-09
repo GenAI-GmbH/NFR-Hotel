@@ -17,7 +17,7 @@
       *ngFor="let blog of blogs"
       class="blog-card"
     >
-      <div class="blog-image" *ngIf="blog.coverImage">
+      <div class="blog-image" *ngIf="blog.imageUrl">
         <img [src]="getImgUrl(blog)" [alt]="blog.title" />
       </div>
 
@@ -35,7 +35,7 @@
           <span class="ago">{{ blog.createdAt | timeAgo }}</span>
         </p>
 
-        <p>{{ excerpt(blog.content, 160) }}</p>
+        <p>{{ excerpt(blog.description, 160) }}</p>
         <!-- <a [routerLink]="getDetailsUrl(blog)" class="read-more">
           {{ data?.readMoreText || 'Read More' }}
         </a> -->

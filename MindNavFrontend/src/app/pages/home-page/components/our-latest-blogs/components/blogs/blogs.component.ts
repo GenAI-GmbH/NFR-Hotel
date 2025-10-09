@@ -62,7 +62,7 @@ export class BlogsComponent {
 
 
   getImgUrl(blog: Blog): string {
-    const src = blog?.coverImage || '';
+    const src = blog?.imageUrl || '';
     if (!src) return '';
 
     // Already absolute? leave it.
