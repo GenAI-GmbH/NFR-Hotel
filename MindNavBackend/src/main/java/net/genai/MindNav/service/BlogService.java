@@ -30,11 +30,11 @@ import java.time.LocalDateTime;
 public class BlogService {
 
     @Autowired
-    private BlogRepository blogTranslationRepository;
+    private BlogRepository blogRepository;
     @Autowired
     private MetaRepository metaRepository;
     @Autowired
-    private BlogContainerRepository blogRepository;
+    private BlogContainerRepository blogContainerRepository;
 
 
     private final String BASE_DIR = "assets/blogImagesandVideos/";
@@ -43,12 +43,14 @@ public class BlogService {
 
     public Blog addblog(BlogRequest request, MultipartFile image, MultipartFile video) {
         try {
+            // 1) Meta (flat strings)
             Meta meta = new Meta();
             meta.setTitle(request.getMetaTitle());
             meta.setDescription(request.getMetaDescription());
             meta.setKeywords(request.getMetaKeywords());
             metaRepository.save(meta);
 
+            // 2) Blog
             Blog blog = new Blog();
             blog.setTitle(request.getTitle());
             blog.setLanguage(request.getLanguage());
@@ -59,23 +61,38 @@ public class BlogService {
             blog.setVideoUrl(saveFile(video, "videos"));
             blog.setMeta(meta);
 
-            // status: default to DRAFT if null
             BlogStatus incoming = request.getBlogStatus() != null ? request.getBlogStatus() : BlogStatus.DRAFT;
             blog.setBlogStatus(incoming);
-
-            // first publish timestamp on create
             if (incoming == BlogStatus.PUBLISHED && blog.getPublishedAt() == null) {
                 blog.setPublishedAt(LocalDateTime.now());
             }
 
-            return blogTranslationRepository.save(blog);
+            // 3) Container linking
+            BlogContainer container;
+            if (request.getBlogContainerId() != null) {
+                container = blogContainerRepository.findById(request.getBlogContainerId())
+                        .orElseThrow(() -> new IllegalArgumentException("BlogContainer not found: " + request.getBlogContainerId()));
+            } else {
+                container = new BlogContainer();
+                blogContainerRepository.save(container);
+            }
+
+            // set owning side
+            blog.setblog(container);
+
+            // keep inverse side consistent (if you use it in-memory)
+            if (container.getblogTranslations() != null) {
+                container.getblogTranslations().add(blog);
+            }
+
+            return blogRepository.save(blog);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }
 
     public Blog updateblog(UUID blogId, BlogRequest request, MultipartFile image, MultipartFile video) {
-        Blog blog = blogTranslationRepository.findById(blogId)
+        Blog blog = blogRepository.findById(blogId)
                 .orElseThrow(() -> new BlogNotFoundException(blogId));
 
         try {
@@ -85,15 +102,11 @@ public class BlogService {
             blog.setHtmlContent(request.getHtmlContent());
             blog.setCategory(request.getCategory());
 
-            // handle status change & first publish
             if (request.getBlogStatus() != null) {
                 BlogStatus old = blog.getBlogStatus();
                 BlogStatus incoming = request.getBlogStatus();
                 blog.setBlogStatus(incoming);
-
-                if (incoming == BlogStatus.PUBLISHED
-                        && (old != BlogStatus.PUBLISHED)
-                        && blog.getPublishedAt() == null) {
+                if (incoming == BlogStatus.PUBLISHED && old != BlogStatus.PUBLISHED && blog.getPublishedAt() == null) {
                     blog.setPublishedAt(LocalDateTime.now());
                 }
             }
@@ -102,80 +115,106 @@ public class BlogService {
                 deleteFile(blog.getImageUrl());
                 blog.setImageUrl(saveFile(image, "images"));
             }
-
             if (video != null && !video.isEmpty()) {
-                deleteFile(blog.getVideoUrl()); // FIX: delete old video
+                deleteFile(blog.getVideoUrl());
                 blog.setVideoUrl(saveFile(video, "videos"));
             }
 
+            // upsert meta
             Meta meta = blog.getMeta();
-            if (meta != null) {
-                meta.setTitle(request.getMetaTitle());
-                meta.setDescription(request.getMetaDescription());
-                meta.setKeywords(request.getMetaKeywords());
-                metaRepository.save(meta);
+            if (meta == null) {
+                meta = new Meta();
+                blog.setMeta(meta);
+            }
+            meta.setTitle(request.getMetaTitle());
+            meta.setDescription(request.getMetaDescription());
+            meta.setKeywords(request.getMetaKeywords());
+            metaRepository.save(meta);
+
+            // (optional) re-link container if provided
+            if (request.getBlogContainerId() != null) {
+                BlogContainer current = blog.getblog();
+                UUID targetId = request.getBlogContainerId();
+                if (current == null || !current.getblogContainerId().equals(targetId)) {
+                    BlogContainer target = blogContainerRepository.findById(targetId)
+                            .orElseThrow(() -> new IllegalArgumentException("BlogContainer not found: " + targetId));
+
+                    // update inverse collection if you maintain it
+                    if (current != null && current.getblogTranslations() != null) {
+                        current.getblogTranslations().remove(blog);
+                    }
+                    blog.setblog(target);
+                    if (target.getblogTranslations() != null) {
+                        target.getblogTranslations().add(blog);
+                    }
+                }
             }
 
-            return blogTranslationRepository.save(blog);
+            return blogRepository.save(blog);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }
 
     public List<Blog> getBlogsByStatusAndLanguage(BlogStatus blogStatus, String language){
-        return blogTranslationRepository.findByBlogStatusAndLanguageIgnoreCase(blogStatus, language);
+        return blogRepository.findByBlogStatusAndLanguageIgnoreCase(blogStatus, language);
     }
 
 
     public Blog getblog(UUID blogId) {
-        return blogTranslationRepository.findById(blogId)
+        return blogRepository.findById(blogId)
                 .orElseThrow(() -> new BlogNotFoundException(blogId));
     }
 
     public Blog getblogWithView(UUID blogId){
         Blog blog = getblog(blogId);
         blog.incrementViews();
-        return blogTranslationRepository.save(blog);
+        return blogRepository.save(blog);
     }
 
     public List<Blog> getAllblogs(){
-        return blogTranslationRepository.findAll();
+        return blogRepository.findAll();
     }
 
     public Blog uploadImage(UUID blogId, MultipartFile image){
-        Blog blog = blogTranslationRepository.findById(blogId)
+        Blog blog = blogRepository.findById(blogId)
                 .orElseThrow(() -> new BlogNotFoundException(blogId));
         if (!image.isEmpty()) {
             deleteFile(blog.getImageUrl());
             blog.setImageUrl(saveFile(image, "images"));
         }
-        return blogTranslationRepository.save(blog);
+        return blogRepository.save(blog);
     }
 
     public Blog uploadVideo(UUID blogId, MultipartFile video){
-        Blog blog = blogTranslationRepository.findById(blogId)
+        Blog blog = blogRepository.findById(blogId)
                 .orElseThrow(() -> new BlogNotFoundException(blogId));
         if (!video.isEmpty()) {
             deleteFile(blog.getImageUrl());
             blog.setVideoUrl(saveFile(video, "videos"));
         }
-        return blogTranslationRepository.save(blog);
+        return blogRepository.save(blog);
     }
 
     public void deleteblog(UUID blogId) {
         Blog blog = getblog(blogId);
-        BlogContainer blogContainer = blog.getblog();
+        BlogContainer container = blog.getblog();
         try {
             deleteFile(blog.getVideoUrl());
             deleteFile(blog.getImageUrl());
-            blogTranslationRepository.delete(blog);
-            if(blogContainer.getblogTranslations().isEmpty()){
-                blogRepository.delete(blogContainer);
+            blogRepository.delete(blog);
+
+            if (container != null) {
+                List<Blog> list = container.getblogTranslations();
+                if (list == null || list.isEmpty()) {
+                    blogContainerRepository.delete(container);
+                }
             }
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }
+
 
     private String saveFile(MultipartFile file, String folder) {
         if (file == null || file.isEmpty()) return null;

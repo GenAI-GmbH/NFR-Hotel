@@ -2,7 +2,6 @@
   <div class="max-w-10xl w-full bg-white rounded-2xl shadow-md shadow-gray-300 p-6" style="background-color: rgba(237, 244, 248, 1);">
     <div class="flex justify-between items-center mb-6">
       <h2 class="text-2xl font-bold text-gray-800">Edit Post (All Languages)</h2>
-      <span class="text-xs text-gray-600">Container: <code>{{ containerId }}</code></span>
     </div>
 
     <!-- Language Selection (Add/Activate/Remove) -->
@@ -307,7 +306,7 @@
                (click)="imageFileInput.click()">
             <input type="file" #imageFileInput (change)="onFileSelected($event, 'image')" accept="image/*" class="hidden" />
             <ng-container *ngIf="imagePreview; else addImagePrompt">
-              <img [src]="imagePreview" class="absolute inset-0 w-full h-full object-cover rounded-xl" />
+              <img [src]="imageSrc" class="absolute inset-0 w-full h-full object-cover rounded-xl" />
             </ng-container>
             <ng-template #addImagePrompt>
               <span class="text-gray-500 text-sm font-medium">Click to add featured image</span>

@@ -22,4 +22,8 @@ select::placeholder {
   opacity: 1; /* Safari/iOS */
 }
 
+form div quill-editor, form div textarea{
+  background-color: #fff;
+}
+
 

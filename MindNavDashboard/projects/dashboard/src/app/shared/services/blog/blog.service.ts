@@ -166,14 +166,10 @@ export class BlogService {
       htmlContent: payload.htmlContent,
       category: payload.category,
       blogStatus: payload.blogStatus,
-      meta: {
-        title: payload.metaTitle ?? '',
-        description: payload.metaDescription ?? '',
-        keywords: payload.metaKeywords ?? ''
-      },
-      blog: {
-        blogContainerId: payload.blogContainerId ?? null   // <-- important for “add new language” inside existing container
-      }
+      metaTitle: payload.metaTitle,
+      metaDescription: payload.metaDescription,
+      metaKeywords: payload.metaKeywords,
+      blogContainerId: payload.blogContainerId ?? null
     } as unknown as BlogRequest;
   }
 

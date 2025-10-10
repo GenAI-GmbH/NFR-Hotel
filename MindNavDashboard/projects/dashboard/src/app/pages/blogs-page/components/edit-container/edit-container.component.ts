@@ -7,6 +7,8 @@ import { finalize, forkJoin, of, switchMap } from 'rxjs';
 import { BlogService } from '../../../../shared/services/blog/blog.service';
 import { BlogContainer } from '../../../../models/blogContainer';
 import { QuillModule } from 'ngx-quill';
+import { environment } from '../../../../envoirments';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 type Lang = 'EN' | 'AR' | 'FR';
 type BlogStatus = 'PUBLISHED' | 'DRAFT';
@@ -27,6 +29,7 @@ type BlogFormModel = {
   selector: 'app-edit-container',
   imports: [CommonModule, FormsModule, QuillModule],
   templateUrl: './edit-container.component.html', // reuse the HTML you already pasted
+  styleUrl: './edit-container.component.css'
 })
 export class EditContainerComponent implements OnInit {
 
@@ -54,7 +57,8 @@ export class EditContainerComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private blogService: BlogService
+    private blogService: BlogService,
+    private sanitizer: DomSanitizer,
   ) {}
 
 
@@ -92,6 +96,12 @@ export class EditContainerComponent implements OnInit {
       });
   }
 
+  private pickMediaUrl(list: any[], key: 'imageUrl' | 'videoUrl'): string | null {
+    const found = list.find(t => !!t?.[key]);
+    return found?.[key] ?? null;
+  }
+
+
   private mapContainerToForm(container: BlogContainer): void {
     const translations = (container as any).blogTranslations ?? [];
     const get = (lang: Lang) => translations.find((t: any) => (t.language || '').toUpperCase() === lang);
@@ -100,27 +110,21 @@ export class EditContainerComponent implements OnInit {
     const tAR = get('AR');
     const tFR = get('FR');
 
-    // enable only existing languages at start
     if (tEN) this.enabledLanguages.add('EN');
     if (tAR) this.enabledLanguages.add('AR');
     if (tFR) this.enabledLanguages.add('FR');
-    if (this.enabledLanguages.size === 0) {
-      // edge case: container with no translations? allow user to start with EN
-      this.enabledLanguages.add('EN');
-    }
+    if (this.enabledLanguages.size === 0) this.enabledLanguages.add('EN');
 
-    // map to form models
     if (tEN) this.blogEN = this.mapTToModel(tEN);
     if (tAR) this.blogAR = this.mapTToModel(tAR);
     if (tFR) this.blogFR = this.mapTToModel(tFR);
 
-    // default active tab
     this.activeLanguage = (this.enabledLanguages.has('EN') ? 'EN'
                         : this.enabledLanguages.has('AR') ? 'AR' : 'FR');
 
-    // media previews (if you keep URLs on container level, set them here)
-    // this.imagePreview = (container as any).imageUrl ?? null;
-    // this.videoPreview = (container as any).videoUrl ?? null;
+    // 👇 set shared media previews from any translation that has them
+    this.imagePreview = this.pickMediaUrl(translations, 'imageUrl');
+    this.videoPreview = this.pickMediaUrl(translations, 'videoUrl');
   }
 
   private mapTToModel(t: any): BlogFormModel {
@@ -218,6 +222,24 @@ export class EditContainerComponent implements OnInit {
         },
         error: (err) => console.error('Failed to save container translations', err),
       });
+  }
+
+  get imageSrc(): string | null {
+    if (!this.imagePreview) return null;
+    // If already absolute (blob:, http:, https:), return as-is
+    if (/^(blob:|https?:)/i.test(this.imagePreview)) return this.imagePreview;
+    // Otherwise, prefix your API base
+    console.log(this.imagePreview);
+    return `${environment.apiUrl}/${this.imagePreview}`; // e.g. http://localhost:5010/...
+  }
+
+
+    get videoSrc(): SafeResourceUrl | null {
+    if (!this.videoPreview) return null;
+    const raw = /^(blob:|https?:)/i.test(this.videoPreview)
+      ? this.videoPreview
+      : `${environment.apiUrl}/${this.videoPreview}`;
+    return this.sanitizer.bypassSecurityTrustResourceUrl(raw);
   }
 
   // optional

@@ -20,6 +20,7 @@ public class BlogRequest {
 
     private BlogStatus blogStatus;
 
+    private UUID blogContainerId;
 
 
     // 👇 NEW
@@ -105,4 +106,9 @@ public class BlogRequest {
         return title;
     }
     public BlogStatus getBlogStatus() { return blogStatus; }
+
+
+    public UUID getBlogContainerId() { return blogContainerId; }
+    public void setBlogContainerId(UUID blogContainerId) { this.blogContainerId = blogContainerId; }
+
 }
