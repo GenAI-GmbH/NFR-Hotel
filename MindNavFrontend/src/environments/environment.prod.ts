@@ -4,13 +4,13 @@ export const environment = {
 
   //projectName: 'genai-institute',
   //projectName: 'h2o-solutions',
-  projectName: 'genai-agency',
+  // projectName: 'genai-agency',
   //projectName: 'Al-Bershama',
   //projectName: 'template',
   // projectName: 'mou',
   //projectName: 'Easy',
   //projectName: 'crown',
-  //projectName: 'mind-navigation',
+  projectName: 'mind-navigation',
   //projectName: 'awel-elganob',
   //projectName: 'Moda-Tex',
 

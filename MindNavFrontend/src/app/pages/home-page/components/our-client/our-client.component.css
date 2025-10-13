@@ -40,18 +40,6 @@
   border-radius: 50%;
 }
 /* Indicators as “inverted cylinders” */
-::ng-deep .clients-carousel .p-carousel-indicator > button.p-link::before {
-  content: "";
-  display: block;
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--carousel-accent); /* already rgba(96, 45, 133, 1) */
-  box-shadow: inset 0 0 0 2px var(--carousel-accent-35),
-              inset 0 6px 8px rgba(255, 255, 255, .35);
-  transition: width .25s ease, background .25s ease, box-shadow .25s ease, opacity .25s ease;
-  opacity: .9;
-}
 
 /* Highlighted indicator (active capsule) */
 ::ng-deep .clients-carousel .p-carousel-indicator.p-highlight > button.p-link::before {
@@ -69,8 +57,8 @@
 /* Logo sizing = big and centered */
 .client-logo {
   width: 100%;
-  max-width: 80px;
-  height: 80px;
+  max-width: 90px;
+  height: 90px;
   object-fit: contain;
   margin: auto;
 }
