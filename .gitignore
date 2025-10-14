@@ -56,7 +56,8 @@ MindNavFrontend/sitemap.xml
 MindNavFrontend/16.2.16/
 
 MindNavFrontend/node_modules/
-complex-website-dashboard/node_modules/
+MindNavDashboard2/node_modules/
+MindNavDashboard1/node_modules/
 
 MindNavFrontend/.angular/
 complex-website-dashboard/.angular/

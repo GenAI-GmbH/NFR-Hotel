@@ -1,40 +1,40 @@
 {
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
-  "newProjectRoot": "projects",
+  "newProjectRoot": "",
   "projects": {
     "dashboard": {
       "projectType": "application",
       "schematics": {},
-      "root": "projects/dashboard",
-      "sourceRoot": "projects/dashboard/src",
+      "root": "",
+      "sourceRoot": "src",
       "prefix": "app",
       "architect": {
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
             "outputPath": "dist/MindNavDashboard",
-            "index": "projects/dashboard/src/index.html",
-            "browser": "projects/dashboard/src/main.ts",
+            "index": "src/index.html",
+            "browser": "src/main.ts",
             "polyfills": [
               "zone.js"
             ],
-            "tsConfig": "projects/dashboard/tsconfig.app.json",
+            "tsConfig": "tsconfig.app.json",
             "assets": [
               {
                 "glob": "**/*",
-                "input": "projects/dashboard/public"
+                "input": "public"
               }
             ],
             "styles": [
-              "projects/dashboard/src/styles.css",
+              "src/styles.css",
               "node_modules/quill/dist/quill.snow.css"
             ],
             "scripts": [],
-            "server": "projects/dashboard/src/main.server.ts",
+            "server": "src/main.server.ts",
             "prerender": true,
             "ssr": {
-              "entry": "projects/dashboard/src/server.ts"
+              "entry": "src/server.ts"
             }
           },
           "configurations": {
@@ -131,15 +131,15 @@
               "zone.js",
               "zone.js/testing"
             ],
-            "tsConfig": "projects/dashboard/tsconfig.spec.json",
+            "tsConfig": "tsconfig.spec.json",
             "assets": [
               {
                 "glob": "**/*",
-                "input": "projects/dashboard/public"
+                "input": "public"
               }
             ],
             "styles": [
-              "projects/dashboard/src/styles.css"
+              "src/styles.css"
             ],
             "scripts": []
           }
