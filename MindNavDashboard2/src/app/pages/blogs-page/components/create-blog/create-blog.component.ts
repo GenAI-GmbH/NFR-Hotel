@@ -2,12 +2,9 @@ import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import Swal from 'sweetalert2';
-import { isBlogEmpty, sanitizeBlog, validateBlog } from '../../../../shared/validators/blog';
+import { sanitizeBlog, validateBlog } from '../../../../shared/validators/blog';
 import { BlogRequest } from '../../../../models/blogRequest';
 import { BlogService } from '../../../../shared/services/blog/blog.service';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { QuillModule } from 'ngx-quill';              // ✅ for <quill-editor>
 import { Blog } from '../../../../models/blog';
 
 type Lang = 'EN' | 'AR' | 'FR';
@@ -34,7 +31,6 @@ export class CreateBlogComponent {
   editing = false;
   editingBlogId: string | null = null;
 
-  public isSubmitting = false;   // ✅ guard
 
 
   blogEN: BlogRequest = {
@@ -195,88 +191,86 @@ startEdit(blog: Blog) {
   
 }
 
-  private hasMeaningfulContent(b: BlogRequest) {
-    return !!(b.title?.trim() || b.htmlContent?.trim());
-  }
+
 
 
   async submit(status: BlogStatus) {
-    if (this.isSubmitting) return;     // ✅ prevent double fire
-    this.isSubmitting = true;
-    try {
-      // sanitize
-      this.blogEN = sanitizeBlog(this.blogEN);
-      this.blogAR = sanitizeBlog(this.blogAR);
-      this.blogFR = sanitizeBlog(this.blogFR);
+    // sanitize
+    this.blogEN = sanitizeBlog(this.blogEN);
+    this.blogAR = sanitizeBlog(this.blogAR);
+    this.blogFR = sanitizeBlog(this.blogFR);
 
-      if (this.editing) {
-        const model = this.getActiveModel();
-        model.blogStatus = status;
+    if (this.editing) {
+      // EDIT: only update the active language blog (the one user is editing)
+      const model = this.getActiveModel();
+      const blogId = this.editingBlogId!;
+      model.blogStatus = status;
 
-        // validate edited language only
-        const errors = validateBlog(model, model.language as any);
-        if (errors.length) {
-          await Swal.fire({
-            title: 'Validation Errors',
-            html: `<strong>${model.language}:</strong><ul>${errors.map(e=>`<li>${e}</li>`).join('')}</ul>`,
-            icon: 'error'
-          });
-          return;
-        }
+      const errors = validateBlog(model, model.language as any);
+      const errorMessages: string[] = [];
 
+      if (errors.length) {
+        errorMessages.push(`<strong>${model.language}:</strong><ul>${errors.map(e => `<li>${e}</li>`).join('')}</ul>`);
+      }
+
+      // In edit mode, keep existing image/video if no new file chosen
+      if (errorMessages.length) {
+        Swal.fire({ title: 'Validation Errors', html: errorMessages.join('<hr/>'), icon: 'error' });
+        return;
+      }
+
+      try {
         await firstValueFrom(
-          this.blogService.updateBlog$(
-            this.editingBlogId!,
-            model,
-            this.imageFile ?? undefined,
-            this.videoFile ?? undefined
-          )
+          this.blogService.updateBlog$(blogId, model, this.imageFile ?? undefined, this.videoFile ?? undefined)
         );
-
-        await Swal.fire({
+        Swal.fire({
           title: status === 'PUBLISHED' ? 'Updated & Published!' : 'Updated as Draft!',
           text: `Blog ${status === 'PUBLISHED' ? 'published' : 'saved as draft'} successfully.`,
           icon: 'success'
         });
+
+        // refresh list
         this.blogService.getAllBlogs();
-        return;
+        // scroll back to list or keep here; up to you
+      } catch (err) {
+        Swal.fire({ title: 'Error', text: 'Failed to update blog. Please try again.', icon: 'error' });
       }
+      return;
+    }
 
-      // CREATE flow
-      const candidates: Array<{ blog: BlogRequest; lang: Lang }> = [];
-      if (this.enabledLanguages.has('EN')) candidates.push({ blog: this.blogEN, lang: 'EN' });
-      if (this.enabledLanguages.has('AR')) candidates.push({ blog: this.blogAR, lang: 'AR' });
-      if (this.enabledLanguages.has('FR')) candidates.push({ blog: this.blogFR, lang: 'FR' });
+    // CREATE: your existing multi-language creation flow
+    // (unchanged except we use current code)
+    const candidates: Array<{ blog: BlogRequest; lang: Lang }> = [];
+    if (this.enabledLanguages.has('EN')) candidates.push({ blog: this.blogEN, lang: 'EN' });
+    if (this.enabledLanguages.has('AR')) candidates.push({ blog: this.blogAR, lang: 'AR' });
+    if (this.enabledLanguages.has('FR')) candidates.push({ blog: this.blogFR, lang: 'FR' });
 
-      // ✅ filter out empty candidates to avoid “empty draft”
-      const nonEmpty = candidates.filter(({ blog }) => this.hasMeaningfulContent(blog));
+    if (candidates.length === 0) {
+      Swal.fire({ title: 'Nothing to submit', text: 'Please enable at least one language.', icon: 'info' });
+      return;
+    }
 
-      if (nonEmpty.length === 0) {
-        await Swal.fire({ title: 'Nothing to submit', text: 'Please fill at least a title or content.', icon: 'info' });
-        return;
+    const errorMessages: string[] = [];
+    for (const { blog, lang } of candidates) {
+      const errors = validateBlog(blog, lang);
+      if (errors.length) {
+        errorMessages.push(`<strong>${lang}:</strong><ul>${errors.map(e => `<li>${e}</li>`).join('')}</ul>`);
       }
+    }
 
-      const errorMessages: string[] = [];
-      for (const { blog, lang } of nonEmpty) {
-        blog.blogStatus = status;                        // ensure status is set
-        const errors = validateBlog(blog, lang);
-        if (errors.length) {
-          errorMessages.push(`<strong>${lang}:</strong><ul>${errors.map(e=>`<li>${e}</li>`).join('')}</ul>`);
-        }
-      }
+    if (!this.imageFile) {
+      errorMessages.push(`<strong>Media:</strong><ul><li>Featured image is required.</li></ul>`);
+    }
 
-      if (!this.imageFile) {
-        errorMessages.push(`<strong>Media:</strong><ul><li>Featured image is required.</li></ul>`);
-      }
+    if (errorMessages.length) {
+      Swal.fire({ title: 'Validation Errors', html: errorMessages.join('<hr/>'), icon: 'error' });
+      return;
+    }
 
-      if (errorMessages.length) {
-        await Swal.fire({ title: 'Validation Errors', html: errorMessages.join('<hr/>'), icon: 'error' });
-        return;
-      }
-
+    try {
       const blogIds: string[] = [];
-      // sequential or parallel is fine; keeping sequential for clearer logs
-      for (const { blog } of nonEmpty) {
+      for (const { blog } of candidates) {
+        blog.blogStatus = status;
         const created = await firstValueFrom(
           this.blogService.createBlog(blog, this.imageFile ?? undefined, this.videoFile ?? undefined)
         );
@@ -285,7 +279,7 @@ startEdit(blog: Blog) {
 
       if (blogIds.length > 0) {
         await firstValueFrom(this.blogService.linkBlogContainer(blogIds));
-        await Swal.fire({
+        Swal.fire({
           title: status === 'PUBLISHED' ? 'Published!' : 'Saved as Draft!',
           text: `Blogs ${status === 'PUBLISHED' ? 'published' : 'saved as draft'} successfully.`,
           icon: 'success'
@@ -294,13 +288,13 @@ startEdit(blog: Blog) {
         this.router.navigate(['/blogs']);
       }
     } catch (err) {
-      await Swal.fire({ title: 'Error', text: 'Failed to submit blog(s). Please try again.', icon: 'error' });
-    } finally {
-      this.isSubmitting = false;  // ✅ release guard
+      Swal.fire({ title: 'Error', text: 'Failed to create blogs. Please try again.', icon: 'error' });
     }
   }
 
-  submitDraft()     { return this.submit('DRAFT'); }
+
+  /** convenience wrappers for the buttons */
+  submitDraft() { return this.submit('DRAFT'); }
   submitPublished() { return this.submit('PUBLISHED'); }
 
   
