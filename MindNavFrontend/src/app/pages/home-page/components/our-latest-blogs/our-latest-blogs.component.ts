@@ -21,6 +21,8 @@ export class OurLatestBlogsComponent {
   visibleCount = 3;
   expanded = false;
 
+  seeMoreThreshold = 3;
+
   constructor(private blogService: BlogService) {}
   
 
@@ -102,7 +104,7 @@ export class OurLatestBlogsComponent {
 
   toggleMore(): void {
     this.expanded = !this.expanded;
-    this.visibleCount = this.expanded ? this.blogs.length : 3;
+    this.visibleCount = this.expanded ? this.blogs.length : this.seeMoreThreshold;
   }
 
   trackById = (_: number, b: Blog) => b.blogId;

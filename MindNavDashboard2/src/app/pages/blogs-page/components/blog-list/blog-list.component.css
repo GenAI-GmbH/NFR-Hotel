@@ -1,0 +1,29 @@
+.scroll-hidden::-webkit-scrollbar {
+  display: none;
+}
+.scroll-hidden {
+  -ms-overflow-style: none; /* IE و Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+div select{
+  padding: 10px;
+  width: fit-content;
+
+  /* hide native arrow and add our own */
+  appearance: none;            /* Chrome/Safari */
+  -moz-appearance: none;       /* Firefox */
+  -ms-appearance: none;        /* old Edge */
+
+  /* room for the arrow + extra gap to the right */
+  padding-right: 2.75rem;
+
+  /* custom arrow as background + gap after arrow (right 12px here) */
+  background:
+    url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="%236b7280" viewBox="0 0 20 20"><path d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 10.94l3.71-3.71a.75.75 0 1 1 1.06 1.06l-4.24 4.24a.75.75 0 0 1-1.06 0L5.21 8.29a.75.75 0 0 1 .02-1.08z"/></svg>')
+    no-repeat right 12px center;
+  background-size: 20px 20px;
+}
+
+
+

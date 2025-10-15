@@ -1,0 +1,11 @@
+<div class="">
+  <div class="flex flex-wrap gap-4">
+    <button
+      *ngFor="let stat of stats(); trackBy: trackByKey"
+      [class]="getButtonClass(stat.active)"
+      (click)="onStatClick(stat.key)"
+    >
+      <span class="font-medium">{{ stat.label }}</span>
+    </button>
+  </div>
+</div>

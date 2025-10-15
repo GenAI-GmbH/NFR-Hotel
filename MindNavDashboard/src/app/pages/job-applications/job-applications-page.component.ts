@@ -11,12 +11,6 @@ import { EnrollerService } from './services/job-application.service';
 
 @Component({
   selector: 'app-job-applications-page',
-  imports: [
-    ApplicationsStatsComponent,
-    ApplicationsFiltersComponent,
-    ApplicationsTableComponent,
-    FormsModule
-  ],
   templateUrl: './job-applications-page.component.html',
   styleUrl: './job-applications-page.component.css'
 })

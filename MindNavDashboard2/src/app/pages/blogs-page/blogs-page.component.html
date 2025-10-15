@@ -1,0 +1,40 @@
+<section>
+  <!-- Main Content -->
+  <div class="flex-1 bg-gray-50">
+    <!-- Content -->
+    <main class="p-6 space-y-8">
+      <h1 class="text-3xl text-[#121417] font-bold">Blogs</h1>
+      <div class="flex justify-between items-center">
+        <h2 class="text-2xl font-bold text-[#0D141C] mb-5">Manage Blog Posts</h2>
+        <button 
+          class="button bg-yellow-500 text-white px-6 py-2 rounded-full mb-5
+                cursor-pointer hover:bg-yellow-600 hover:shadow-lg transition-all duration-200"
+          (click)="scrollToForm()">
+          Add new post
+        </button>
+
+      </div>
+
+    <app-blog-list
+    (edit)="onEdit($event)"
+    (editContainer)="onEditContainer($event)"
+  ></app-blog-list>
+
+  <div #createHost></div>
+
+  <app-create-blog
+    *ngIf="mode === 'create' || mode === 'editSingle'"
+    #createCmp
+  ></app-create-blog>
+
+  <app-edit-container
+    *ngIf="mode === 'editContainer'"
+    [containerId]="editingContainerId!"
+    (saved)="onEditContainerSaved()"
+    #editContainerCmp
+  ></app-edit-container>
+
+
+    </main>
+  </div>
+</section>
