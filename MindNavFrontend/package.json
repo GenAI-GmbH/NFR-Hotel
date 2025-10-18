@@ -9,10 +9,10 @@
     "test": "ng test",
     "scully": "npx scully --project MindNavFrontend --scanRoutes",
     "lint": "eslint \"src/**/*.ts\" --format stylish",
-    "build:ssr": "ng build --configuration production && ng run MindNavFrontend:server",
-    "dev:ssr": "ng run MindNavFrontend:serve-ssr",
+    "build:ssr": "npx ng build MindNavFrontend --configuration production && npx ng run MindNavFrontend:server:production",
+    "dev:ssr": "npx ng run MindNavFrontend:serve-ssr",
     "serve:ssr": "node dist/MindNavFrontend/server/main.js",
-    "prerender": "ng run MindNavFrontend:prerender"
+    "prerender": "npx ng run MindNavFrontend:prerender:production"
   },
   "private": true,
   "dependencies": {

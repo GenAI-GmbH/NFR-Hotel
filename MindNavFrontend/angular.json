@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "angular-template": {
+    "MindNavFrontend": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -126,10 +126,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "angular-template:build:production"
+              "browserTarget": "MindNavFrontend:build:production"
             },
             "development": {
-              "browserTarget": "angular-template:build:development"
+              "browserTarget": "MindNavFrontend:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -137,7 +137,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "angular-template:build"
+            "browserTarget": "MindNavFrontend:build"
           }
         },
         "test": {
@@ -189,12 +189,12 @@
           "builder": "@nguniversal/builders:ssr-dev-server",
           "configurations": {
             "development": {
-              "browserTarget": "angular-template:build:development",
-              "serverTarget": "angular-template:server:development"
+              "browserTarget": "MindNavFrontend:build:development",
+              "serverTarget": "MindNavFrontend:server:development"
             },
             "production": {
-              "browserTarget": "angular-template:build:production",
-              "serverTarget": "angular-template:server:production"
+              "browserTarget": "MindNavFrontend:build:production",
+              "serverTarget": "MindNavFrontend:server:production"
             }
           },
           "defaultConfiguration": "development"
@@ -208,12 +208,12 @@
           },
           "configurations": {
             "production": {
-              "browserTarget": "angular-template:build:production",
-              "serverTarget": "angular-template:server:production"
+              "browserTarget": "MindNavFrontend:build:production",
+              "serverTarget": "MindNavFrontend:server:production"
             },
             "development": {
-              "browserTarget": "angular-template:build:development",
-              "serverTarget": "angular-template:server:development"
+              "browserTarget": "MindNavFrontend:build:development",
+              "serverTarget": "MindNavFrontend:server:development"
             }
           },
           "defaultConfiguration": "production"
