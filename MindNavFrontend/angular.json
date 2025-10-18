@@ -161,7 +161,7 @@
         "server": {
           "builder": "@angular-devkit/build-angular:server",
           "options": {
-            "outputPath": "dist/complex-website-frontend/server",
+            "outputPath": "dist/MindNavFrontend/server",
             "main": "server.ts",
             "tsConfig": "tsconfig.server.json"
           },
