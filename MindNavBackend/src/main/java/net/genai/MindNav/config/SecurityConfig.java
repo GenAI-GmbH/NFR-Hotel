@@ -12,18 +12,19 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import java.util.Arrays;
 import java.util.List;
+
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
 
     @Value("${app.cors.allowed-origins}")
-    private String allowedOrigins; // e.g. "https://dashboard.mind-nav.com,https://mind-nav.com"
+    private String allowedOrigins;
 
     @Bean
     SecurityFilterChain security(HttpSecurity http) throws Exception {
         http
-                .cors(c -> {})                 // <-- enable CORS using the bean below
-                .csrf(csrf -> csrf.disable()); // as needed for APIs
+                .cors(c -> c.configurationSource(corsConfigurationSource()))
+                .csrf(csrf -> csrf.disable());
         return http.build();
     }
 

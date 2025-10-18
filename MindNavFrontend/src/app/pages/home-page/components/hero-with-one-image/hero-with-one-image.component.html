@@ -19,7 +19,7 @@
   <!-- Main image container with advanced effects -->
   <div class="image-container">
     <!-- Desktop Image with effects -->
-    <div class="image-wrapper desktop-image" [ngClass]="{ 'd-none d-lg-block': data?.imageSmallPath }">
+    <div class="image-wrapper desktop-image" [ngClass]="{ 'd-none d-lg-block': !!data.imageSmallPath }">
       <img
         class="hero-image"
         [src]="data.imageIconPath"
@@ -32,17 +32,19 @@
     </div>
     
     <!-- Mobile Image -->
-    <div class="image-wrapper mobile-image d-block d-lg-none" *ngIf="data?.imageSmallPath">
-      <img
-        class="hero-image"
-        [src]="data?.imageSmallPath"
-        [alt]="data.imageAlt"
-        (load)="onImageLoad('mobile')"
-        (error)="onImageError($event)"
-      />
-      <div class="image-overlay"></div>
-      <div class="glow-effect"></div>
-    </div>
+    <ng-container *ngIf="data as d">
+      <div class="image-wrapper mobile-image d-block d-lg-none" *ngIf="data?.imageSmallPath">
+        <img
+          class="hero-image"
+          [src]="d.imageSmallPath ?? '/assets/placeholder.jpg'"
+          [alt]="data.imageAlt"
+          (load)="onImageLoad('mobile')"
+          (error)="onImageError($event)"
+        />
+        <div class="image-overlay"></div>
+        <div class="glow-effect"></div>
+      </div>
+    </ng-container>
     
     <!-- Advanced loading animation -->
     <div class="loading-container" [class.hidden]="imageLoaded">

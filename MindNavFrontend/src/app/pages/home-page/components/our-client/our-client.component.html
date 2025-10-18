@@ -19,7 +19,7 @@
         [showNavigators]="false"
         [circular]="true"
         [page]="page"
-        (onPage)="onPageChange($event?.page || 0)"
+        (onPage)="onPageChange($event.page ?? 0)"
         [autoplayInterval]="autoplayMs"
         (mouseenter)="pauseAutoplay()"
         (mouseleave)="resumeAutoplay()"

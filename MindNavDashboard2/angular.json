@@ -113,6 +113,9 @@
             },
             "development": {
               "browserTarget": "complex-website-dashboard:build:development"
+            },
+            "live": {
+              "browserTarget": "complex-website-dashboard:build:live"
             }
           },
           "defaultConfiguration": "development"
