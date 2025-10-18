@@ -72,7 +72,7 @@ body {
   text-align: center;
   position: relative;
   text-transform: uppercase;
-  span {
+  & span {
     color: var(--secondary-color);
   }
   &::after {

@@ -39,7 +39,7 @@ h1 {
   list-style: none;
 
   padding-inline-start: 15px;
-  li {
+  & li {
     margin-bottom: 5px;
   }
   li:last-child {
