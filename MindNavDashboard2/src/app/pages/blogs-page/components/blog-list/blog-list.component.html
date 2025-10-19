@@ -15,7 +15,7 @@
         (ngModelChange)="searchText.set($event)"
         id="default-search"
         class="block w-full p-2 ps-10 text-sm text-gray-900 border border-[#CCCCCC] rounded-full bg-gray-50 focus:ring-blue-500 focus:border-blue-500"
-        placeholder="Search EN/AR/FR title"
+        placeholder="Search EN/AR title"
         required
       />
     </div>
@@ -61,7 +61,6 @@
           <tr class="text-[#0D141C] text-sm">
             <th class="p-3 font-medium">Title (EN)</th>
             <th class="p-3 font-medium">Title (AR)</th>
-            <th class="p-3 font-medium">Title (FR)</th>
             <th class="p-3 font-medium">Category</th>
             <th class="p-3 font-medium">Created At</th>
             <th class="p-3 font-medium">Updated At</th>
@@ -79,7 +78,6 @@
           >
             <td class="p-3">{{ row.titles.EN }}</td>
             <td class="p-3">{{ row.titles.AR }}</td>
-            <td class="p-3">{{ row.titles.FR }}</td>
             <td class="p-3">{{ row.category || '---' }}</td>
             <td class="p-3">{{ row.createdAt   | date:'yyyy-MM-dd' }}</td>
             <td class="p-3">{{ row.updatedDate | date:'yyyy-MM-dd' }}</td>

@@ -9,14 +9,21 @@ import { BlogRequest } from '../../../models/blogRequest';
 
 @Injectable({ providedIn: 'root' })
 export class BlogService {
+  forEach(arg0: (element: any) => void) {
+    throw new Error('Method not implemented.');
+  }
   private baseUrl = environment.apiUrl + '/mindnav/blogs';
 
   /** NEW: full list of containers for list pages */
   readonly containers = signal<BlogContainer[]>([]);
 
   /** (kept) Full list of blogs if other screens still use it */
-  readonly blogs = signal<Blog[]>([]);
   blogToEdit: WritableSignal<Blog | null> = signal<Blog | null>(null);
+
+
+  private _blogs = signal<Blog[] | null>(null);
+  public readonly blogs = this._blogs.asReadonly();   // <-- must exist
+  // ✅ expose a read-only signal for components
 
   constructor(private http: HttpClient) {}
 
@@ -32,6 +39,16 @@ export class BlogService {
   getAllBlogs$(): Observable<Blog[]> {
     return this.http.get<Blog[]>(`${this.baseUrl}/dashboard/blogs`);
   }
+
+getAllBlogs2(): void {
+  this.http.get<Blog[]>('/api/blogs').subscribe({
+    next: (list) => this._blogs.set(list),
+    error: (err) => {
+      console.error('getAllBlogs failed', err);
+      this._blogs.set([]);
+    }
+  });
+}
 
   getBlogById$(id: string): Observable<Blog> {
     return this.http.get<Blog>(`${this.baseUrl}/dashboard/blog/${id}`);
@@ -101,7 +118,7 @@ export class BlogService {
           metaKeywords:    (b as any).meta?.keywords ?? (b as any).metaKeywords ?? '',
           containerId: (b as any).blog?.blogContainerId ?? null,
         }));
-        this.blogs.set(normalized);
+        this._blogs.set(normalized);
       },
       error: (err) => console.error('getAllBlogs failed', err),
     });

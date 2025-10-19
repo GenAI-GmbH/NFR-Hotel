@@ -7,8 +7,12 @@ import { BlogRequest } from '../../../../models/blogRequest';
 import { BlogService } from '../../../../shared/services/blog/blog.service';
 import { Blog } from '../../../../models/blog';
 
-type Lang = 'EN' | 'AR' | 'FR';
+type Lang = 'EN' | 'AR';
 type BlogStatus = 'DRAFT' | 'PUBLISHED';
+
+function isBlogContentFilled(blog: BlogRequest): boolean {
+  return !!(blog.title?.trim() || blog.htmlContent?.trim());
+}
 
 
 @Component({
@@ -19,7 +23,7 @@ type BlogStatus = 'DRAFT' | 'PUBLISHED';
 
 
 export class CreateBlogComponent {
-  activeLanguage: 'EN' | 'AR' | 'FR' = 'EN';
+  activeLanguage: 'EN' | 'AR' = 'EN';
 
   // Shared media
   imageFile: File | null = null;
@@ -27,7 +31,7 @@ export class CreateBlogComponent {
   imagePreview: string | null = null;
   videoPreview: string | null = null;
 
-  enabledLanguages: Set<'EN' | 'AR' | 'FR'> = new Set(['EN']);
+  enabledLanguages: Set<'EN' | 'AR'> = new Set(['EN']);
   editing = false;
   editingBlogId: string | null = null;
 
@@ -53,16 +57,7 @@ export class CreateBlogComponent {
     metaDescription: '',
     metaKeywords: '',
   };
-  blogFR: BlogRequest = {
-    title: '',
-    description: '',
-    htmlContent: '',
-    category: '',
-    language: 'FR',
-    metaTitle: '',
-    metaDescription: '',
-    metaKeywords: '',
-  };
+
 
   constructor(private blogService: BlogService, private router: Router) {}
 
@@ -73,9 +68,6 @@ export class CreateBlogComponent {
       this.blogService.blogToEdit.set(null);  // ⬅️ important: clear the edit context
     }
   }
-
-
-
 
 
   // Media
@@ -106,16 +98,16 @@ export class CreateBlogComponent {
   }
 
 
-  setActiveLanguage(lang: 'EN' | 'AR' | 'FR') {
+  setActiveLanguage(lang: 'EN' | 'AR') {
     this.activeLanguage = lang;
   }
 
-  addLanguage(lang: 'EN' | 'AR' | 'FR') {
+  addLanguage(lang: 'EN' | 'AR') {
     this.enabledLanguages.add(lang);
     this.setActiveLanguage(lang);
   }
 
-  removeLanguage(lang: 'EN' | 'AR' | 'FR') {
+  removeLanguage(lang: 'EN' | 'AR') {
     if (this.enabledLanguages.size <= 1) {
       Swal.fire({ title: 'Warning', text: 'You must have at least one language enabled.', icon: 'warning' });
       return;
@@ -135,25 +127,22 @@ export class CreateBlogComponent {
 
     if (lang === 'EN') reset(this.blogEN);
     else if (lang === 'AR') reset(this.blogAR);
-    else if (lang === 'FR') reset(this.blogFR);
 
+    
     if (this.activeLanguage === lang) this.setActiveLanguage('EN');
   }
 
-  canRemoveLanguage(lang: 'EN' | 'AR' | 'FR'): boolean {
+  canRemoveLanguage(lang: 'EN' | 'AR'): boolean {
     return this.enabledLanguages.size > 1 && this.enabledLanguages.has(lang);
   }
 
-  isLanguageEnabled(lang: 'EN' | 'AR' | 'FR'): boolean {
+  isLanguageEnabled(lang: 'EN' | 'AR'): boolean {
     return this.enabledLanguages.has(lang);
   }
 
 
   private getActiveModel(): BlogRequest {
-    return this.activeLanguage === 'EN' ? this.blogEN
-         : this.activeLanguage === 'AR' ? this.blogAR
-         : this.blogFR;
-  
+    return this.activeLanguage === 'EN' ? this.blogEN:this.blogAR;
   }
 
 
@@ -164,13 +153,12 @@ startEdit(blog: Blog) {
   this.editingBlogId = blog.blogId;
 
   // enable only this blog's language
-  this.enabledLanguages = new Set([blog.language as 'EN' | 'AR' | 'FR']);
-  this.activeLanguage = blog.language as 'EN' | 'AR' | 'FR';
+  this.enabledLanguages = new Set([blog.language as 'EN' | 'AR']);
+  this.activeLanguage = blog.language as 'EN' | 'AR';
 
   // choose the right model
   const target =
-    blog.language === 'EN' ? this.blogEN :
-    blog.language === 'AR' ? this.blogAR : this.blogFR;
+    blog.language === 'EN' ? this.blogEN : this.blogAR;
 
   target.title        = blog.title ?? '';
   target.description  = blog.description ?? '';
@@ -192,13 +180,10 @@ startEdit(blog: Blog) {
 }
 
 
-
-
   async submit(status: BlogStatus) {
     // sanitize
     this.blogEN = sanitizeBlog(this.blogEN);
     this.blogAR = sanitizeBlog(this.blogAR);
-    this.blogFR = sanitizeBlog(this.blogFR);
 
     if (this.editing) {
       // EDIT: only update the active language blog (the one user is editing)
@@ -239,11 +224,14 @@ startEdit(blog: Blog) {
     }
 
     // CREATE: your existing multi-language creation flow
-    // (unchanged except we use current code)
     const candidates: Array<{ blog: BlogRequest; lang: Lang }> = [];
-    if (this.enabledLanguages.has('EN')) candidates.push({ blog: this.blogEN, lang: 'EN' });
-    if (this.enabledLanguages.has('AR')) candidates.push({ blog: this.blogAR, lang: 'AR' });
-    if (this.enabledLanguages.has('FR')) candidates.push({ blog: this.blogFR, lang: 'FR' });
+    if (this.enabledLanguages.has('EN') && isBlogContentFilled(this.blogEN)) {
+      candidates.push({ blog: this.blogEN, lang: 'EN' });
+    }
+    if (this.enabledLanguages.has('AR') && isBlogContentFilled(this.blogAR)) {
+      candidates.push({ blog: this.blogAR, lang: 'AR' });
+    }
+
 
     if (candidates.length === 0) {
       Swal.fire({ title: 'Nothing to submit', text: 'Please enable at least one language.', icon: 'info' });
@@ -312,7 +300,6 @@ startEdit(blog: Blog) {
     // clear models
     this.blogEN = { title:'', description:'', htmlContent:'', category:'', language:'EN', metaTitle:'', metaDescription:'', metaKeywords:'' };
     this.blogAR = { title:'', description:'', htmlContent:'', category:'', language:'AR', metaTitle:'', metaDescription:'', metaKeywords:'' };
-    this.blogFR = { title:'', description:'', htmlContent:'', category:'', language:'FR', metaTitle:'', metaDescription:'', metaKeywords:'' };
   }
 
 

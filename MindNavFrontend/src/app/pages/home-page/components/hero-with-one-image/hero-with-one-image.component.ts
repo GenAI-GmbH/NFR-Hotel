@@ -54,6 +54,7 @@ export class HeroWithOneImageComponent implements OnInit, OnDestroy, AfterViewIn
   titleLines: string[] = [];
   displayedSubtitle = '';
   showCursor = true;
+  @Input() language!: string; // NEW
   
   private typewriterInterval?: any;
   private cursorInterval?: any;

@@ -8,10 +8,14 @@
 
   <div class="ui-card card-3" style="display: flex;flex-wrap: wrap;width: 50%;">
     <div class="status-text">
-      <span class="status-text-3"> Build </span> bold <span class="status-text-3"> , reach </span> beyond
+      <span class="status-text-3"> {{language == 'en' ? "Build" : "ابن"}} </span> 
+      {{language == 'en' ? "bold" : "بثقة"}}
+       <span class="status-text-3"> , {{language == 'en' ? "reach" : "تجاوز"}} </span> 
+       {{language == 'en' ? "beyond" : "الحدود"}}
     </div>
     <div class="status-text-2">
-      Your trusted partner in HR solutions.
+      {{language == 'en' ? "Your trusted partner in HR solutions. translate these into arabic"
+       : "شريكك الموثوق في حلول الموارد البشرية."}}
     </div>
   </div>
 

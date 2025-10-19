@@ -11,8 +11,45 @@
   <div class="state" *ngIf="loading">Loading blogs…</div>
   <div class="state error" *ngIf="!loading && error">{{ error }}</div>
 
+  <!-- Empty state -->
+<div
+  class="empty-state"
+  *ngIf="!loading && !error && (blogs?.length || 0) === 0"
+  aria-live="polite"
+>
+  <div class="empty-card">
+    <!-- inline SVG icon (no external asset needed) -->
+    <svg width="64" height="64" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 5h16v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5zm2 0v12h12V5H6zm2 3h8v2H8V8zm0 4h5v2H8v-2z" fill="currentColor"/>
+    </svg>
+
+    <h4 class="empty-title">
+      {{ language === 'ar' ? 'لا توجد تدوينات حتى الآن' : 'No blogs yet' }}
+    </h4>
+    <p class="empty-subtitle">
+      {{
+        language === 'ar'
+          ? 'نحن نعمل على إعداد محتوى مميز—عد لاحقًا أو استكشف أقسام الموقع الأخرى.'
+          : 'We’re preparing fresh content—check back soon or explore other sections.'
+      }}
+    </p>
+
+    <div class="empty-actions">
+      <a [routerLink]="getSeeAllUrl() || '/blogs'"
+         class="see-all-btn"
+         *ngIf="data?.ctaLink">
+        {{ getSeeAllText() || (language === 'ar' ? 'استعراض الكل' : 'See all') }}
+      </a>
+      <button type="button" class="see-more-btn" (click)="toggleMore()">
+        {{ language === 'ar' ? 'تحديث الصفحة' : 'Refresh' }}
+      </button>
+    </div>
+  </div>
+</div>
+
+
   <!-- Blogs grid -->
-  <div class="blogs-list" *ngIf="!loading && !error">
+  <div class="blogs-list" *ngIf="!loading && !error && (blogs?.length || 0) > 0">
     <div
       *ngFor="let blog of blogs | slice:0:visibleCount; trackBy: trackById"
       class="blog-card"

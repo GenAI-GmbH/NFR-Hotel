@@ -11,6 +11,7 @@ import net.genai.MindNav.repository.BlogRepository;
 import net.genai.MindNav.repository.MetaRepository;
 import net.genai.MindNav.request.BlogRequest;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -23,7 +24,6 @@ import java.nio.file.Paths;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
-import java.time.LocalDateTime;
 
 
 @Service
@@ -36,13 +36,28 @@ public class BlogService {
     @Autowired
     private BlogContainerRepository blogContainerRepository;
 
-
-    private final String BASE_DIR = "assets/blogImagesandVideos/";
+    @Value("${app.upload.dir:assets/blogImagesandVideos}")
+    private String baseDir; // replaces BASE_DIR
 
 
 
     public Blog addblog(BlogRequest request, MultipartFile image, MultipartFile video) {
         try {
+            if ((request.getTitle() == null || request.getTitle().isEmpty()) &&
+                (request.getDescription() == null || request.getDescription().isEmpty()) &&
+                (request.getHtmlContent() == null || request.getHtmlContent().isEmpty())) {
+                throw new IllegalArgumentException("Cannot create a blog with empty title, description, and content.");
+            }
+
+            BlogStatus incoming = request.getBlogStatus() != null ? request.getBlogStatus() : BlogStatus.DRAFT;
+
+            if (incoming == BlogStatus.PUBLISHED) {
+                if (request.getTitle() == null || request.getTitle().isEmpty() ||
+                    request.getDescription() == null || request.getDescription().isEmpty() ||
+                    request.getHtmlContent() == null || request.getHtmlContent().isEmpty()) {
+                    throw new IllegalArgumentException("Title, description, and HTML content must not be empty for a published blog.");
+                }
+            }
             // 1) Meta (flat strings)
             Meta meta = new Meta();
             meta.setTitle(request.getMetaTitle());
@@ -61,7 +76,6 @@ public class BlogService {
             blog.setVideoUrl(saveFile(video, "videos"));
             blog.setMeta(meta);
 
-            BlogStatus incoming = request.getBlogStatus() != null ? request.getBlogStatus() : BlogStatus.DRAFT;
             blog.setBlogStatus(incoming);
             if (incoming == BlogStatus.PUBLISHED && blog.getPublishedAt() == null) {
                 blog.setPublishedAt(LocalDateTime.now());
@@ -96,6 +110,12 @@ public class BlogService {
                 .orElseThrow(() -> new BlogNotFoundException(blogId));
 
         try {
+            if ((request.getTitle() == null || request.getTitle().isEmpty()) &&
+                (request.getDescription() == null || request.getDescription().isEmpty()) &&
+                (request.getHtmlContent() == null || request.getHtmlContent().isEmpty())) {
+                throw new IllegalArgumentException("Cannot update a blog to have an empty title, description, and content.");
+            }
+
             blog.setTitle(request.getTitle());
             blog.setLanguage(request.getLanguage());
             blog.setDescription(request.getDescription());
@@ -105,6 +125,15 @@ public class BlogService {
             if (request.getBlogStatus() != null) {
                 BlogStatus old = blog.getBlogStatus();
                 BlogStatus incoming = request.getBlogStatus();
+
+                if (incoming == BlogStatus.PUBLISHED) {
+                    if (request.getTitle() == null || request.getTitle().isEmpty() ||
+                        request.getDescription() == null || request.getDescription().isEmpty() ||
+                        request.getHtmlContent() == null || request.getHtmlContent().isEmpty()) {
+                        throw new IllegalArgumentException("Title, description, and HTML content must not be empty for a published blog.");
+                    }
+                }
+
                 blog.setBlogStatus(incoming);
                 if (incoming == BlogStatus.PUBLISHED && old != BlogStatus.PUBLISHED && blog.getPublishedAt() == null) {
                     blog.setPublishedAt(LocalDateTime.now());
@@ -189,12 +218,13 @@ public class BlogService {
     public Blog uploadVideo(UUID blogId, MultipartFile video){
         Blog blog = blogRepository.findById(blogId)
                 .orElseThrow(() -> new BlogNotFoundException(blogId));
-        if (!video.isEmpty()) {
-            deleteFile(blog.getImageUrl());
+        if (video != null && !video.isEmpty()) {
+            deleteFile(blog.getVideoUrl());              // ✅ was getImageUrl()
             blog.setVideoUrl(saveFile(video, "videos"));
         }
         return blogRepository.save(blog);
     }
+
 
     public void deleteblog(UUID blogId) {
         Blog blog = getblog(blogId);
@@ -220,31 +250,42 @@ public class BlogService {
         if (file == null || file.isEmpty()) return null;
 
         try {
-            Path dir = Paths.get(BASE_DIR, folder).toAbsolutePath().normalize();
+            Path dir = Paths.get(baseDir, folder).toAbsolutePath().normalize();
             Files.createDirectories(dir);
 
-            String filename = UUID.randomUUID() + "_" + file.getOriginalFilename();
+            String original = file.getOriginalFilename();
+            String safeName = original == null ? "file"
+                    : Paths.get(original).getFileName().toString()
+                    .replaceAll("[^a-zA-Z0-9._-]", "_")
+                    .replaceAll("_+", "_"); // collapse repeats
+
+            String filename = UUID.randomUUID() + "_" + safeName;
             Path filePath = dir.resolve(filename);
             file.transferTo(filePath.toFile());
 
-            return BASE_DIR + folder + "/" + filename;
+            // ✅ Store public URL (what the client will request)
+            return ("/" + folder + "/" + filename).replace("//", "/");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
     }
-    private void deleteFile(String filePath) {
-        if (filePath == null || filePath.isBlank()) return;
+
+
+    private void deleteFile(String storedUrl) {
+        if (storedUrl == null || storedUrl.isBlank()) return;
 
         try {
-            Path path = Paths.get(filePath);
-            File file = path.toFile();
+            String folder = storedUrl.startsWith("/videos/") ? "videos" : "images";
+            String filename = storedUrl.replaceFirst("^/(images|videos)/", "");
+            Path path = Paths.get(baseDir, folder, filename).toAbsolutePath().normalize();
 
-            if (file.exists() && file.isFile()) {
+            if (Files.isRegularFile(path)) {
                 Files.delete(path);
-                System.out.println("Deleted file: " + filePath);
+                System.out.println("Deleted file: " + path);
             }
         } catch (Exception e) {
-            System.err.println("Failed to delete file: " + filePath + " — " + e.getMessage());
+            System.err.println("Failed to delete file: " + storedUrl + " — " + e.getMessage());
         }
     }
+
 }

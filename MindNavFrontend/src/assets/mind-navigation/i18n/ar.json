@@ -16,6 +16,7 @@
   "Let’s Get In Touch, How Can We Help?": "لنتواصل معًا، كيف يمكننا مساعدتك؟",
   "Have questions about pricing": "هل لديك أسئلة حول الأسعار،أو الخطط  املأ النموذج وسيتواصل معك خبير التحليلات مباشرةً",
   "Full Name": "الاسم الكامل",
+  "Enter your full name": "ادخل اسمك بالكامل",
   "Enter your name": "أدخل اسمك",
   "Phone Number": "رقم الهاتف",
   "Enter your phone number": "أدخل رقم هاتفك",
@@ -26,6 +27,12 @@
   "Enter your message": "أدخل رسالتك",
   "Send": "إرسال",
   "Contact with us by Whatsapp": "تواصل معنا عن طريق الواتساب",
+  "Contact": "تواصل",
+  "Us": "معنا",
+  "Contact us via WhatsApp": "تواصل معنا عبر واتساب",
+  
+
+
 
   "-------about-us-PAge": "",
   "about_title1": "عن",

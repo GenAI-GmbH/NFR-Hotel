@@ -1,8 +1,9 @@
 {
   "title": "عملائنا",
   "services": [
+   
     {
-      "image": "./assets/mind-navigation/media/homeComponents/clients/Beaylthy.jpg",
+      "image": "./assets/mind-navigation/media/homeComponents/clients/Beaylthy.png",
       "name": "Beaylthy"
     },
     {
@@ -32,7 +33,11 @@
     {
       "image": "./assets/mind-navigation/media/homeComponents/clients/up career.png",
       "name": "up career"
+    },
+    {
+      "image": "./assets/mind-navigation/media/homeComponents/clients/Tajir Misr.jpg",
+      "name": "Tajir Misr"
     }
-
+    
   ]
 }
