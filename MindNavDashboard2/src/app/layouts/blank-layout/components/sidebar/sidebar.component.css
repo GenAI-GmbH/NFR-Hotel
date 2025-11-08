@@ -1,7 +1,0 @@
-/* sidebar.component.css */
-:host {
-  display: block;
-  background:rgba(29, 57, 71, 1); /* slate-900 */
-  color: #e2e8f0;      /* slate-200 */
-  height: 100%;
-}

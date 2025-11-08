@@ -1,1 +1,0 @@
-"C:\Program Files\Java\jdk-17\bin\java" -jar "C:\Users\anai19\Documents\jenkins\jenkins.war" --httpPort=9090
